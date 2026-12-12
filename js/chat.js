@@ -43,7 +43,10 @@ function renderMessages(){
   const dmName=isDM?((userOf(state.dmUser)||{}).name||state.dmUser):'';
   let html='<div class="welcome"><div class="big">'+(isDM?'@':'#')+'</div><h2>'+(isDM?'This is the beginning of your legendary conversation with '+esc(dmName):'Welcome to #'+esc(state.channel)+'!')+'</h2><p>'+(isDM?'Say hi. The typing indicator is already warming up.':'This is the very beginning of the legendary #'+esc(state.channel)+' channel.')+'</p></div><div class="day-sep">Today</div>';
   if(q&&!shown.length) html+='<p style="color:var(--muted);padding:18px 8px">No messages match “'+esc(state.search)+'”. The void says hi.</p>';
-  html+=shown.map(msgHTML).join('');
+  const rows=shown.map(msgHTML);
+  if(state._newDivider&&rows.length>2){ rows.splice(rows.length-2,0,'<div class="day-sep" style="color:#f23f43"><span style="background:rgba(242,63,67,.15);border:1px solid rgba(242,63,67,.4);padding:3px 12px;border-radius:99px">NEW</span></div>'); }
+  state._newDivider=false;
+  html+=rows.join('');
   scroll.innerHTML=html; scroll.scrollTop=scroll.scrollHeight;
   $('#msgInput').placeholder=isDM?'Message @'+dmName:'Message #'+state.channel;
 }

@@ -66,4 +66,4 @@ function renderSidebar(){
 }
 function toggleCat(i){ const c=$('#cat-'+i); if(c)c.classList.toggle('hidden'); }
 function addChannel(ci){ openCreateChannel(ci); }
-function selectChannel(id){ state.mode='server'; state.view='chat'; state.channel=id; const f=findChannel(id); if(f)f.ch.unread=0; updateHash(); renderAll(); if(innerWidth<=860)$('#sideCol').classList.remove('open'); }
+function selectChannel(id){ state.mode='server'; state.view='chat'; state.channel=id; const f=findChannel(id); if(f&&f.ch.unread>0)state._newDivider=true; if(f)f.ch.unread=0; updateHash(); renderAll(); if(innerWidth<=860)$('#sideCol').classList.remove('open'); }
