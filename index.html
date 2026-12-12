@@ -7,7 +7,7 @@
 <meta name="description" content="Discord² — a clean, self-contained Discord-style chat concept: servers, channels, friends, DMs, voice stages, polls and clips.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%235865f2'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3ED%C2%B2%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --rail:#1e1f22; --side:#2b2d31; --main:#313338; --input:#383a40; --user:#232428;
@@ -123,7 +123,7 @@ svg{display:block}
 .msg .who b{font-size:.94rem;cursor:pointer}
 .msg .who b:hover{text-decoration:underline}
 .msg .who time{color:var(--muted2);font-size:.68rem;font-weight:500}
-.msg .txt{color:var(--text);font-size:.93rem;line-height:1.55;margin-top:1px;word-wrap:break-word;max-width:730px}
+.msg .txt{color:var(--text);font-size:var(--msgfs,.93rem);line-height:1.55;margin-top:1px;word-wrap:break-word;max-width:730px}
 .msg .mention{background:rgba(88,101,242,.28);color:#c9d1ff;padding:1px 5px;border-radius:5px;font-weight:600}
 .msg-tools{position:absolute;top:-14px;right:12px;background:var(--side);border:1px solid rgba(255,255,255,.09);border-radius:8px;display:none;box-shadow:0 10px 24px rgba(0,0,0,.45);overflow:hidden;z-index:6}
 .msg:hover .msg-tools{display:flex}
@@ -312,6 +312,113 @@ svg{display:block}
   .topic{display:none}
 }
 @media(max-width:560px){.rail{width:60px}.side{left:60px;width:228px}.sbtn{width:43px;height:43px}}
+/* ---------- display name styles ---------- */
+.dns{font-weight:800}
+.dns-basic{}
+.dns-gradient{background:linear-gradient(90deg,#f472b6,#a855f7,#22d3ee)!important;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.dns-rainbow{background:linear-gradient(90deg,#ff5b5b,#ffb03a,#f9e04b,#4ade80,#38bdf8,#a78bfa,#ff5b5b)!important;background-size:220% auto!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:dnsShift 3s linear infinite}
+@keyframes dnsShift{to{background-position:220% center}}
+.dns-gta{font-family:'Alfa Slab One',serif!important;font-weight:900!important;letter-spacing:.04em;color:#fff!important;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,0 3px 8px rgba(0,0,0,.55)}
+.dns-neon{color:#67e8f9!important;text-shadow:0 0 7px rgba(103,232,249,.95),0 0 18px rgba(103,232,249,.55),0 0 34px rgba(103,232,249,.3)}
+.dns-mono{font-family:ui-monospace,Menlo,monospace!important;color:#86efac!important;letter-spacing:-.01em}
+/* ---------- avatar decorations ---------- */
+.av{overflow:visible}
+.deco-aurora{box-shadow:0 0 0 3px #9b5cff,0 0 16px rgba(0,212,255,.75)}
+.deco-ember{box-shadow:0 0 0 3px #ff6a3d,0 0 18px rgba(255,106,61,.9);animation:decoPulse 2s ease-in-out infinite}
+.deco-frost{box-shadow:0 0 0 3px #7dd3fc,0 0 16px rgba(125,211,252,.85)}
+.deco-gold{box-shadow:0 0 0 3px #f0b232,0 0 16px rgba(240,178,50,.8)}
+.deco-crown::after{content:'👑';position:absolute;top:-13px;right:-9px;font-size:15px;z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+@keyframes decoPulse{50%{box-shadow:0 0 0 3px #ff6a3d,0 0 30px rgba(255,106,61,1)}}
+/* ---------- nameplates ---------- */
+.np-bar{border-radius:9px;padding:7px 11px;display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:.88rem;margin-top:12px;overflow:hidden}
+.np-bar .av{width:26px;height:26px;font-size:.55rem}
+.np-ember{background:linear-gradient(90deg,#3b0d0d,#7f1d1d,#b45309)}
+.np-ocean{background:linear-gradient(90deg,#082f49,#0369a1,#22d3ee)}
+.np-sunset{background:linear-gradient(90deg,#500724,#be185d,#f59e0b)}
+.np-mono{background:linear-gradient(90deg,#111,#3f3f46,#111)}
+.np-aurora{background:linear-gradient(90deg,#2e1065,#6d28d9,#0891b2)}
+.mem-item .np-name{padding:2px 8px;border-radius:7px;display:inline-block}
+.npname-ember{background:linear-gradient(90deg,#7f1d1d,#b45309)}
+.npname-ocean{background:linear-gradient(90deg,#0369a1,#22d3ee)}
+.npname-sunset{background:linear-gradient(90deg,#be185d,#f59e0b)}
+.npname-mono{background:#27272a}
+.npname-aurora{background:linear-gradient(90deg,#6d28d9,#0891b2)}
+/* ---------- profile card ---------- */
+.pf-card{border-radius:14px;overflow:hidden;background:var(--side);border:1px solid rgba(255,255,255,.08);width:100%}
+.pf-banner{height:112px;position:relative}
+.pf-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-body{padding:0 16px 16px}
+.pf-av{width:82px;height:82px;font-size:1.3rem;border:7px solid var(--side);margin-top:-40px;position:relative;z-index:2}
+.pf-name{font-size:1.28rem;margin-top:7px;color:var(--bright)}
+.pf-handle{color:var(--muted);font-size:.88rem;margin-top:1px}
+.pf-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pf-actions{display:flex;gap:8px;margin-top:13px}
+.pf-actions .msg-btn{flex:1;background:var(--accent);color:#fff;font-weight:700;padding:10px;border-radius:8px;transition:.15s;font-size:.9rem}
+.pf-actions .msg-btn:hover{background:var(--accent2)}
+.pf-actions .icon-btn{background:rgba(255,255,255,.08)}
+.pf-card2{background:var(--rail);border-radius:10px;padding:12px 14px;margin-top:12px}
+.pf-card2 h5{font-size:.67rem;letter-spacing:.07em;color:var(--muted2);text-transform:uppercase;margin-bottom:5px}
+.pf-card2 p{font-size:.88rem;line-height:1.55;color:var(--text);word-wrap:break-word}
+.pf-card2 a{color:#00a8fc;text-decoration:none}.pf-card2 a:hover{text-decoration:underline}
+.pf-conn{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:.89rem;color:var(--text);text-decoration:none}
+.pf-conn:hover{color:#fff}.pf-conn .ext{margin-left:auto;color:var(--muted2);font-size:.8rem}
+.pfx-glow{box-shadow:0 0 0 1px rgba(88,101,242,.5),0 0 34px rgba(88,101,242,.45)}
+.pfx-neon{box-shadow:0 0 0 1px rgba(0,212,255,.55),0 0 34px rgba(0,212,255,.45)}
+.pfx-ember{box-shadow:0 0 0 1px rgba(255,106,61,.55),0 0 34px rgba(255,106,61,.5)}
+.pfx-gold{box-shadow:0 0 0 1px rgba(240,178,50,.6),0 0 34px rgba(240,178,50,.45)}
+.profile-pop{width:372px;max-height:calc(100vh - 90px);overflow-y:auto}
+.profile-pop .pf-card{border:none}
+/* ---------- settings page ---------- */
+.settings-modal{width:min(1060px,97vw);height:min(780px,94vh);display:flex;flex-direction:column}
+.set-layout{display:flex;flex:1;min-height:0}
+.set-nav{width:252px;background:var(--side);padding:18px 12px;overflow-y:auto;flex-shrink:0;border-right:1px solid rgba(0,0,0,.25)}
+.set-nav-head{display:flex;align-items:center;gap:11px;padding:2px 8px 14px}
+.set-nav-head .av{width:44px;height:44px;font-size:.8rem}
+.set-nav-head b{color:var(--bright);font-size:.95rem;display:block}
+.set-nav-head span{color:var(--muted);font-size:.78rem}
+.set-search{display:flex;align-items:center;gap:7px;background:var(--rail);border-radius:7px;padding:8px 10px;margin:0 2px 14px;color:var(--muted2)}
+.set-search input{background:none;border:none;outline:none;width:100%;font-size:.87rem;color:var(--bright)}
+.set-group{color:var(--muted2);font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:15px 10px 5px}
+.set-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:7px;color:var(--muted);font-weight:600;font-size:.9rem;margin-bottom:1px;transition:.13s}
+.set-item:hover{background:var(--hover);color:var(--bright)}
+.set-item.on{background:var(--active);color:#fff}
+.set-item.logout{color:#f38688}.set-item.logout:hover{background:rgba(242,63,67,.14);color:#ff8f92}
+.set-content{flex:1;overflow-y:auto;padding:26px 32px 40px;background:var(--main);min-width:0}
+.set-content h2{font-size:1.3rem;color:var(--bright);margin-bottom:4px}
+.set-content .set-sub{color:var(--muted);font-size:.9rem;margin-bottom:22px;line-height:1.55}
+.set-content label.f-label{font-size:.71rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);display:block;margin:18px 0 8px}
+.set-content input[type=text],.set-content input[type=password],.set-content input[type=email],.set-content textarea,.set-content select{width:100%;background:var(--rail);border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:11px 13px;outline:none;font-size:.94rem;color:var(--bright)}
+.set-content input:focus,.set-content textarea:focus,.set-content select:focus{border-color:var(--accent)}
+.set-content textarea{resize:vertical;min-height:70px;line-height:1.5}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.set-row h4{font-size:.95rem;color:var(--bright);margin-bottom:3px}
+.set-row p{color:var(--muted);font-size:.86rem;line-height:1.55;max-width:480px}
+.set-info{display:flex;gap:13px;background:rgba(88,101,242,.12);border:1px solid rgba(88,101,242,.35);border-radius:11px;padding:14px 16px;font-size:.88rem;line-height:1.55;color:var(--text);margin-bottom:18px}
+.tgl{width:44px;height:24px;border-radius:99px;background:#80848e;position:relative;flex-shrink:0;transition:.2s}
+.tgl::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.tgl.on{background:var(--green)}.tgl.on::after{left:23px}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
+.pick-tile{border:2px solid rgba(255,255,255,.1);border-radius:11px;padding:10px 6px;text-align:center;font-size:.76rem;font-weight:700;color:var(--muted);transition:.15s;background:rgba(255,255,255,.03)}
+.pick-tile:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.pick-tile.on{border-color:var(--accent);color:#fff;background:rgba(88,101,242,.14)}
+.pick-tile .sw{display:block;height:42px;border-radius:8px;margin-bottom:7px}
+.pf-editor{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:28px;align-items:start}
+.pf-editor-col{min-width:0}
+.pf-preview-sticky{position:sticky;top:0}
+@media(max-width:920px){.pf-editor{grid-template-columns:1fr}.set-nav{width:210px}.set-content{padding:22px 18px 36px}}
+@media(max-width:640px){.set-nav{width:64px;padding:14px 8px}.set-nav .set-item span,.set-nav-head div,.set-search,.set-group{display:none}.set-nav-head{justify-content:center}}
+.meter{display:flex;gap:3px;align-items:flex-end;height:26px}
+.meter i{width:6px;border-radius:3px;background:#3a3d42;height:8px;transition:height .12s,background .12s}
+.meter i.hot{background:var(--green)}
+input[type=range]{accent-color:var(--accent);width:220px}
+/* app themes */
+body[data-theme="light"]{--rail:#e3e5e8;--side:#f2f3f5;--main:#ffffff;--input:#e3e5e8;--user:#e3e5e8;--text:#2e3338;--bright:#060607;--muted:#5c6067;--muted2:#74777f;--hover:rgba(0,0,0,.06);--active:rgba(0,0,0,.11);--line:rgba(0,0,0,.13)}
+body[data-theme="light"] .side-head,body[data-theme="light"] .main-head{color:#060607}
+body[data-theme="light"] .pf-body{background:#f2f3f5}
+body[data-theme="midnight"]{--rail:#000000;--side:#0d0d0f;--main:#111113;--input:#1c1c1f;--user:#0a0a0b;--line:rgba(255,255,255,.09)}
+body.compact .msg{padding-top:1px;padding-bottom:1px}
+body.compact .side-item,body.compact .ch-item{padding-top:4px;padding-bottom:4px}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -369,8 +476,8 @@ svg{display:block}
     <div class="side-scroll" id="sideScroll"></div>
     <div id="voiceBoxSlot"></div>
     <div class="user-panel">
-      <div class="av" id="myAvatar" style="background:linear-gradient(135deg,#5865f2,#00a8fc)" onclick="openSettings()">KV<span class="dot" id="myDot" style="background:var(--green)"></span></div>
-      <div class="me" onclick="openSettings()"><b id="myName">kevin</b><span id="myStatusLabel">Online</span></div>
+      <div class="av" id="myAvatar" style="background:linear-gradient(135deg,#5865f2,#00a8fc)" onclick="openSettings('profiles')">KV<span class="dot" id="myDot" style="background:var(--green)"></span></div>
+      <div class="me" onclick="openProfile('you')"><b id="myName">kevin</b><span id="myStatusLabel">Online</span></div>
       <button class="icon-btn" id="micBtn" title="Mute / unmute" onclick="toggleMic(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/></svg></button>
       <button class="icon-btn" id="deafBtn" title="Deafen" onclick="toggleDeafen(this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5Z"/></svg></button>
       <button class="icon-btn" title="User Settings" onclick="openSettings()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button>
@@ -420,7 +527,44 @@ const USERS = {
   theo:{name:'Theo', color:'#fca5a5', grad:'linear-gradient(135deg,#ef4444,#f43f5e)', ini:'TH', status:'offline', activity:''},
   ivy:{name:'Ivy', color:'#a5b4fc', grad:'linear-gradient(135deg,#6366f1,#8b5cf6)', ini:'IV', status:'offline', activity:''},
 };
-const YOU = {name:'kevin', ini:'KV', username:'', email:'', avatarImage:null};
+function defaultProfile(){ return {bio:'',pronouns:'',bannerImage:null,bannerGrad:'midnight',nameStyle:'basic',decoration:'none',effect:'none',nameplate:'none',connections:[],since:null,badges:[]}; }
+function defaultPrefs(){ return {theme:'dark',accent:'blurple',fontScale:100,compact:false,reduceMotion:false,lang:'English',dateFormat:'DD MMM YYYY',dmPerms:'everyone',friendRequests:true,mentionEveryone:true,notifDesktop:true,notifBadges:true,notifSounds:true,noiseSuppression:true,echoCancellation:true,mic:'Default microphone',speaker:'Default output',twoFactor:false,plan:'free',boosts:0,gifts:[]}; }
+const BOT_PROFILES = {
+  mika:{bio:'Founder of Nexus Lounge 🎉\nStage host · game night enjoyer',bannerGrad:'sunset',nameStyle:'gradient',decoration:'aurora',effect:'glow',nameplate:'sunset',pronouns:'she/her',since:'14 Mar 2019',badges:['👑 Owner','⭐ OG','💎 Nitro'],connections:[{label:'Nexus Lounge',url:'https://discord.com'}]},
+  kai:{bio:'Clip farmer. If it moved, I clipped it.\n@kai on everything',bannerGrad:'ocean',nameStyle:'neon',decoration:'frost',effect:'neon',nameplate:'ocean',since:'02 Jun 2020',badges:['🎮 Apex','🔥 Clip Lord'],connections:[{label:'Twitch',url:'https://twitch.tv'}]},
+  nova:{bio:'Poll enthusiast (rigged, allegedly).\nAsk me about Friday stage.',bannerGrad:'aurora',nameStyle:'rainbow',decoration:'gold',effect:'gold',nameplate:'aurora',since:'28 Nov 2019',badges:['⭐ OG','🗳️ Poll Queen']},
+  rin:{bio:'Ranked grinder. Support main apology department.',bannerGrad:'ember',nameStyle:'gta',decoration:'ember',effect:'ember',nameplate:'ember',since:'09 Jan 2021',badges:['🔥 Streamer']},
+  luna:{bio:'🌻 farming season is every season',bannerGrad:'forest',nameStyle:'basic',decoration:'none',effect:'none',nameplate:'none',since:'17 Apr 2022',badges:['🌻 Farmer']},
+  zed:{bio:'do not disturb means do not disturb',bannerGrad:'mono',nameStyle:'mono',decoration:'none',effect:'none',nameplate:'none',since:'30 Aug 2020',badges:[]},
+  theo:{bio:'',since:'11 Feb 2021',badges:[]},
+  ivy:{bio:'builds tiny games that mostly work',bannerGrad:'ocean',nameStyle:'basic',decoration:'frost',effect:'none',nameplate:'none',since:'25 May 2022',badges:['🛠️ Dev']},
+};
+const PROFILE_THEMES = [
+  {id:'midnight',label:'Midnight',css:'linear-gradient(135deg,#232428,#2e2f5e)'},
+  {id:'ocean',label:'Ocean',css:'linear-gradient(135deg,#082f49,#0369a1,#22d3ee)'},
+  {id:'sunset',label:'Sunset',css:'linear-gradient(135deg,#500724,#be185d,#f59e0b)'},
+  {id:'ember',label:'Ember',css:'linear-gradient(135deg,#3b0d0d,#b45309,#f59e0b)'},
+  {id:'forest',label:'Forest',css:'linear-gradient(135deg,#052e16,#166534,#4ade80)'},
+  {id:'aurora',label:'Aurora',css:'linear-gradient(135deg,#2e1065,#6d28d9,#0891b2)'},
+  {id:'bubblegum',label:'Bubblegum',css:'linear-gradient(135deg,#f9a8d4,#c084fc,#93c5fd)'},
+  {id:'mono',label:'Mono',css:'linear-gradient(135deg,#18181b,#3f3f46,#71717a)'},
+  {id:'light',label:'Cloud',css:'linear-gradient(135deg,#dbeafe,#bfdbfe,#f5f3ff)'},
+];
+function themeCss(id){ const t=PROFILE_THEMES.find(function(x){return x.id===id;}); return t?t.css:PROFILE_THEMES[0].css; }
+const NAME_STYLES = [
+  {id:'basic',label:'Default'},{id:'gradient',label:'Gradient'},{id:'rainbow',label:'Rainbow'},
+  {id:'gta',label:'GTA Bold'},{id:'neon',label:'Neon Glow'},{id:'mono',label:'Mono'},
+];
+const DECORATIONS = [
+  {id:'none',label:'None'},{id:'aurora',label:'Aurora Ring'},{id:'ember',label:'Ember'},{id:'frost',label:'Frost'},{id:'gold',label:'Gold'},{id:'crown',label:'Crown'},
+];
+const EFFECTS = [
+  {id:'none',label:'None'},{id:'glow',label:'Blurple Glow'},{id:'neon',label:'Neon'},{id:'ember',label:'Ember'},{id:'gold',label:'Gold'},
+];
+const NAMEPLATES = [
+  {id:'none',label:'None'},{id:'ember',label:'Ember'},{id:'ocean',label:'Ocean'},{id:'sunset',label:'Sunset'},{id:'aurora',label:'Aurora'},{id:'mono',label:'Mono'},
+];
+const YOU = {name:'kevin', ini:'KV', username:'', email:'', avatarImage:null, profile:defaultProfile(), prefs:defaultPrefs()};
 const SERVER_GRADS = [
   'linear-gradient(135deg,#5865f2,#9b5cff)','linear-gradient(135deg,#ef4444,#7f1d1d)',
   'linear-gradient(135deg,#f59e0b,#dc2626)','linear-gradient(135deg,#06b6d4,#3b82f6)',
@@ -513,22 +657,27 @@ const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function initialsOf(name){ const parts=String(name||'?').trim().split(/\s+/); return ((parts[0]&&parts[0][0]||'')+(parts[1]?parts[1][0]:'')).toUpperCase()||'?'; }
 function gradForKey(key){ let h=0; const s=String(key||'?'); for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0; return SERVER_GRADS[h%SERVER_GRADS.length]; }
+function profileOf(u){ const usr=userOf(u); return Object.assign(defaultProfile(), usr&&usr.profile||{}); }
+function dnsClass(u){ const p=profileOf(u); return 'dns dns-'+(p.nameStyle||'basic'); }
+function npClass(u){ const p=profileOf(u); return p.nameplate&&p.nameplate!=='none' ? 'npname-'+p.nameplate : ''; }
+function decoClass(u){ const p=profileOf(u); return p.decoration&&p.decoration!=='none' ? ' deco-'+p.decoration : ''; }
 function userOf(u){
-  if(u==='you') return {name:YOU.name, grad:'linear-gradient(135deg,#5865f2,#00a8fc)', ini:YOU.ini, status:state.myStatus, color:'#c9d1ff', avatarImage:YOU.avatarImage};
-  if(USERS[u]) return USERS[u];
+  if(u==='you') return {name:YOU.name, grad:'linear-gradient(135deg,#5865f2,#00a8fc)', ini:YOU.ini, status:state.myStatus, color:'#c9d1ff', avatarImage:YOU.avatarImage, profile:YOU.profile};
+  if(USERS[u]){ const b=USERS[u]; return Object.assign({},b,{profile:Object.assign(defaultProfile(),BOT_PROFILES[u]||{})}); }
   const a=ACCOUNTS[u]; if(!a) return null;
-  return {name:a.displayName||u, grad:a.grad||gradForKey(u), ini:initialsOf(a.displayName||u), status:a.status||'online', color:'#dbdee1', avatarImage:a.avatar||null, activity:'Discord² member', email:a.email};
+  return {name:a.displayName||u, grad:a.grad||gradForKey(u), ini:initialsOf(a.displayName||u), status:a.status||'online', color:'#dbdee1', avatarImage:a.avatar||null, activity:'Discord² member', email:a.email, profile:Object.assign(defaultProfile(),a.profile||{})};
 }
 function avatarInner(u){ const usr=userOf(u); if(!usr) return '';
   return (usr.avatarImage?'<img src="'+usr.avatarImage+'" alt="">':esc(usr.ini))+'<span class="dot" style="background:'+(STATUS_COLOR[usr.status]||STATUS_COLOR.online)+'"></span>'; }
 function avatarHTML(u,size){ const usr=userOf(u); if(!usr) return '';
-  return '<div class="av" style="background:'+(usr.avatarImage?'transparent':usr.grad)+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+avatarInner(u)+'</div>'; }
+  return '<div class="av'+decoClass(u)+'" style="background:'+(usr.avatarImage?'transparent':usr.grad)+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+avatarInner(u)+'</div>'; }
 function accountUsernames(){ return Object.keys(ACCOUNTS).filter(function(u){return u!==YOU.username;}); }
 function updateMyAvatarUI(){
   const el=document.getElementById('myAvatar'); if(!el) return;
+  el.className='av'+decoClass('you');
   el.style.background=YOU.avatarImage?'transparent':'linear-gradient(135deg,#5865f2,#00a8fc)';
   el.innerHTML=avatarInner('you');
-  const nm=document.getElementById('myName'); if(nm)nm.textContent=YOU.name;
+  const nm=document.getElementById('myName'); if(nm){ nm.textContent=YOU.name; nm.className=dnsClass('you'); }
 }
 function toast(msg,type){ const t=document.createElement('div'); t.className='toast'+(type?' '+type:''); t.textContent=msg; $('#toasts').appendChild(t);
   setTimeout(()=>{ t.style.transition='.3s'; t.style.opacity='0'; setTimeout(()=>t.remove(),320); },3200); }
@@ -690,7 +839,7 @@ function msgHTML(m){
   if(m.code) body+='<div class="code-box">'+esc(m.code)+'</div>';
   const reacts=(m.reactions||[]).map(function(r,i){ return '<button class="react '+(r.mine?'mine':'')+'" onclick="toggleReact(\''+m.id+'\','+i+')">'+r.e+' '+r.n+'</button>'; }).join('');
   return '<div class="msg"><div data-profile onclick="openProfile(\''+m.user+'\')">'+avatarHTML(m.user)+'</div>'
-    +'<div style="min-width:0"><div class="who"><b style="color:'+usr.color+'" data-profile onclick="openProfile(\''+m.user+'\')">'+esc(usr.name)+'</b><time>'+m.time+'</time></div>'
+    +'<div style="min-width:0"><div class="who"><b class="'+dnsClass(m.user)+'" style="color:'+usr.color+'" data-profile onclick="openProfile(\''+m.user+'\')">'+esc(usr.name)+'</b><time>'+m.time+'</time></div>'
     + body + (reacts?'<div class="reactions">'+reacts+'</div>':'') + '</div>'
     + '<div class="msg-tools"><button title="Add reaction" onclick="addReact(\''+m.id+'\')">😀</button><button title="Reply" onclick="replyTo(\''+esc(usr.name)+'\')">↩</button><button title="Pin" onclick="pinMsg(\''+m.id+'\')">📌</button></div></div>';
 }
@@ -749,7 +898,7 @@ function renderFriends(){
   } else {
     html+='<div class="f-row" style="border-top:none;padding:2px 10px 12px"><b style="text-transform:uppercase;font-size:.74rem;letter-spacing:.07em;color:var(--muted2)">'+(state.viewTab==='all'?'All Friends':'Online')+' — '+list.length+'</b></div>';
     html+=list.length?list.map(function(uid){ const u=userOf(uid); if(!u)return '';
-      return '<div class="f-row"><div data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'</div><div><b style="color:'+u.color+';cursor:pointer" data-profile onclick="openProfile(\''+uid+'\')">'+u.name+'</b><span class="role">'+esc(u.activity||(u.status==='offline'?'Offline':u.status))+' · @'+uid+'</span></div>'
+      return '<div class="f-row"><div data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'</div><div><b class="'+dnsClass(uid)+'" style="color:'+u.color+';cursor:pointer" data-profile onclick="openProfile(\''+uid+'\')">'+esc(u.name)+'</b><span class="role">'+esc(u.activity||(u.status==='offline'?'Offline':u.status))+' · @'+uid+'</span></div>'
       +'<div class="acts"><button class="act-btn" title="Message" onclick="openDM(\''+uid+'\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></button>'
       +'<button class="act-btn" title="Start voice call" onclick="startCall(\''+uid+'\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button></div></div>';
     }).join(''):'<p style="color:var(--muted);padding:14px 4px">No pending requests. Popular and mysterious.</p>';
@@ -769,7 +918,7 @@ function renderMembers(){
   const el=$('#memberList');
   if(state.mode==='home'){
     el.innerHTML='<div class="mem-cat">Active Now</div>'+['mika','kai','rin'].map(function(uid){ const u=USERS[uid];
-      return '<button class="mem-item" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b style="color:'+u.color+'">'+u.name+'</b><span>'+esc(u.activity)+'</span></span></button>'; }).join('')
+      return '<button class="mem-item" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b class="'+dnsClass(uid)+' '+npClass(uid)+'" style="color:'+u.color+'">'+esc(u.name)+'</b><span>'+esc(u.activity||'')+'</span></span></button>'; }).join('')
       +'<p style="color:var(--muted2);font-size:.82rem;line-height:1.55;padding:12px 8px">When a friend starts an activity — like playing a game or hanging on a stage — it shows up here.</p>';
     return;
   }
@@ -778,24 +927,67 @@ function renderMembers(){
   if(accts.length) memberGroups.splice(1,0,{cat:'Members — '+accts.length,ids:accts});
   el.innerHTML=memberGroups.map(function(g){
     return '<div class="mem-cat">'+g.cat+'</div>'+g.ids.map(function(uid){ const u=userOf(uid); if(!u)return ''; const off=u.status==='offline';
-      return '<button class="mem-item '+(off?'off':'')+'" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b style="color:'+u.color+'">'+u.name+'</b><span>'+(off?'Offline':esc(u.activity))+'</span></span>'+(g.crown&&uid==='mika'?'<span class="crown">👑</span>':'')+'</button>';
+      return '<button class="mem-item '+(off?'off':'')+'" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b class="'+dnsClass(uid)+' '+npClass(uid)+'" style="color:'+u.color+'">'+esc(u.name)+'</b><span>'+(off?'Offline':esc(u.activity||''))+'</span></span>'+(g.crown&&uid==='mika'?'<span class="crown">👑</span>':'')+'</button>';
     }).join('');
   }).join('');
 }
+function urlify(text){
+  return esc(text).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|\s)(discord\.gg\/[^\s<]+)/g,'$1<a href="https://$2" target="_blank" rel="noopener">$2</a>');
+}
+function memberSinceText(uid,p){
+  if(p.since) return p.since;
+  const a=ACCOUNTS[uid==='you'?YOU.username:uid];
+  if(a&&a.created){ const d=new Date(a.created); return d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})+' '+d.getFullYear(); }
+  return 'Jan 2021';
+}
+function profileCardHTML(uid){
+  const u=userOf(uid); if(!u) return '';
+  const p=Object.assign(defaultProfile(),u.profile||{});
+  const isYou=uid==='you';
+  const banner=p.bannerImage?'<img src="'+p.bannerImage+'" alt="">':'';
+  const bannerStyle=p.bannerImage?'':' style="background:'+themeCss(p.bannerGrad)+'"';
+  let badges=(p.badges||[]).slice();
+  const acct=ACCOUNTS[isYou?YOU.username:uid];
+  if(acct&&acct.prefs&&acct.prefs.plan==='nitro'&&badges.indexOf('💎 Nitro²')<0) badges.unshift('💎 Nitro²');
+  if(acct&&acct.provider==='google'&&badges.indexOf('Google')<0) badges.push('G Google');
+  if(!badges.length) badges=['⭐ Member'];
+  const statusText=u.status==='online'?'Online':u.status==='idle'?'Idle':u.status==='dnd'?'Do Not Disturb':'Offline';
+  let html='<div class="pf-card pfx-'+esc(p.effect||'none')+'">'
+    +'<div class="pf-banner"'+bannerStyle+'>'+banner+'</div>'
+    +'<div class="pf-body">'
+    +'<div class="av pf-av'+decoClass(uid)+'" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</div>'
+    +'<div class="pf-name"><span class="'+dnsClass(uid)+'" style="color:'+u.color+'">'+esc(u.name)+'</span></div>'
+    +'<div class="pf-handle">@'+esc(isYou?YOU.username:uid)+(p.pronouns?' • '+esc(p.pronouns):'')+' · '+statusText+'</div>'
+    +'<div class="pf-badges">'+badges.map(function(b){return '<span class="badge-chip">'+esc(b)+'</span>';}).join('')+'</div>';
+  if(p.nameplate&&p.nameplate!=='none'){
+    html+='<div class="np-bar np-'+esc(p.nameplate)+'"><span class="av" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</span><span class="'+dnsClass(uid)+'">'+esc(u.name)+'</span><span style="margin-left:auto;opacity:.75;font-size:.75rem">NAMEPLATE</span></div>';
+  }
+  if(isYou){
+    html+='<div class="pf-actions"><button class="msg-btn" onclick="openSettings(\'profiles\')">✏️ Edit Profile</button></div>';
+  } else {
+    const slot=$('#profileSlot'); const isMuted=slot&&slot.dataset['m_'+uid]==='1';
+    html+='<div class="pf-actions"><button class="msg-btn" onclick="closeProfile();openDM(\''+uid+'\')">💬 Message</button>'
+      +'<button class="icon-btn" title="Start a call" onclick="closeProfile();startCall(\''+uid+'\')">📞</button>'
+      +'<button class="icon-btn" title="'+(isMuted?'Unmute':'Mute')+'" onclick="toggleMemberMute(\''+uid+'\',this)">'+(isMuted?'🔔':'🔕')+'</button></div>';
+  }
+  if(p.bio) html+='<div class="pf-card2"><h5>Bio</h5><p>'+urlify(p.bio).replace(/\n/g,'<br>')+'</p></div>';
+  if(u.activity&&!isYou) html+='<div class="pf-card2"><h5>Currently</h5><p>'+esc(u.activity)+'</p></div>';
+  html+='<div class="pf-card2"><h5>Member Since</h5><p>'+esc(memberSinceText(uid,p))+'</p></div>';
+  if(p.connections&&p.connections.length){
+    html+='<div class="pf-card2"><h5>Connections</h5>'+p.connections.map(function(c){
+      const href=/^https?:\/\//.test(c.url)?c.url:'https://'+c.url;
+      return '<a class="pf-conn" href="'+esc(href)+'" target="_blank" rel="noopener"><span>'+esc(c.icon||'🔗')+'</span><span>'+esc(c.label)+'</span><span class="ext">↗</span></a>';
+    }).join('')+'</div>';
+  }
+  html+='</div></div>';
+  return html;
+}
 function openProfile(uid){
-  if(uid==='you'){ openSettings(); return; }
+  if(uid==='you'){ openSettings('profiles'); return; }
   const u=userOf(uid); if(!u)return; const slot=$('#profileSlot');
   if(slot.dataset.open===uid){ closeProfile(); return; }
-  const isMuted=slot.dataset['m_'+uid]==='1';
-  slot.innerHTML='<div class="profile-pop"><div class="banner" style="background:'+u.grad+'"></div><div class="body">'
-    +'<div class="pav av" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</div>'
-    +'<h3>'+u.name+'</h3><div class="handle">@'+uid+' · '+(u.status==='online'?'Online':u.status==='idle'?'Idle':u.status==='dnd'?'Do Not Disturb':'Offline')+'</div>'
-    +'<div class="badges"><span class="badge-chip">⭐ OG Member</span><span class="badge-chip">🎮 Apex Predator</span>'+(uid==='mika'?'<span class="badge-chip">👑 Server Owner</span>':'')+'</div>'
-    +'<div class="card2"><h5>About</h5><p>'+(uid==='mika'?'Professional chaos coordinator. Runs game nights and the Friday stage.':uid==='kai'?'Clip farmer. If it moved, Kai clipped it.':uid==='nova'?'Poll enthusiast (rigged, allegedly). Stage host.':(u.email?'Discord² member · signed up with '+esc(u.email):'Resident of this dimension since forever.'))+'</p></div>'
-    +'<div class="card2"><h5>'+(u.activity?'Currently':'Member since')+'</h5><p>'+(u.activity?esc(u.activity):'Jan 2021')+'</p></div>'
-    +'<button class="msg-btn" onclick="closeProfile();openDM(\''+uid+'\')">Message @'+uid+'</button>'
-    +'<button class="msg-btn ghost" onclick="toggleMemberMute(\''+uid+'\',this)">'+(isMuted?'Unmute':'Mute')+' @'+uid+'</button>'
-    +'</div></div>';
+  slot.innerHTML='<div class="profile-pop">'+profileCardHTML(uid)+'</div>';
   slot.dataset.open=uid;
 }
 function toggleMemberMute(uid,btn){ const slot=$('#profileSlot'); const now=slot.dataset['m_'+uid]!=='1'; slot.dataset['m_'+uid]=now?'1':'0'; btn.textContent=(now?'Unmute':'Mute')+' @'+uid; const u=userOf(uid); toast((now?'Muted ':'Unmuted ')+(u?u.name:uid), now?'err':'ok'); }
@@ -868,26 +1060,233 @@ function toggleDeafen(btn){
 function toggleClassById(id,on){ const el=document.getElementById(id); if(el)el.classList.toggle('off',on); }
 
 /* ================= SETTINGS ================= */
-function openSettings(){
-  const themes=[['blurple','linear-gradient(135deg,#5865f2,#9b5cff)','Blurple'],['sunset','linear-gradient(135deg,#ff6a3d,#ff2e7e)','Sunset'],['mint','linear-gradient(135deg,#00c48c,#00b3a4)','Mint'],['crimson','linear-gradient(135deg,#ef4444,#b91c1c)','Crimson']];
-  const cur=document.body.dataset.accent||'blurple';
-  const sts=[['online','Online','#23a55a'],['idle','Idle','#f0b232'],['dnd','Do Not Disturb','#f23f43'],['offline','Invisible','#80848e']];
-  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+const SETTINGS_NAV = [
+  {group:'User Settings',items:[['account','👤','Account'],['profiles','🖼️','Profiles'],['privacy','🛡️','Privacy & Safety'],['password','🔒','Password & Security']]},
+  {group:'Billing',items:[['billing','💎','Nitro² & Billing']]},
+  {group:'App Settings',items:[['appearance','🎨','Appearance'],['voice','🎙️','Voice & Video'],['notifications','🔔','Notifications'],['language','🌐','Language & Region']]},
+];
+function openSettings(section){
+  state.setSection=section||'account';
+  const navHTML=SETTINGS_NAV.map(function(g){
+    return '<div class="set-group">'+g.group+'</div>'+g.items.map(function(it){
+      return '<button class="set-item" data-setnav="'+it[0]+'" onclick="setSettingsSection(\''+it[0]+'\')"><span>'+it[1]+'</span><span>'+it[2]+'</span></button>';
+    }).join('');
+  }).join('')+'<div class="set-group">Account Actions</div>'
+    +'<button class="set-item logout" onclick="logout()"><span>🚪</span><span>Log Out</span></button>';
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal settings-modal">'
     +'<div class="modal-head"><h3>⚙️ User Settings</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
-    +'<div class="set-body">'
-    +'<div><label>Avatar</label><div style="display:flex;gap:14px;align-items:center"><div class="av" id="setAvatarPrev" style="width:64px;height:64px;font-size:1.1rem;background:'+(YOU.avatarImage?'transparent':'linear-gradient(135deg,#5865f2,#00a8fc)')+'">'+avatarInner('you')+'</div><div style="display:flex;flex-direction:column;gap:8px"><button class="up-btn" onclick="pickFile(\'avatar\')">⬆ Upload image</button><button class="up-btn" onclick="removeAvatar()">Remove</button></div></div></div>'
-    +'<div><label>Account</label><p style="color:var(--muted);font-size:.9rem;line-height:1.6">@'+esc(YOU.username||'—')+(YOU.email?' · '+esc(YOU.email):'')+'</p></div>'
-    +'<div><label>Display name</label><input type="text" id="setName" value="'+esc(YOU.name)+'" maxlength="24"></div>'
-    +'<div><label>Status</label><div class="status-row">'+sts.map(function(s){ return '<button class="st-opt '+(state.myStatus===s[0]?'on':'')+'" data-st="'+s[0]+'" onclick="setMyStatus(\''+s[0]+'\')"><i style="background:'+s[2]+'"></i>'+s[1]+'</button>'; }).join('')+'</div></div>'
-    +'<div><label>Accent theme</label><div class="theme-row">'+themes.map(function(t){ return '<button class="theme-sw '+(cur===t[0]?'on':'')+'" data-th="'+t[0]+'" title="'+t[2]+'" style="background:'+t[1]+'" onclick="setTheme(\''+t[0]+'\')"><small>'+t[2]+'</small></button>'; }).join('')+'</div></div>'
-    +'<button class="btn btn-primary" style="justify-content:center" onclick="saveSettings()">Save changes</button>'
-    +'<div style="display:flex;gap:10px"><button class="danger-btn" style="flex:1" onclick="logout()">Log Out</button><button class="up-btn" style="flex:1" onclick="resetDemoData()">Reset demo data</button></div>'
+    +'<div class="set-layout">'
+    +'<nav class="set-nav"><div class="set-nav-head">'+avatarHTML('you')+'<div><b id="navHeadName" class="'+dnsClass('you')+'">'+esc(YOU.name)+'</b><span>Edit Profiles ✏️</span></div></div>'
+    +'<label class="set-search"><span>🔎</span><input id="setSearch" placeholder="Search settings" oninput="filterSettingsNav(this.value)"></label>'
+    + navHTML
+    +'</nav><section class="set-content" id="setContent"></section>'
     +'</div></div></div>';
+  renderSettingsSection();
+}
+function setSettingsSection(s){ state.setSection=s; document.querySelectorAll('[data-setnav]').forEach(function(el){ el.classList.toggle('on',el.dataset.setnav===s); }); renderSettingsSection(); }
+function rerenderSettings(){ const c=document.getElementById('setContent'); if(c)c.innerHTML=settingsSectionHTML(state.setSection||'account'); }
+function renderSettingsSection(){
+  document.querySelectorAll('[data-setnav]').forEach(function(el){ el.classList.toggle('on',el.dataset.setnav===(state.setSection||'account')); });
+  rerenderSettings();
+}
+function filterSettingsNav(q){
+  q=String(q||'').toLowerCase();
+  document.querySelectorAll('[data-setnav]').forEach(function(el){ el.classList.toggle('hidden',el.textContent.toLowerCase().indexOf(q)<0); });
+}
+function refreshProfilePreview(){
+  const el=document.getElementById('profilePreview');
+  if(el) el.innerHTML=profileCardHTML('you');
+  const nm=document.getElementById('navHeadName'); if(nm){ nm.textContent=YOU.name; nm.className=dnsClass('you'); }
+}
+function toggleHTML(key,label,desc){
+  const on=!!YOU.prefs[key];
+  return '<div class="set-row"><div><h4>'+label+'</h4>'+(desc?'<p>'+desc+'</p>':'')+'</div><button class="tgl '+(on?'on':'')+'" data-pref="'+key+'" onclick="togglePref(\''+key+'\')" aria-label="'+label+'"></button></div>';
+}
+function togglePref(key){
+  YOU.prefs[key]=!YOU.prefs[key]; saveCurrentAccount(); applyPrefs(); rerenderSettings();
+}
+function setAppTheme(t){
+  YOU.prefs.theme=t; saveCurrentAccount(); applyPrefs(); rerenderSettings(); toast('App theme: '+t+' 🎨','ok');
+}
+function setFontScale(v){
+  YOU.prefs.fontScale=+v; saveCurrentAccount(); applyPrefs();
+  const lab=document.getElementById('fontScaleVal'); if(lab)lab.textContent=v+'%';
+}
+function setPrefSelect(key,val){
+  YOU.prefs[key]=val; saveCurrentAccount(); toast('Preference saved ✓','ok');
+}
+function settingsSectionHTML(section){
+  const a=ACCOUNTS[YOU.username]||{};
+  const p=YOU.profile||defaultProfile();
+  const prefs=YOU.prefs||defaultPrefs();
+  if(section==='account'){
+    const sts=[['online','Online','#23a55a'],['idle','Idle','#f0b232'],['dnd','Do Not Disturb','#f23f43'],['offline','Invisible','#80848e']];
+    return '<h2>Account</h2><p class="set-sub">Manage your account info, status and profile basics.</p>'
+      +'<div class="set-info"><span>ℹ️</span><span>This is a demo account stored in your browser. Real cross-device accounts need the backend in the README.</span></div>'
+      +'<label class="f-label">Display Name</label><input type="text" id="setName" value="'+esc(YOU.name)+'" maxlength="32">'
+      +'<label class="f-label">Username</label><input type="text" value="'+esc(YOU.username||'—')+'" disabled style="opacity:.6">'
+      +'<label class="f-label">Email</label><input type="text" value="'+esc(YOU.email||'—')+'" disabled style="opacity:.6">'
+      +'<label class="f-label">Signed in with</label><p style="color:var(--muted);font-size:.92rem">'+(a.provider==='google'?'Google (demo OAuth)':a.provider==='demo'?'Demo account':'Email & password')+'</p>'
+      +'<div style="margin-top:16px"><button class="btn btn-primary" onclick="saveSettings()">Save Account Changes</button></div>'
+      +'<label class="f-label">Status</label><div class="status-row">'+sts.map(function(s){ return '<button class="st-opt '+(state.myStatus===s[0]?'on':'')+'" data-st="'+s[0]+'" onclick="setMyStatus(\''+s[0]+'\');rerenderSettings()"><i style="background:'+s[2]+'"></i>'+s[1]+'</button>'; }).join('')+'</div>'
+      +'<div class="set-row"><div><h4>Age Group</h4><p>Demo accounts are treated as 18+ for full feature access.</p></div><b style="color:var(--bright)">Adult</b></div>'
+      +'<div class="set-row"><div><h4>Account Standing</h4><p>Your account is in good standing.</p></div><b style="color:#3dd27f">Good ✓</b></div>'
+      +'<div class="set-row"><div><h4>Disable your account</h4><p>Temporarily disable this demo account (you will be logged out).</p></div><button class="danger-btn" id="disableBtn" onclick="disableAccount(this)">Disable Account</button></div>'
+      +'<div class="set-row" style="border-bottom:none"><div><h4>Close your account</h4><p>Permanently delete this demo account, profile and avatar.</p></div><button class="danger-btn" id="deleteAccBtn" style="background:var(--red);border-color:var(--red);color:#fff" onclick="deleteAccount(this)">Delete Account</button></div>';
+  }
+  if(section==='profiles'){
+    const decoTiles=DECORATIONS.map(function(d){
+      return '<button class="pick-tile '+(p.decoration===d.id?'on':'')+'" onclick="setProfileField(\'decoration\',\''+d.id+'\')"><span class="av'+(d.id!=='none'?' deco-'+d.id:'')+'" style="width:42px;height:42px;margin:0 auto 7px;background:linear-gradient(135deg,#5865f2,#00a8fc)">'+esc(YOU.ini)+'</span><br>'+d.label+'</button>';
+    }).join('');
+    const styleTiles=NAME_STYLES.map(function(s){
+      return '<button class="pick-tile '+(p.nameStyle===s.id?'on':'')+'" onclick="setProfileField(\'nameStyle\',\''+s.id+'\')"><span class="dns dns-'+s.id+'" style="font-size:1.02rem">Kevin</span><br>'+s.label+'</button>';
+    }).join('');
+    const themeTiles=PROFILE_THEMES.map(function(t){
+      return '<button class="pick-tile '+(p.bannerGrad===t.id&&!p.bannerImage?'on':'')+'" onclick="setProfileField(\'bannerGrad\',\''+t.id+'\')"><span class="sw" style="background:'+t.css+'"></span>'+t.label+'</button>';
+    }).join('');
+    const effectTiles=EFFECTS.map(function(e){
+      return '<button class="pick-tile '+(p.effect===e.id?'on':'')+'" onclick="setProfileField(\'effect\',\''+e.id+'\')"><span class="sw pfx-'+e.id+'" style="background:#2b2d31"></span>'+e.label+'</button>';
+    }).join('');
+    const npTiles=NAMEPLATES.map(function(n){
+      return '<button class="pick-tile '+(p.nameplate===n.id?'on':'')+'" onclick="setProfileField(\'nameplate\',\''+n.id+'\')">'+(n.id==='none'?'<span class="sw" style="background:#2b2d31;display:grid;place-items:center;color:var(--muted)">None</span>':'<span class="sw np-'+n.id+'" style="display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem">Kevin</span>')+n.label+'</button>';
+    }).join('');
+    const conns=(p.connections||[]).map(function(c,i){
+      return '<div class="set-row"><div><h4>'+esc(c.icon||'🔗')+' '+esc(c.label)+'</h4><p>'+esc(c.url)+'</p></div><button class="icon-btn" title="Remove connection" onclick="removeConnection('+i+')">✕</button></div>';
+    }).join('');
+    return '<h2>Profiles</h2><p class="set-sub">Customize your nameplate, avatar decoration, display name style, theme &amp; banner — preview updates live.</p>'
+      +'<div class="pf-editor"><div class="pf-editor-col">'
+      +'<label class="f-label">Nameplate</label><div class="pick-grid">'+npTiles+'</div>'
+      +'<label class="f-label">Avatar &amp; Decoration</label>'
+      +'<div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="av'+decoClass('you')+'" id="setAvatarPrev" style="width:64px;height:64px;font-size:1.1rem;background:'+(YOU.avatarImage?'transparent':'linear-gradient(135deg,#5865f2,#00a8fc)')+'">'+avatarInner('you')+'</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="up-btn" onclick="pickFile(\'avatar\')">⬆ Upload avatar</button><button class="up-btn" onclick="removeAvatar()">Remove avatar</button></div></div>'
+      +'<div class="pick-grid">'+decoTiles+'</div>'
+      +'<label class="f-label">Display Name Style</label><div class="pick-grid">'+styleTiles+'</div>'
+      +'<label class="f-label">Profile Effect &amp; Frame</label><div class="pick-grid">'+effectTiles+'</div>'
+      +'<label class="f-label">Theme &amp; Banner</label><div class="pick-grid">'+themeTiles+'</div>'
+      +'<div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><button class="up-btn" onclick="pickFile(\'banner\')">⬆ Upload banner image</button>'+(p.bannerImage?'<button class="up-btn" onclick="removeBanner()">Remove banner</button>':'')+'</div>'
+      +'<label class="f-label">Bio <span style="float:right;text-transform:none;letter-spacing:0" id="bioCount">'+String(p.bio||'').length+'/190</span></label>'
+      +'<textarea id="pfBio" maxlength="190" placeholder="Tell everyone who you are…" oninput="updateBio(this)">'+esc(p.bio||'')+'</textarea>'
+      +'<label class="f-label">Pronouns</label><input type="text" id="pfPronouns" maxlength="24" value="'+esc(p.pronouns||'')+'" placeholder="they/them" onchange="setProfileField(\'pronouns\',this.value,true)">'
+      +'<label class="f-label">Connections</label>'+(conns||'<p style="color:var(--muted);font-size:.9rem;margin-bottom:8px">No connections yet — add GitHub, Roblox, your site…</p>')
+      +'<div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:9px;margin-top:10px"><input type="text" id="connLabel" placeholder="Label e.g. GitHub"><input type="text" id="connUrl" placeholder="github.com/you"><button class="btn btn-primary btn-sm" onclick="addConnection()">＋ Add</button></div>'
+      +'</div><div class="pf-preview-sticky"><label class="f-label" style="margin-top:0">Live Preview</label><div id="profilePreview">'+profileCardHTML('you')+'</div></div></div>';
+  }
+  if(section==='privacy'){
+    return '<h2>Privacy &amp; Safety</h2><p class="set-sub">Control who can message you and send friend requests.</p>'
+      +'<label class="f-label">Direct message requests from</label><select onchange="setPrefSelect(\'dmPerms\',this.value)">'
+      +['everyone','friends','nobody'].map(function(o){return '<option value="'+o+'" '+(prefs.dmPerms===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>'
+      +toggleHTML('friendRequests','Friend requests','Allow requests from people you find by username')
+      +toggleHTML('mentionEveryone','@everyone mentions','Allow @everyone and @here mentions to notify you')
+      +'<div class="set-info" style="margin-top:18px"><span>🛡️</span><span>Demo note: these preferences are saved locally on this device only.</span></div>';
+  }
+  if(section==='password'){
+    return '<h2>Password &amp; Security</h2><p class="set-sub">Change your password or add extra protection.</p>'
+      +'<label class="f-label">Current password</label><input type="password" id="curPass">'
+      +'<label class="f-label">New password</label><input type="password" id="newPass" placeholder="At least 6 characters">'
+      +'<div style="margin-top:14px"><button class="btn btn-primary" onclick="changePassword()">Change Password</button></div>'
+      +toggleHTML('twoFactor','Two-factor authentication (demo toggle)','Extra sign-in step — simulated locally')
+      +'<div class="set-row"><div><h4>Active sessions</h4><p>This browser · Discord² demo · now</p></div><b style="color:#3dd27f">Current</b></div>';
+  }
+  if(section==='appearance'){
+    const accents=[['blurple','linear-gradient(135deg,#5865f2,#9b5cff)','Blurple'],['sunset','linear-gradient(135deg,#ff6a3d,#ff2e7e)','Sunset'],['mint','linear-gradient(135deg,#00c48c,#00b3a4)','Mint'],['crimson','linear-gradient(135deg,#ef4444,#b91c1c)','Crimson']];
+    const appThemes=[['dark','Dark','#313338'],['light','Light','#f2f3f5'],['midnight','Midnight','#0d0d0f']];
+    return '<h2>Appearance</h2><p class="set-sub">App theme, accent color, text size and motion.</p>'
+      +'<label class="f-label">App Theme</label><div class="pick-grid">'+appThemes.map(function(t){ return '<button class="pick-tile '+(prefs.theme===t[0]?'on':'')+'" onclick="setAppTheme(\''+t[0]+'\')"><span class="sw" style="background:'+t[2]+';border:1px solid rgba(255,255,255,.15)"></span>'+t[1]+'</button>'; }).join('')+'</div>'
+      +'<label class="f-label">Accent Color</label><div class="pick-grid">'+accents.map(function(t){ return '<button class="pick-tile '+(prefs.accent===t[0]?'on':'')+'" data-accent-sw="'+t[0]+'" onclick="setTheme(\''+t[0]+'\')"><span class="sw" style="background:'+t[1]+'"></span>'+t[2]+'</button>'; }).join('')+'</div>'
+      +'<label class="f-label">Message text size · <span id="fontScaleVal">'+(prefs.fontScale||100)+'%</span></label><input type="range" min="85" max="125" value="'+(prefs.fontScale||100)+'" oninput="setFontScale(this.value)">'
+      +toggleHTML('compact','Compact mode','Tighter message and list spacing')
+      +toggleHTML('reduceMotion','Reduce motion','Disable animations across the app');
+  }
+  if(section==='voice'){
+    const devOpts=['Default microphone','USB Headset Mic','Built-in Microphone'];
+    const spkOpts=['Default output','USB Headset','Built-in Speakers'];
+    return '<h2>Voice &amp; Video</h2><p class="set-sub">Demo device settings (no real microphone access in this static build).</p>'
+      +'<label class="f-label">Input device</label><select onchange="setPrefSelect(\'mic\',this.value)">'+devOpts.map(function(o){return '<option '+(prefs.mic===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>'
+      +'<label class="f-label">Output device</label><select onchange="setPrefSelect(\'speaker\',this.value)">'+spkOpts.map(function(o){return '<option '+(prefs.speaker===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>'
+      +'<div class="set-row"><div><h4>Mic test</h4><p>Press test to animate the input meter.</p></div><div style="display:flex;align-items:center;gap:12px"><div class="meter" id="micMeter">'+('<i></i>'.repeat(10))+'</div><button class="up-btn" onclick="testMic(this)">Test</button></div></div>'
+      +toggleHTML('noiseSuppression','Noise suppression','Filter background noise (demo toggle)')
+      +toggleHTML('echoCancellation','Echo cancellation','Remove echo from your mic (demo toggle)');
+  }
+  if(section==='notifications'){
+    return '<h2>Notifications</h2><p class="set-sub">Choose how Discord² alerts you (saved locally).</p>'
+      +toggleHTML('notifDesktop','Desktop notifications','Show system notifications')
+      +toggleHTML('notifBadges','Unread badges','Show mention counts on servers')
+      +toggleHTML('notifSounds','Notification sounds','Play a sound for mentions (demo)');
+  }
+  if(section==='billing'){
+    const isNitro=prefs.plan==='nitro';
+    return '<h2>Nitro² &amp; Billing</h2><p class="set-sub">Demo billing — no real payments. Current plan: <b style="color:var(--bright)">'+(isNitro?'Nitro² 💎':'Free')+'</b></p>'
+      +'<div class="set-row"><div><h4>💎 Nitro²</h4><p>Animated avatar flair, bigger uploads, profile effects — simulated.</p></div>'+(isNitro?'<b style="color:#3dd27f">Active ✓</b>':'<button class="btn btn-primary btn-sm" onclick="setPlan(\'nitro\')">Upgrade (demo)</button>')+'</div>'
+      +'<div class="set-row"><div><h4>🚀 Server Boosts</h4><p>You have '+((prefs.boosts||0))+' boost'+((prefs.boosts||0)===1?'':'s')+' (demo).</p></div><button class="up-btn" onclick="buyBoost()">Boost (demo)</button></div>'
+      +'<div class="set-row"><div><h4>🎁 Gift Inventory</h4><p>'+(((prefs.gifts||[]).length)?(prefs.gifts||[]).join(', '):'Empty — claim a demo gift below.')+'</p></div><button class="up-btn" onclick="claimGift()">Claim demo gift</button></div>'
+      +'<div class="set-row" style="border-bottom:none"><div><h4>💳 Payment method</h4><p>No card on file (demo).</p></div><button class="up-btn" onclick="toast(\'Demo billing: no cards, no charges 💸\')">Add card</button></div>';
+  }
+  if(section==='language'){
+    const langs=['English','Tiếng Việt','日本語','한국어','Español','Français'];
+    return '<h2>Language &amp; Region</h2><p class="set-sub">Interface translation is not wired up in this demo — your selection is saved.</p>'
+      +'<label class="f-label">Language</label><select onchange="setPrefSelect(\'lang\',this.value)">'+langs.map(function(o){return '<option '+(prefs.lang===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>'
+      +'<label class="f-label">Date format</label><select onchange="setPrefSelect(\'dateFormat\',this.value)">'+['DD MMM YYYY','MM/DD/YYYY','YYYY-MM-DD'].map(function(o){return '<option '+(prefs.dateFormat===o?'selected':'')+'>'+o+'</option>';}).join('')+'</select>';
+  }
+  return '<h2>Settings</h2>';
+}
+function setProfileField(key,val,silent){
+  YOU.profile[key]=val; saveCurrentAccount(); updateMyAvatarUI(); rerenderSettings();
+  if(!silent) toast('Profile updated ✓','ok');
+}
+function updateBio(el){
+  YOU.profile.bio=el.value; saveCurrentAccount();
+  const c=document.getElementById('bioCount'); if(c)c.textContent=el.value.length+'/190';
+  refreshProfilePreview();
+}
+function removeBanner(){ YOU.profile.bannerImage=null; saveCurrentAccount(); rerenderSettings(); toast('Banner removed'); }
+function addConnection(){
+  const label=document.getElementById('connLabel').value.trim();
+  const url=document.getElementById('connUrl').value.trim();
+  if(!label||!url){ toast('Enter both a label and a URL.','err'); return; }
+  const icon=/github/i.test(label+url)?'🐙':/roblox/i.test(label+url)?'🎮':/twitch/i.test(label+url)?'🎬':/youtube/i.test(label+url)?'▶️':'🔗';
+  YOU.profile.connections.push({label:label,url:url.replace(/^https?:\/\//,''),icon:icon});
+  saveCurrentAccount(); rerenderSettings(); toast('Connection added ✓','ok');
+}
+function removeConnection(i){ YOU.profile.connections.splice(i,1); saveCurrentAccount(); rerenderSettings(); }
+function changePassword(){
+  const cur=document.getElementById('curPass').value, nw=document.getElementById('newPass').value;
+  const a=ACCOUNTS[YOU.username];
+  if(!a||a.passHash!==hashPw(cur,YOU.username)){ toast('Current password is incorrect.','err'); return; }
+  if(nw.length<6){ toast('New password must be at least 6 characters.','err'); return; }
+  a.passHash=hashPw(nw,YOU.username); saveAccounts(); toast('Password changed ✓','ok');
+  document.getElementById('curPass').value=''; document.getElementById('newPass').value='';
+}
+function setPlan(plan){ YOU.prefs.plan=plan; saveCurrentAccount(); rerenderSettings(); toast('Welcome to Nitro² 💎 (demo)','ok'); }
+function buyBoost(){ YOU.prefs.boosts=(YOU.prefs.boosts||0)+1; saveCurrentAccount(); rerenderSettings(); toast('Boost added 🚀 (demo)','ok'); }
+function claimGift(){ YOU.prefs.gifts=(YOU.prefs.gifts||[]).concat(['🎁 Nitro² Trial']); saveCurrentAccount(); rerenderSettings(); toast('Gift claimed 🎁','ok'); }
+let _micTimer=null;
+function testMic(btn){
+  const meter=document.getElementById('micMeter'); if(!meter)return;
+  if(_micTimer){ clearInterval(_micTimer); _micTimer=null; btn.textContent='Test'; meter.querySelectorAll('i').forEach(function(b){b.style.height='8px';b.classList.remove('hot');}); return; }
+  btn.textContent='Stop';
+  _micTimer=setInterval(function(){
+    const bars=meter.querySelectorAll('i'); const lvl=Math.floor(Math.random()*7)+2;
+    bars.forEach(function(b,i){ const on=i<lvl; b.style.height=(8+i*2)+'px'; b.classList.toggle('hot',on); });
+  },160);
+  setTimeout(function(){ if(_micTimer){ clearInterval(_micTimer); _micTimer=null; const b2=btn; if(b2)b2.textContent='Test'; } },4000);
+}
+function disableAccount(btn){
+  if(btn.dataset.arm!=='1'){ btn.dataset.arm='1'; btn.textContent='Click again to confirm'; return; }
+  const a=ACCOUNTS[YOU.username]; if(a){ a.disabled=true; saveAccounts(); }
+  toast('Account disabled (demo)','err'); setTimeout(logout,500);
+}
+function deleteAccount(btn){
+  if(btn.dataset.arm!=='1'){ btn.dataset.arm='1'; btn.textContent='Click again to permanently delete'; return; }
+  delete ACCOUNTS[YOU.username]; saveAccounts();
+  try{ localStorage.removeItem(LS_SES); }catch(e){}
+  location.reload();
 }
 function setTheme(k){
   document.body.dataset.accent=k;
+  if(YOU.prefs){ YOU.prefs.accent=k; saveCurrentAccount(); }
   document.querySelectorAll('.theme-sw').forEach(function(el){ el.classList.toggle('on',el.dataset.th===k); });
-  toast('Theme: '+k+' ✨','ok');
+  document.querySelectorAll('[data-accent-sw]').forEach(function(el){ el.classList.toggle('on',el.dataset.accentSw===k); });
+  toast('Accent: '+k+' ✨','ok');
 }
 function setMyStatus(k){
   state.myStatus=k;
@@ -900,13 +1299,14 @@ function setMyStatus(k){
 function saveSettings(){
   const inp=document.getElementById('setName'); const v=inp?inp.value.trim():'';
   if(v){ YOU.name=v; YOU.ini=initialsOf(v); }
-  saveCurrentAccount(); updateMyAvatarUI();
-  closeModal(); renderAll(); toast('Settings saved 💾','ok');
+  saveCurrentAccount(); updateMyAvatarUI(); renderAll(); rerenderSettings();
+  toast('Settings saved 💾','ok');
 }
 function removeAvatar(){
   YOU.avatarImage=null; saveCurrentAccount(); updateMyAvatarUI();
   const p=document.getElementById('setAvatarPrev');
   if(p){ p.style.background='linear-gradient(135deg,#5865f2,#00a8fc)'; p.innerHTML=avatarInner('you'); }
+  refreshProfilePreview();
   toast('Avatar removed');
 }
 
@@ -918,7 +1318,7 @@ function hashPw(pw,salt){ let h=5381; const s=String(pw)+':'+salt; for(let i=0;i
 function saveAccounts(){ try{ localStorage.setItem(LS_ACC,JSON.stringify(ACCOUNTS)); }catch(e){} }
 function createAccount(username,displayName,email,password,provider){
   const uname=String(username).trim().toLowerCase();
-  ACCOUNTS[uname]={username:uname,displayName:String(displayName||username).trim(),email:String(email||'').trim().toLowerCase(),passHash:hashPw(password,uname),provider:provider||'local',avatar:null,grad:gradForKey(uname),status:'online',created:Date.now()};
+  ACCOUNTS[uname]={username:uname,displayName:String(displayName||username).trim(),email:String(email||'').trim().toLowerCase(),passHash:hashPw(password,uname),provider:provider||'local',avatar:null,grad:gradForKey(uname),status:'online',created:Date.now(),profile:defaultProfile(),prefs:defaultPrefs()};
   saveAccounts(); return uname;
 }
 function findAccount(id){
@@ -929,8 +1329,10 @@ function findAccount(id){
 }
 function applyAccount(username){
   const a=ACCOUNTS[username]; if(!a) return false;
+  a.profile=Object.assign(defaultProfile(),a.profile||{}); a.prefs=Object.assign(defaultPrefs(),a.prefs||{}); saveAccounts();
   YOU.username=username; YOU.name=a.displayName||username; YOU.email=a.email||''; YOU.avatarImage=a.avatar||null; YOU.ini=initialsOf(YOU.name);
-  state.myStatus=a.status||'online';
+  YOU.profile=a.profile; YOU.prefs=a.prefs;
+  state.myStatus=a.status||'online'; applyPrefs();
   localStorage.setItem(LS_SES,username);
   const dot=document.getElementById('myDot'); if(dot)dot.style.background=STATUS_COLOR[state.myStatus]||STATUS_COLOR.online;
   const lab=document.getElementById('myStatusLabel'); if(lab)lab.textContent={online:'Online',idle:'Idle',dnd:'Do Not Disturb',offline:'Invisible'}[state.myStatus];
@@ -938,9 +1340,18 @@ function applyAccount(username){
 }
 function saveCurrentAccount(){
   if(!YOU.username||!ACCOUNTS[YOU.username])return;
-  const a=ACCOUNTS[YOU.username]; a.displayName=YOU.name; a.avatar=YOU.avatarImage; a.status=state.myStatus; saveAccounts();
+  const a=ACCOUNTS[YOU.username]; a.displayName=YOU.name; a.avatar=YOU.avatarImage; a.status=state.myStatus; a.profile=YOU.profile; a.prefs=YOU.prefs; saveAccounts();
+}
+function applyPrefs(){
+  const p=YOU.prefs||defaultPrefs();
+  document.body.dataset.theme=p.theme||'dark';
+  if(p.accent&&p.accent!=='blurple') document.body.dataset.accent=p.accent; else document.body.dataset.accent=p.accent||'blurple';
+  document.documentElement.style.setProperty('--msgfs',((p.fontScale||100)/100*0.93)+'rem');
+  document.body.classList.toggle('compact',!!p.compact);
+  document.body.classList.toggle('reduce-motion',!!p.reduceMotion);
 }
 function loginSuccess(username){
+  if(ACCOUNTS[username]&&ACCOUNTS[username].disabled){ showAuthError('This account has been disabled (demo). Use "Reset demo data" in Settings on another account, or clear site data.'); return; }
   if(!applyAccount(username)){ showAuthError('Could not start session. Try again.'); return; }
   document.getElementById('authView').classList.add('hidden');
   renderAll(); toast('Welcome, '+YOU.name+' 🎉','ok');
@@ -1056,7 +1467,8 @@ document.getElementById('fileInput').addEventListener('change',async function(e)
   const file=e.target.files&&e.target.files[0]; if(!file)return;
   try{
     const data=await fileToResizedDataURL(file, filePurpose==='attach'?1000:600);
-    if(filePurpose==='avatar'){ YOU.avatarImage=data; saveCurrentAccount(); updateMyAvatarUI(); const p=document.getElementById('setAvatarPrev'); if(p){p.style.background='transparent'; p.innerHTML=avatarInner('you');} toast('Avatar updated ✓','ok'); }
+    if(filePurpose==='avatar'){ YOU.avatarImage=data; saveCurrentAccount(); updateMyAvatarUI(); const p=document.getElementById('setAvatarPrev'); if(p){p.style.background='transparent'; p.innerHTML=avatarInner('you');} refreshProfilePreview(); toast('Avatar updated ✓','ok'); }
+    else if(filePurpose==='banner'){ YOU.profile.bannerImage=await fileToResizedDataURL(file,1200); saveCurrentAccount(); refreshProfilePreview(); toast('Banner updated ✓','ok'); }
     else if(filePurpose==='createServer'){ CREATE_SRVR.image=data; syncCreateServerState(); }
     else if(filePurpose==='editServer'){ EDIT_SRVR.image=data; syncEditServerState(); updateEditPreview(); }
     else if(filePurpose==='attach'){ addImageMessage(data); }

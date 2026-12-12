@@ -23,6 +23,19 @@ python3 -m http.server 8000
 
 > ⚠️ **Backend limit:** GitHub Pages is static hosting — there is no server, so accounts/messages live in each browser's local storage and can't sync between devices/people yet. For real cross-device accounts (including true Google OAuth), plug in a free backend like [Supabase](https://supabase.com) (Postgres + Auth + Storage): replace the `ACCOUNTS`/storage layer with Supabase calls and the UI stays the same.
 
+## Profiles & Settings
+
+The gear icon now opens a full Discord-style settings page (left nav + content sections, searchable):
+
+- **Profiles** — the profile editor from Discord: nameplate picker, avatar upload + decorations (Aurora/Ember/Frost/Gold/Crown), display name styles (Default, Gradient, Rainbow, GTA Bold, Neon Glow, Mono), profile effect/frame glow, theme & banner (9 gradient themes or upload your own banner image), bio with auto-links, pronouns, and connections (GitHub/Roblox/etc.) — with a **live preview** that updates as you click. Clicking your own name/avatar in the bottom panel opens your profile card.
+- **Account** — display name, status picker, account standing, disable/delete account (both really work locally)
+- **Appearance** — Dark / Light / Midnight app themes, accent colors, message text size, compact mode, reduce motion
+- **Password & Security** — change password, 2FA demo toggle, sessions
+- **Privacy & Safety / Notifications / Voice & Video / Language** — working preference toggles & selects (including a mic-test meter animation)
+- **Nitro² & Billing** — demo plan upgrade, boosts, gift inventory
+
+Profile styles (name style, decoration, banner, bio, connections) apply everywhere: messages, member list, friends, and profile popovers.
+
 ## What's interactive
 
 - **Create server** (`+` in the rail) — name, description, uploaded icon **image**, emoji icon, or theme color; edit/delete your servers from Server Settings
