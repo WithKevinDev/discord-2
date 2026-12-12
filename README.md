@@ -50,6 +50,16 @@ Server Settings (server name dropdown → Server Settings) is now tabbed:
 
 Try AutoMod: open a server → Server Settings → AutoMod → block the word `badword`, save, then send a message containing it.
 
+## Right-click menus, token login & more features
+
+- **Right-click everything** — channels (Mark as Read, Favourites, Invite, Open in New Tab, Pin to Top, Copy Link/ID, Mute, Notification Settings, Move to…, Edit, Duplicate, Slowmode, Delete), messages (Reply, React submenu, Edit, Pin, Copy Text, Forward…, Create Thread, View Image, Report, Delete), members (Profile, Message, Call, Add/Remove Friend, Mute, Block, Copy Username/ID, Kick/Ban…), servers, DMs (incl. Close DM), and categories — all with working submenus
+- **Token login (F12)** — every account gets a `D2.…` session token. In DevTools console run `Discord2.login("D2.…")`, or use “Use a token instead” on the login screen, or set `localStorage.setItem('d2v2_token','D2.…')` and refresh to stay signed in. Console API: `Discord2.whoami()`, `Discord2.logout()`, `Discord2.help()`. View/copy/regenerate your token in Settings → Password & Security. *(Discord² demo tokens only — real Discord tokens are rejected, never paste one anywhere.)*
+- **Global search** (`Ctrl+K`) across messages, channels, people and servers — click a result to jump there with the message highlighted. Plus keyboard shortcuts (`?` for the list, `Alt+1–9` servers, `Ctrl+B` sidebar, `Ctrl+Shift+M` mute)
+- **Chat extras** — reply quoting, poll creator (📊), stickers, bot commands (`!help`, `!8ball`, `!roll`, `!coinflip`, `!remind`, `!clear`), paste images from clipboard, image lightbox + download, forward messages, threads, announce channels (📣), per-channel notification modes & muting, unread badges with a live title counter (`(3) Discord² | …`), favourites section, pinned channels float to top
+- **Invites with real links** — generate `#invite/CODE` links (use limits supported); opening one joins the server. URLs are also routable: `#server/channel` deep-links
+- **Quests, Shop & Orbs** — claim the daily quest for 500 Orbs, spend them in the Shop on locked cosmetics (Galaxy/Fire avatar rings, Prism frame, Comet banner) that equip onto your profile; Nitro² modal in the sidebar; server Discover catalog to join new communities
+- **More profile/settings** — custom status text, shop-locked cosmetic tiles in the profile editor, server banner image + boosts with levels, block users (their messages hide behind “Reveal”), remove/re-add friends, sound effects toggle, desktop-notification permission, and one-click JSON data export
+
 ## What's interactive
 
 - **Create server** (`+` in the rail) — name, description, uploaded icon **image**, emoji icon, or theme color; edit/delete your servers from Server Settings
