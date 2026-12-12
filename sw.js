@@ -1,14 +1,14 @@
 /* Discord² service worker — cache-first for app shell, runtime cache for the rest */
-const CACHE = 'discord2-v1';
+const CACHE = 'discord2-v2';
 const CORE = [
   './',
   './index.html',
   './manifest.webmanifest',
   './assets/favicon.svg',
-  './css/base.css', './css/auth.css', './css/effects.css', './css/extras.css', './css/polish.css',
+  './css/base.css', './css/auth.css', './css/effects.css', './css/extras.css', './css/polish.css', './css/profile-fx.css',
   './js/data/users.js', './js/data/servers.js', './js/data/messages.js',
   './js/state.js', './js/rail.js', './js/sidebar.js', './js/chat.js', './js/friends.js',
-  './js/profile.js', './js/voice.js', './js/settings.js', './js/accounts.js', './js/persistence.js',
+  './js/profile.js', './js/profile-fx.js', './js/voice.js', './js/settings.js', './js/accounts.js', './js/persistence.js',
   './js/uploads.js', './js/servers-create.js', './js/channels-create.js',
   './js/management.js', './js/features.js', './js/render.js',
 ];

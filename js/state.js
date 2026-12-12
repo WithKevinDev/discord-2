@@ -16,7 +16,8 @@ function userOf(u){
   return {name:a.displayName||u, grad:a.grad||gradForKey(u), ini:initialsOf(a.displayName||u), status:a.status||'online', color:'#dbdee1', avatarImage:a.avatar||null, activity:a.customStatus||'Discord² member', email:a.email, idnum:a.idnum, profile:Object.assign(defaultProfile(),a.profile||{})};
 }
 function avatarInner(u){ const usr=userOf(u); if(!usr) return '';
-  return (usr.avatarImage?'<img src="'+usr.avatarImage+'" alt="">':esc(usr.ini))+'<span class="dot" style="background:'+(STATUS_COLOR[usr.status]||STATUS_COLOR.online)+'"></span>'; }
+  const deco=(typeof decoSVG==='function')?decoSVG(profileOf(u).decoration):'';
+  return deco+(usr.avatarImage?'<img src="'+usr.avatarImage+'" alt="">':esc(usr.ini))+'<span class="dot" style="background:'+(STATUS_COLOR[usr.status]||STATUS_COLOR.online)+'"></span>'; }
 function avatarHTML(u,size){ const usr=userOf(u); if(!usr) return '';
   return '<div class="av'+decoClass(u)+'" style="background:'+(usr.avatarImage?'transparent':usr.grad)+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+avatarInner(u)+'</div>'; }
 function accountUsernames(){ return Object.keys(ACCOUNTS).filter(function(u){return u!==YOU.username;}); }

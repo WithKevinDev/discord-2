@@ -1,0 +1,59 @@
+/* Discord² profile effects v2 — original CSS/SVG/JS particle & decoration system.
+   Inspired by the effect *types* in DTACat's Discord-Profiles-Plus (elements,
+   animated gradients, full-card overlays). No code or assets copied from that
+   repo (it ships no license) and no Discord collectible artwork is used. */
+
+/* ---------- card polish ---------- */
+.profile-pop{animation:pfPop .38s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pfPop{from{opacity:0;transform:scale(.82) translateY(16px)}to{opacity:1;transform:none}}
+.pf-card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 42%),var(--side)}
+.pf-banner::before{content:'';position:absolute;left:0;right:0;bottom:0;height:58px;background:linear-gradient(to top,var(--side),transparent);z-index:1;pointer-events:none}
+.pf-banner::after{z-index:2}
+.pf-banner-anim{background-size:280% 280%!important;animation:gradShift 9s ease infinite}
+@keyframes gradShift{0%,100%{background-position:0% 42%}50%{background-position:100% 58%}}
+.pf-card2{border:1px solid rgba(255,255,255,.05)}
+.pf-title-line{height:3px;border-radius:99px;margin-top:10px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
+.pfx-vortex .pf-banner::after{background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(0,212,255,.38) 55deg,transparent 125deg,rgba(155,92,255,.32) 205deg,transparent 285deg,rgba(255,255,255,.14) 330deg,transparent 360deg);inset:-45%;animation:spinSlow 8s linear infinite}
+.pfx-rocks .pf-banner::after{background:linear-gradient(to top,rgba(120,90,60,.35),transparent 55%)}
+.pfx-mastery{box-shadow:0 0 0 1px rgba(0,212,255,.4),0 0 30px rgba(0,212,255,.3)}
+.pfx-leaves,.pfx-snowfx,.pfx-hearts,.pfx-bubbles{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.35)}
+
+/* ---------- particle layer ---------- */
+.pf-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5;transition:opacity .45s ease}
+.pf-card:hover .pf-particles{opacity:.22}
+.pf-particles i{position:absolute;font-style:normal;line-height:1;opacity:0;will-change:transform,opacity}
+.pf-particles .rise{bottom:-30px;animation-name:pfRise;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes pfRise{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  8%{opacity:var(--op,.92)}
+  50%{transform:translate3d(var(--sw,16px),-320px,0) rotate(170deg)}
+  92%{opacity:var(--op,.92)}
+  100%{transform:translate3d(calc(var(--sw,16px) * -1),-620px,0) rotate(340deg);opacity:0}
+}
+.pf-particles .fall{top:-30px;animation-name:pfFall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes pfFall{
+  0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}
+  8%{opacity:var(--op,.92)}
+  50%{transform:translate3d(var(--sw,20px),320px,0) rotate(180deg)}
+  92%{opacity:var(--op,.92)}
+  100%{transform:translate3d(calc(var(--sw,20px) * -1),640px,0) rotate(350deg);opacity:0}
+}
+.pf-particles .twk{animation:pfTwk var(--dur,2.4s) ease-in-out infinite alternate}
+@keyframes pfTwk{from{opacity:.12;transform:scale(.65) rotate(0deg)}to{opacity:1;transform:scale(1.3) rotate(45deg)}}
+.pf-particles .bub{border-radius:50%;border:2px solid rgba(255,255,255,.5);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.7),rgba(255,255,255,.05) 62%);bottom:-34px;animation-name:pfRise;animation-timing-function:linear;animation-iteration-count:infinite}
+
+/* ---------- SVG avatar decorations ---------- */
+.av .deco-svg{position:absolute;inset:-24%;width:148%;height:148%;pointer-events:none;overflow:visible;z-index:3}
+.deco-svg .spin-a{transform-box:fill-box;transform-origin:center;animation:spinSlow 10s linear infinite}
+.deco-svg .spin-b{transform-box:fill-box;transform-origin:center;animation:spinRev 15s linear infinite}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+.deco-svg .bob{animation:bobY 2.6s ease-in-out infinite}
+.deco-svg .bob2{animation:bobY 3.1s ease-in-out -1.2s infinite}
+@keyframes bobY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.deco-svg .flick{transform-box:fill-box;transform-origin:center bottom;animation:flickSVG 1.3s ease-in-out infinite alternate}
+@keyframes flickSVG{from{opacity:.65;transform:scale(.9) rotate(-2deg)}to{opacity:1;transform:scale(1.1) rotate(2deg)}}
+.deco-svg .twk2{animation:twinkle 1.9s ease-in-out infinite alternate}
+.deco-svg .flash{animation:flashBolt 2.6s linear infinite}
+@keyframes flashBolt{0%,86%{opacity:1}88%,92%{opacity:.12}94%,100%{opacity:1}}
+.deco-svg.hue-rot{animation:hueSpin 4s linear infinite}
+@keyframes hueSpin{to{filter:hue-rotate(360deg)}}

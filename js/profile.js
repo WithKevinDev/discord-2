@@ -31,7 +31,9 @@ function profileCardHTML(uid){
   const p=Object.assign(defaultProfile(),u.profile||{});
   const isYou=uid==='you';
   const banner=p.bannerImage?'<img src="'+p.bannerImage+'" alt="">':'';
-  const bannerStyle=p.bannerImage?'':' style="background:'+themeCss(p.bannerGrad)+'"';
+  const themeObj=PROFILE_THEMES.find(function(t){return t.id===p.bannerGrad;});
+  const bannerStyle=p.bannerImage?'':' style="background:'+themeCss(p.bannerGrad)+(themeObj&&themeObj.animated?';background-size:280% 280%':'')+'"';
+  const bannerClass='pf-banner'+(themeObj&&themeObj.animated&&!p.bannerImage?' pf-banner-anim':'');
   let badges=(p.badges||[]).slice();
   const acct=ACCOUNTS[isYou?YOU.username:uid];
   if(acct&&acct.prefs&&acct.prefs.plan==='nitro'&&badges.indexOf('💎 Nitro²')<0) badges.unshift('💎 Nitro²');
@@ -39,11 +41,12 @@ function profileCardHTML(uid){
   if(!badges.length) badges=['⭐ Member'];
   const statusText=u.status==='online'?'Online':u.status==='idle'?'Idle':u.status==='dnd'?'Do Not Disturb':'Offline';
   let html='<div class="pf-card pfx-'+esc(p.effect||'none')+'">'
-    +'<div class="pf-banner"'+bannerStyle+'>'+banner+'</div>'
+    +'<div class="'+bannerClass+'"'+bannerStyle+'>'+banner+'</div>'
+    +(typeof particlesHTML==='function'?particlesHTML(p.effect,uid):'')
     +'<div class="pf-body">'
     +'<div class="av pf-av'+decoClass(uid)+'" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</div>'
     +'<div class="pf-name"><span class="'+dnsClass(uid)+'" style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</span></div>'
-    +'<div class="pf-handle">@'+esc(isYou?YOU.username:uid)+(p.pronouns?' • '+esc(p.pronouns):'')+' · '+statusText+'</div>'
+    +'<div class="pf-handle">@'+esc(isYou?YOU.username:uid)+(p.pronouns?' • '+esc(p.pronouns):'')+' · '+statusText+'</div><div class="pf-title-line"></div>'
     +'<div class="pf-badges">'+badges.map(function(b){return '<span class="badge-chip">'+esc(b)+'</span>';}).join('')+'</div>';
   if(p.nameplate&&p.nameplate!=='none'){
     html+='<div class="np-bar np-'+esc(p.nameplate)+'"><span class="av" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</span><span class="'+dnsClass(uid)+'">'+esc(u.name)+'</span><span style="margin-left:auto;opacity:.75;font-size:.75rem">NAMEPLATE</span></div>';

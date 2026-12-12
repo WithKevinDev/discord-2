@@ -80,18 +80,19 @@ function settingsSectionHTML(section){
     const decoTiles=DECORATIONS.map(function(d){
       const locked=d.id!=='none'&&ownedCos.indexOf('deco:'+d.id)<0;
       const click=locked?"toast('🔒 Unlock Galaxy/Fire Rings in the Shop (sidebar)','err')":"setProfileField('decoration','"+d.id+"')";
-      return '<button class="pick-tile '+(p.decoration===d.id?'on':'')+(locked?' locked-tile':'')+'" onclick="'+click+'"><span class="av'+(d.id!=='none'?' deco-'+d.id:'')+'" style="width:42px;height:42px;margin:0 auto 7px;background:linear-gradient(135deg,#5865f2,#00a8fc)">'+esc(YOU.ini)+'</span><br>'+d.label+'</button>';
+      return '<button class="pick-tile '+(p.decoration===d.id?'on':'')+(locked?' locked-tile':'')+'" onclick="'+click+'"><span class="av'+(d.id!=='none'?' deco-'+d.id:'')+'" style="width:42px;height:42px;margin:0 auto 7px;background:linear-gradient(135deg,#5865f2,#00a8fc)">'+(typeof decoSVG==='function'?decoSVG(d.id):'')+esc(YOU.ini)+'</span><br>'+d.label+'</button>';
     }).join('');
     const styleTiles=NAME_STYLES.map(function(s){
       return '<button class="pick-tile '+(p.nameStyle===s.id?'on':'')+'" onclick="setProfileField(\'nameStyle\',\''+s.id+'\')"><span class="dns dns-'+s.id+'" style="font-size:1.02rem">Kevin</span><br>'+s.label+'</button>';
     }).join('');
     const themeTiles=PROFILE_THEMES.map(function(t){
-      return '<button class="pick-tile '+(p.bannerGrad===t.id&&!p.bannerImage?'on':'')+'" onclick="setProfileField(\'bannerGrad\',\''+t.id+'\')"><span class="sw" style="background:'+t.css+'"></span>'+t.label+'</button>';
+      return '<button class="pick-tile '+(p.bannerGrad===t.id&&!p.bannerImage?'on':'')+'" onclick="setProfileField(\'bannerGrad\',\''+t.id+'\')"><span class="sw'+(t.animated?' pf-banner-anim':'')+'" style="background:'+t.css+(t.animated?';background-size:280% 280%':'')+'"></span>'+t.label+(t.animated?' 🌊':'')+'</button>';
     }).join('');
+    const FX_GLYPH={sparkles:'✨',hearts:'💗',snow:'❄️',leaves:'🍃',bubbles:'🫧',vortex:'🌀',rocks:'🪨',mastery:'◆',fire:'🔥',stars:'★',rain:'🌧️',aurora:'🌌',pride:'🌈',prism:'🔮',comet:'☄️',glow:'💜',neon:'💙',ember:'🧡',gold:'💛'};
     const effectTiles=EFFECTS.map(function(e){
       const locked=e.id!=='none'&&ownedCos.indexOf('fx:'+e.id)<0;
       const click=locked?"toast('🔒 Unlock Prism/Comet in the Shop (sidebar)','err')":"setProfileField('effect','"+e.id+"')";
-      return '<button class="pick-tile '+(p.effect===e.id?'on':'')+(locked?' locked-tile':'')+'" onclick="'+click+'"><span class="sw pfx-'+e.id+'" style="background:#2b2d31"></span>'+e.label+'</button>';
+      return '<button class="pick-tile '+(p.effect===e.id?'on':'')+(locked?' locked-tile':'')+'" onclick="'+click+'"><span class="sw pfx-'+e.id+'" style="background:#2b2d31;display:grid;place-items:center;font-size:1.15rem">'+(FX_GLYPH[e.id]||'')+'</span>'+e.label+'</button>';
     }).join('');
     const npTiles=NAMEPLATES.map(function(n){
       return '<button class="pick-tile '+(p.nameplate===n.id?'on':'')+'" onclick="setProfileField(\'nameplate\',\''+n.id+'\')">'+(n.id==='none'?'<span class="sw" style="background:#2b2d31;display:grid;place-items:center;color:var(--muted)">None</span>':'<span class="sw np-'+n.id+'" style="display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem">Kevin</span>')+n.label+'</button>';
