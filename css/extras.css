@@ -1,0 +1,45 @@
+/* ---------- context menus & extras ---------- */
+.ctx-menu{position:fixed;z-index:500;min-width:224px;background:#111214;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:6px;box-shadow:0 22px 54px rgba(0,0,0,.65);animation:popIn .14s ease both}
+.ctx-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 11px;border-radius:7px;font-size:.88rem;font-weight:600;color:#c4c9ce;position:relative;white-space:nowrap}
+.ctx-item:hover{background:var(--accent);color:#fff}
+.ctx-item.danger{color:#f38688}.ctx-item.danger:hover{background:var(--red);color:#fff}
+.ctx-item.disabled{opacity:.45;pointer-events:none}
+.ctx-item .arr{margin-left:auto;font-size:.75rem}
+.ctx-sep{height:1px;background:rgba(255,255,255,.09);margin:5px 8px}
+.ctx-sub{position:absolute;left:calc(100% - 4px);top:-6px;min-width:190px;background:#111214;border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:6px;box-shadow:0 22px 54px rgba(0,0,0,.65);display:none;z-index:501}
+.ctx-item:hover>.ctx-sub{display:block}
+.reply-bar{display:flex;align-items:center;gap:9px;background:var(--side);border:1px solid rgba(255,255,255,.09);border-bottom:none;border-radius:12px 12px 0 0;padding:9px 14px;font-size:.84rem;color:var(--muted);margin:0 2px}
+.reply-bar b{color:var(--bright)}
+.reply-bar button{margin-left:auto;color:var(--muted);font-size:.95rem}
+.reply-bar button:hover{color:#fff}
+.reply-quote{border-left:3px solid var(--accent);background:rgba(88,101,242,.1);color:var(--muted);font-size:.8rem;padding:5px 10px;border-radius:0 8px 8px 0;margin-bottom:6px;max-width:560px}
+.reply-quote b{color:#c9d1ff}
+.msg.flash{background:rgba(88,101,242,.28)!important;animation:flashFade 1.8s ease both}
+@keyframes flashFade{from{background:rgba(88,101,242,.45)}to{background:rgba(88,101,242,.06)}}
+.blocked-msg{display:flex;align-items:center;gap:10px;color:var(--muted2);font-size:.86rem;padding:7px 10px;font-style:italic}
+.blocked-msg button{font-style:normal;background:rgba(255,255,255,.08);padding:5px 11px;border-radius:7px;font-weight:700;font-size:.78rem;color:var(--text)}
+.blocked-msg button:hover{background:var(--accent);color:#fff}
+.search-result{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:9px;color:var(--text);font-size:.9rem}
+.search-result:hover{background:var(--hover)}
+.search-result small{display:block;color:var(--muted2);font-size:.76rem}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+.shop-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:16px;text-align:center}
+.shop-item .prev{height:64px;border-radius:10px;display:grid;place-items:center;margin-bottom:11px;overflow:hidden}
+.shop-item h4{font-size:.92rem;color:var(--bright);margin-bottom:4px}
+.shop-item p{color:var(--muted);font-size:.8rem;margin-bottom:11px;line-height:1.45}
+.quest-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:10px 0 16px}
+.quest-bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:99px;transition:width .6s ease}
+.locked-tile{opacity:.55}
+.sticker-btn{font-size:2.6rem;padding:10px;border-radius:14px}
+.sticker-btn:hover{background:var(--hover);transform:scale(1.12)}
+.sticker-btn{transition:transform .15s}
+body.side-collapsed .side{display:none}
+.token-code{font-family:ui-monospace,Menlo,monospace;background:#1a1b1e;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:11px 13px;font-size:.82rem;color:#a5d6a7;word-break:break-all;line-height:1.6}
+.deco-galaxy{box-shadow:0 0 0 3px #818cf8,0 0 20px rgba(129,140,248,.9),0 0 34px rgba(217,70,239,.5)}
+.deco-fire{box-shadow:0 0 0 3px #ff6a00,0 0 22px rgba(255,140,0,.95);animation:decoPulse2 1.2s ease-in-out infinite}
+.pfx-prism{animation:prideGlow 1.6s linear infinite}
+.pfx-comet .pf-banner::after{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);background-size:260% 100%;animation:cometMove 2.8s linear infinite}
+@keyframes cometMove{from{background-position:120% 0}to{background-position:-120% 0}}
+.pfx-comet{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 30px rgba(186,230,253,.45)}
+.srv-banner{height:62px;flex-shrink:0;position:relative;overflow:hidden}
+.srv-banner img{width:100%;height:100%;object-fit:cover;display:block}

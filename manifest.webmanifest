@@ -1,0 +1,13 @@
+{
+  "name": "Discord²",
+  "short_name": "Discord²",
+  "description": "A Discord-style chat app concept: servers, channels, friends, voice stages, polls and clips.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#313338",
+  "theme_color": "#5865f2",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

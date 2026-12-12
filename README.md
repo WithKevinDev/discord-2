@@ -2,7 +2,7 @@
 
 A clean, self-contained Discord-style chat app concept — rebuilt as a static website.
 
-> **Note:** This is a fan-made demo inspired by Discord's layout. It is **not** affiliated with Discord Inc., and it does not contain Discord's code or assets. The original saved page (`page-….html`) depended on Discord's own `/assets/*.js` bundles, so the UI was rebuilt from scratch in a single `index.html` with no build step.
+> **Note:** This is a fan-made demo inspired by Discord's layout. It is **not** affiliated with Discord Inc., and it does not contain Discord's code or assets. The original saved page (`page-….html`) depended on Discord's own `/assets/*.js` bundles, so the UI was rebuilt from scratch as a static multi-file project (no build step — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 ## Run it
 
@@ -76,6 +76,21 @@ Try AutoMod: open a server → Server Settings → AutoMod → block the word `b
 - **Profiles** — click any avatar/member to open their profile card, message or mute them
 - **Settings** (gear icon) — change display name, status, and accent theme (Blurple / Sunset / Mint / Crimson)
 - **Responsive** — sidebar collapses behind a menu button on small screens
+
+## Project structure
+
+```
+index.html                  markup only (auth screen + app shell)
+css/                        base · auth · effects · extras · polish
+js/                         data/ (users, servers, messages) + state, rail,
+                            sidebar, chat, friends, profile, voice, settings,
+                            accounts, persistence, uploads, servers-create,
+                            channels-create, management, features, render
+assets/                     favicon.svg, avatars/*.svg (bots), banners/*.svg
+manifest.webmanifest        PWA manifest
+sw.js                       service worker (offline cache)
+docs/ARCHITECTURE.md        file map + how the scripts fit together
+```
 
 ## Deploy (GitHub Pages)
 
