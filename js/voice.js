@@ -6,6 +6,8 @@ function joinVoice(chId,name){
   state.voice={server:state.server,channel:chId,name:name};
   if(ch&&ch.users.indexOf('you')===-1)ch.users.push('you');
   renderAll(); openStage(name); toast('Connected to '+name+' 🔊','ok');
+  if(YOU.prefs){ YOU.prefs.joinedVoice=true; saveCurrentAccount(); }
+  if(typeof checkAchievement==='function')checkAchievement('voice-joined');
 }
 function leaveVoice(){
   if(state.voice&&SERVERS[state.voice.server]){ const ch=SERVERS[state.voice.server].cats.flatMap(function(c){return c.items;}).find(function(c){return c.id===state.voice.channel;}); if(ch)ch.users=ch.users.filter(function(u){return u!=='you';}); }
@@ -23,14 +25,19 @@ function openStage(name){
   $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">'
     +'<div class="modal-head"><h3>🔊 '+esc(name)+' <span style="color:var(--muted2);font-size:.82rem;font-weight:500">· '+(people.length+1)+' in here</span></h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
     +'<div class="stage-grid" id="stageGrid">'
-    + people.map(function(uid){ const u=userOf(uid); return '<div class="stage-tile" data-tile="'+uid+'">'+avatarHTML(uid,56)+'<span style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</span><span class="mic-state">'+(uid==='mika'?'🎙️':'🔇')+'</span></div>'; }).join('')
-    + '<div class="stage-tile" data-tile="you">'+avatarHTML('you',56)+'<span style="color:#c9d1ff">'+esc(YOU.name)+' (you)</span><span class="mic-state" id="stageMyMic">'+(state.muted?'🔇':'🎙️')+'</span></div>'
+    + people.map(function(uid){ const u=userOf(uid); return '<div class="stage-tile" data-tile="'+uid+'" title="Click to spotlight" onclick="this.classList.toggle(\'spotlight\')">'+avatarHTML(uid,56)+'<span style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</span><span class="mic-state">'+(uid==='mika'?'🎙️':'🔇')+'</span></div>'; }).join('')
+    + '<div class="stage-tile" data-tile="you" id="stageMyTile" title="Click to spotlight" onclick="this.classList.toggle(\'spotlight\')"><div class="fake-screen">🖥️<span>Screen share (demo)</span></div>'+avatarHTML('you',56)+'<span style="color:#c9d1ff">'+esc(YOU.name)+' (you)</span><span class="mic-state" id="stageMyMic">'+(state.muted?'🔇':'🎙️')+'</span></div>'
     + '</div><div class="stage-controls">'
     + '<button class="ctrl '+(state.muted?'off':'')+'" id="stageMic" title="Mute / unmute" onclick="toggleMic(this)">🎙️</button>'
     + '<button class="ctrl '+(state.deafened?'off':'')+'" id="stageDeaf" title="Deafen" onclick="toggleDeafen(this)">🎧</button>'
-    + '<button class="ctrl" id="stageShare" title="Share your screen" onclick="this.classList.toggle(\'off\');toast(this.classList.contains(\'off\')?\'Screen share started (demo) 🖥️\':\'Screen share stopped\')">🖥️</button>'
+    + '<button class="ctrl" id="stageShare" title="Share your screen" onclick="this.classList.toggle(\'off\');toggleShareTile();toast(this.classList.contains(\'off\')?\'Screen share started (demo) 🖥️\':\'Screen share stopped\')">🖥️</button>'
+    + '<button class="ctrl" id="stageCam" title="Camera (demo)" onclick="toggleCam(this)">📷</button>'
+    + '<button class="ctrl" id="stagePitch" title="Voice changer (demo)" onclick="cyclePitch(this)">🗣️</button>'
+    + '<button class="ctrl" id="stageBurstBtn" title="Party burst" onclick="stageBurst()">🎉</button>'
     + '<button class="ctrl leave" onclick="leaveVoice()">Leave</button>'
-    + '</div></div></div>';
+    + '</div><div style="text-align:center;padding:0 20px 20px"><span style="color:var(--muted2);font-size:.74rem;font-weight:800;letter-spacing:.08em">SOUNDBOARD</span><div style="display:flex;justify-content:center;gap:9px;margin-top:9px">'
+    + '<button class="up-btn" onclick="playTone(\'airhorn\')">📣 Airhorn</button><button class="up-btn" onclick="playTone(\'party\')">🎉 Party</button><button class="up-btn" onclick="playTone(\'bruh\')">💀 Bruh</button><button class="up-btn" onclick="playTone(\'record\')">📼 Record scratch</button>'
+    + '</div></div></div></div>';
   startSpeakingAnim();
 }
 function startSpeakingAnim(){

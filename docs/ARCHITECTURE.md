@@ -14,8 +14,9 @@ css/
                             profile card, settings page, app themes
   extras.css                context menus, reply bar, shop/quest/search UI, tokens
   polish.css                login makeover + animated profile effects
-  profile-fx.css            effects v2: particle keyframes, SVG decoration
-                            animations, banner fade/sheens, spring pop-in
+  profile-fx.css            effects v2/v3: particle keyframes, SVG decoration
+                            animations, banner fade/sheens, spring pop-in,
+                            confetti/trail/GIF/drop-overlay styles
 js/
   data/users.js             USERS, bot profiles, YOU, profile/theme/style catalogs
   data/servers.js           SERVERS seed data + MEMBERS groups
@@ -26,7 +27,9 @@ js/
   chat.js                   message rendering, sending, reactions, pins, polls
   friends.js                Friends page + DM views
   profile.js                member list + profile popover/card
-  profile-fx.js             particle-effect generator + SVG avatar decorations
+  profile-fx.js             particle effects, SVG decorations, confetti,
+                            achievements, GIF picker, group DMs, stage FX
+  search.js                 global search v2 (filter chips; overrides features.js)
   voice.js                  voice channels + stage modal
   settings.js               full Settings page (Account/Profiles/Appearance…)
   accounts.js               local accounts, login/register/token auth, console API helpers

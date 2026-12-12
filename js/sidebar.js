@@ -32,7 +32,7 @@ function renderSidebar(){
     html+='<button class="side-item" onclick="openNitroModal()"><span style="font-size:1.1rem">💎</span>Nitro<span style="margin-left:auto;background:#eb459e;color:#fff;font-size:.62rem;font-weight:800;padding:3px 7px;border-radius:99px">DEAL</span></button>';
     html+='<button class="side-item" onclick="openShop()"><span style="font-size:1.1rem">🛒</span>Shop</button>';
     html+='<button class="side-item" onclick="openQuests()"><span style="font-size:1.1rem">🎯</span>Quests</button>';
-    html+='<div class="side-label"><span>Direct Messages</span><button class="plus" onclick="openFriends()">＋</button></div>';
+    html+='<div class="side-label"><span>Direct Messages</span><button class="plus" title="Create group DM" onclick="openGroupDMModal()">＋</button></div>';
     const hiddenDMs=(YOU.prefs&&YOU.prefs.hiddenDMs)||[];
     const dmIds=Array.from(new Set(Object.keys(DMS).concat(accountUsernames()))).filter(function(id){return hiddenDMs.indexOf(id)<0;});
     html+=dmIds.map(function(uid){ const u=userOf(uid); if(!u)return '';

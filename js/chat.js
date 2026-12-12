@@ -1,7 +1,8 @@
 /* ================= MAIN HEAD / CHAT ================= */
 function hamburger(){ return '<button class="icon-btn hamb" onclick="document.getElementById(\'sideCol\').classList.toggle(\'open\')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>'; }
 function headExtras(){
-  return '<label class="search-box"><input id="headSearch" placeholder="Search" value="'+esc(state.search)+'" oninput="state.search=this.value;renderMessages()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#949ba4" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>'
+  return '<span id="liveClock" style="color:var(--muted2);font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;margin-right:4px"></span>'
+  +'<label class="search-box"><input id="headSearch" placeholder="Search" value="'+esc(state.search)+'" oninput="state.search=this.value;renderMessages()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#949ba4" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></label>'
   +'<button class="icon-btn" data-pin-btn title="Pinned messages" onclick="togglePinned(event)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 17v5m-6-16h12l-1.5 6h-9L6 6Zm3 6h6"/></svg></button>'
   +'<button class="icon-btn" title="Toggle member list" onclick="toggleMembers()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>'
   +'<button class="icon-btn" title="Start voice call" onclick="startCall()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>';
@@ -12,7 +13,7 @@ function renderMainHead(){
     h.innerHTML=hamburger()+'<span style="font-size:1.1rem">👥</span><b>Friends</b>'
       +'<div style="display:flex;gap:4px;margin-left:14px;border-left:1px solid rgba(255,255,255,.12);padding-left:14px;overflow-x:auto">'
       +['online','all','pending'].map(function(v){return '<button class="f-tab '+(state.viewTab===v?'on':'')+'" onclick="setFriendTab(\''+v+'\')">'+v+'</button>';}).join('')
-      +'<button class="f-tab add" onclick="setFriendTab(\'add\')">Add Friend</button></div><div class="head-right"></div>';
+      +'<button class="f-tab add" onclick="setFriendTab(\'add\')">Add Friend</button></div><div class="head-right"><span id="liveClock" style="color:var(--muted2);font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums"></span></div>';
     return;
   }
   if(state.mode==='home' && state.view==='dm'){
@@ -71,20 +72,23 @@ function msgHTML(m){
   }
   if(m.poll){
     const total=m.poll.opts.reduce(function(a,o){return a+o.v;},0); const voted=m.poll.voted;
-    body+='<div class="poll-box"><h4>🗳️ Poll</h4><div class="pq">'+esc(m.poll.q)+'</div>'
-      +m.poll.opts.map(function(o,i){ return '<button class="poll-opt" onclick="votePoll(\''+m.id+'\','+i+')"><span class="bar" style="width:'+(voted!=null?Math.round(o.v/total*100):0)+'%"></span><span>'+esc(o.t)+(voted===i?' ✓':'')+'</span><b>'+(voted!=null?Math.round(o.v/total*100)+'%':'')+'</b></button>'; }).join('')
-      +'<small style="color:var(--muted2);font-weight:600">'+(voted!=null?total.toLocaleString()+' votes · poll ends Friday':'Tap an option to vote')+'</small></div>';
+    body+='<div class="poll-box" data-poll-for="'+m.id+'"><h4>🗳️ Poll</h4><div class="pq">'+esc(m.poll.q)+'</div>'
+      +m.poll.opts.map(function(o,i){ return '<button class="poll-opt" onclick="votePoll(\''+m.id+'\','+i+')"><span class="bar poll-bar" style="width:'+(voted!=null?Math.round(o.v/total*100):0)+'%"></span><span>'+esc(o.t)+(voted===i?' ✓':'')+'</span><b class="poll-pct">'+(voted!=null?Math.round(o.v/total*100)+'%':'')+'</b></button>'; }).join('')
+      +'<small class="poll-total" style="color:var(--muted2);font-weight:600">'+(voted!=null?total.toLocaleString()+' votes · poll ends Friday':'Tap an option to vote')+'</small></div>';
+  }
+  if(m.gif){
+    body+='<div class="gif-msg" style="background:'+esc(m.gif.g)+'"><span>'+esc(m.gif.e)+'</span></div>';
   }
   if(m.code) body+='<div class="code-box">'+esc(m.code)+'</div>';
-  const reacts=(m.reactions||[]).map(function(r,i){ return '<button class="react '+(r.mine?'mine':'')+'" onclick="toggleReact(\''+m.id+'\','+i+')">'+r.e+' '+r.n+'</button>'; }).join('');
+  const reacts=(m.reactions||[]).map(function(r,i){ return '<button class="react '+(r.mine?'mine':'')+'" onclick="toggleReact(\''+m.id+'\','+i+',event)">'+r.e+' '+r.n+'</button>'; }).join('');
   return '<div class="msg" data-mid="'+m.id+'"><div data-profile onclick="openProfile(\''+m.user+'\')">'+avatarHTML(m.user)+'</div>'
     +'<div style="min-width:0"><div class="who"><b class="'+dnsClass(m.user)+'" style="color:'+(roleColorFor(m.user)||usr.color)+'" data-profile onclick="openProfile(\''+m.user+'\')">'+esc(usr.name)+'</b><time>'+m.time+'</time></div>'
     + body + (reacts?'<div class="reactions">'+reacts+'</div>':'') + '</div>'
     + '<div class="msg-tools"><button title="Add reaction" onclick="addReact(\''+m.id+'\')">😀</button><button title="Reply" onclick="replyToQuote(\''+m.id+'\')">↩</button><button title="Pin" onclick="pinMsg(\''+m.id+'\')">📌</button>'+(m.user==='you'&&m.text?'<button title="Edit" onclick="editMessage(\''+m.id+'\')">✏️</button>':'')+'<button title="Delete message" onclick="deleteMessage(\''+m.id+'\')">🗑️</button></div></div>';
 }
-function toggleReact(mid,i){ const m=findMsg(mid); if(!m)return; const r=m.reactions[i]; if(r.mine){r.n--;r.mine=false;}else{r.n++;r.mine=true;} if(r.n<=0)m.reactions.splice(i,1); renderMessages(); }
+function toggleReact(mid,i,ev){ const m=findMsg(mid); if(!m)return; const r=m.reactions[i]; if(r.mine){r.n--;r.mine=false;}else{r.n++;r.mine=true; if(ev&&typeof spawnReactBurst==='function')spawnReactBurst(ev.clientX,ev.clientY-10,r.e); if(typeof checkAchievement==='function')checkAchievement('first-react');} if(r.n<=0)m.reactions.splice(i,1); renderMessages(); }
 function addReact(mid){ const m=findMsg(mid); if(!m)return; let r=m.reactions.find(function(x){return x.e==='❤️';}); if(!r)m.reactions.push({e:'❤️',n:1,mine:true}); else if(!r.mine){r.n++;r.mine=true;} renderMessages(); }
-function votePoll(mid,i){ const m=findMsg(mid); if(!m||!m.poll)return; if(m.poll.voted!=null)m.poll.opts[m.poll.voted].v--; m.poll.opts[i].v++; m.poll.voted=i; renderMessages(); toast('Vote counted ✓','ok'); }
+function votePoll(mid,i){ const m=findMsg(mid); if(!m||!m.poll)return; if(m.poll.voted!=null)m.poll.opts[m.poll.voted].v--; m.poll.opts[i].v++; m.poll.voted=i; renderMessages(); toast('Vote counted ✓','ok'); if(typeof checkAchievement==='function')checkAchievement('poll-voted'); }
 function pinMsg(mid){ const m=findMsg(mid); if(!m)return; state.pinned[mid]=m; toast('Message pinned 📌','ok'); }
 function replyTo(name){ const inp=$('#msgInput'); inp.value='@'+name+' '+inp.value; inp.focus(); }
 function attachFake(){ pickFile('attach'); }
@@ -111,6 +115,14 @@ function sendMessage(){
   if(slowLeft>0){ toast('⏳ Slowmode is on — wait '+slowLeft+'s','err'); return; }
   const check=automodCheck(v);
   if(!check.ok&&check.mutedLeft){ toast('🛡️ You are timed out — '+check.mutedLeft+'s left','err'); return; }
+  if(v.toLowerCase()==='discord2'){
+    if(typeof confettiBurst==='function')confettiBurst(window.innerWidth/2,window.innerHeight/2,90);
+    currentList().push({id:'m'+(++idSeq),user:'modbot',time:nowTime(),text:'🎉 You found the secret word! + style points',reactions:[]});
+    if(typeof checkAchievement==='function')checkAchievement('secret-word');
+    inp.value=''; inp.style.height='auto'; $('#sendBtn').classList.add('hidden'); cancelReply();
+    renderMessages(); saveState();
+    return;
+  }
   if(v.charAt(0)==='!'&&handleCommand(v)){
     inp.value=''; inp.style.height='auto'; $('#sendBtn').classList.add('hidden'); cancelReply();
     renderMessages(); saveState(); playPop();
@@ -127,7 +139,14 @@ function sendMessage(){
   if(check.ok) pushMine();
   else if(action==='warn'){ pushMine(); handleAutomodViolation(check); }
   else handleAutomodViolation(check);
-  if(posted)markSentNow();
+  if(posted){
+    markSentNow();
+    if(YOU.prefs){ YOU.prefs.msgCount=(YOU.prefs.msgCount||0)+1; saveCurrentAccount();
+      if(YOU.prefs.msgCount===1)checkAchievement('first-message');
+      if(YOU.prefs.msgCount===10)checkAchievement('msg-10');
+      if(YOU.prefs.msgCount===50)checkAchievement('msg-50');
+    }
+  }
   if(posted)cancelReply();
   inp.value=''; inp.style.height='auto'; $('#sendBtn').classList.add('hidden');
   renderMessages(); saveState();
@@ -136,7 +155,11 @@ function sendMessage(){
 function botReply(){
   let pool=['mika','kai','nova','luna','rin'];
   if(state.mode==='server'&&SERVERS[state.server]){ const sc=ensureServerMgmt(SERVERS[state.server]); pool=pool.filter(function(uid){return sc.kicked.indexOf(uid)<0&&sc.banned.indexOf(uid)<0&&!isBlocked(uid)&&!state.mutedUsers[uid];}); if(!pool.length)return; }
-  const who=(state.mode==='home'&&state.view==='dm'&&state.dmUser)?state.dmUser:pool[Math.floor(Math.random()*pool.length)];
+  let who;
+  if(state.mode==='home'&&state.view==='dm'&&state.dmUser){
+    who=state.dmUser;
+    if(String(who).indexOf('grp_')===0){ const members=((userOf(who)||{}).members||[]).filter(function(id){return USERS[id]&&!isBlocked(id)&&!state.mutedUsers[id];}); who=members.length?members[Math.floor(Math.random()*members.length)]:who; }
+  } else who=pool[Math.floor(Math.random()*pool.length)];
   if(state.mode==='home'&&state.view==='dm'&&!USERS[who]) return; /* real local account — no auto-reply, they reply when signed in as them */
   if(isBlocked(who)||state.mutedUsers[who])return;
   const bar=$('#typingBar'); $('#typingText').textContent=USERS[who].name+' is typing…'; bar.classList.remove('hidden');

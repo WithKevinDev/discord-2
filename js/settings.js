@@ -72,6 +72,7 @@ function settingsSectionHTML(section){
       +'<label class="f-label">Status</label><div class="status-row">'+sts.map(function(s){ return '<button class="st-opt '+(state.myStatus===s[0]?'on':'')+'" data-st="'+s[0]+'" onclick="setMyStatus(\''+s[0]+'\');rerenderSettings()"><i style="background:'+s[2]+'"></i>'+s[1]+'</button>'; }).join('')+'</div>'
       +'<div class="set-row"><div><h4>Age Group</h4><p>Demo accounts are treated as 18+ for full feature access.</p></div><b style="color:var(--bright)">Adult</b></div>'
       +'<div class="set-row"><div><h4>Account Standing</h4><p>Your account is in good standing.</p></div><b style="color:#3dd27f">Good ✓</b></div>'
+      +'<div class="set-row"><div><h4>🏆 Achievements ('+((prefs.achievements||[]).length)+')</h4><p>'+(((prefs.achievements||[]).map(function(id){return (typeof ACHIEVEMENT_LABELS!=='undefined'&&ACHIEVEMENT_LABELS[id])||id;}).join(' · '))||'None yet — send a message, claim a quest, join voice…')+'</p></div></div>'
       +'<div class="set-row"><div><h4>Download your data</h4><p>Export your account, profile and all messages as JSON.</p></div><button class="up-btn" onclick="exportMyData()">⬇ Export</button></div>'
       +'<div class="set-row" style="border-bottom:none"><div><h4>Close your account</h4><p>Permanently delete this demo account, profile and avatar.</p></div><button class="danger-btn" id="deleteAccBtn" style="background:var(--red);border-color:var(--red);color:#fff" onclick="deleteAccount(this)">Delete Account</button></div>';
   }
@@ -146,7 +147,8 @@ function settingsSectionHTML(section){
       +'<label class="f-label">Accent Color</label><div class="pick-grid">'+accents.map(function(t){ return '<button class="pick-tile '+(prefs.accent===t[0]?'on':'')+'" data-accent-sw="'+t[0]+'" onclick="setTheme(\''+t[0]+'\')"><span class="sw" style="background:'+t[1]+'"></span>'+t[2]+'</button>'; }).join('')+'</div>'
       +'<label class="f-label">Message text size · <span id="fontScaleVal">'+(prefs.fontScale||100)+'%</span></label><input type="range" min="85" max="125" value="'+(prefs.fontScale||100)+'" oninput="setFontScale(this.value)">'
       +toggleHTML('compact','Compact mode','Tighter message and list spacing')
-      +toggleHTML('reduceMotion','Reduce motion','Disable animations across the app');
+      +toggleHTML('reduceMotion','Reduce motion','Disable animations across the app')
+      +toggleHTML('cursorTrail','Cursor sparkle trail ✨','Leave a trail of stars behind your mouse');
   }
   if(section==='voice'){
     const devOpts=['Default microphone','USB Headset Mic','Built-in Microphone'];
@@ -208,7 +210,7 @@ function changePassword(){
   a.passHash=hashPw(nw,YOU.username); saveAccounts(); toast('Password changed ✓','ok');
   document.getElementById('curPass').value=''; document.getElementById('newPass').value='';
 }
-function setPlan(plan){ YOU.prefs.plan=plan; saveCurrentAccount(); rerenderSettings(); toast('Welcome to Nitro² 💎 (demo)','ok'); }
+function setPlan(plan){ YOU.prefs.plan=plan; saveCurrentAccount(); rerenderSettings(); toast('Welcome to Nitro² 💎 (demo)','ok'); if(typeof confettiBurst==='function')confettiBurst(window.innerWidth/2,window.innerHeight/3,70); if(typeof checkAchievement==='function')checkAchievement('nitro'); }
 function buyBoost(){ YOU.prefs.boosts=(YOU.prefs.boosts||0)+1; saveCurrentAccount(); rerenderSettings(); toast('Boost added 🚀 (demo)','ok'); }
 function claimGift(){ YOU.prefs.gifts=(YOU.prefs.gifts||[]).concat(['🎁 Nitro² Trial']); saveCurrentAccount(); rerenderSettings(); toast('Gift claimed 🎁','ok'); }
 let _micTimer=null;

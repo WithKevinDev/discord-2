@@ -174,8 +174,10 @@ function generateInvite(){
 function boostServer(){
   if(state.mode!=='server')return;
   const s=ensureServerMgmt(SERVERS[state.server]);
+  const prevLvl=(s.boosts||0)>=14?3:(s.boosts||0)>=7?2:(s.boosts||0)>=2?1:0;
   s.boosts=(s.boosts||0)+1;
   const lvl=s.boosts>=14?3:s.boosts>=7?2:s.boosts>=2?1:0;
+  if(lvl>prevLvl){ if(typeof confettiBurst==='function')confettiBurst(window.innerWidth/2,window.innerHeight/3,70); if(typeof checkAchievement==='function')checkAchievement('boost'); }
   auditLog('boosted the server (x'+s.boosts+', level '+lvl+')');
   saveState();
   if(document.getElementById('srvSetContent')&&SRVSET_TAB==='overview')renderServerSettings();
@@ -352,6 +354,7 @@ function createPollFromModal(){
   currentList().push({id:'m'+(++idSeq),user:'you',time:nowTime(),text:'',poll:{q:q,opts:opts.map(function(t){return {t:t,v:0};}),voted:null},reactions:[]});
   closeModal(); markSentNow(); renderMessages(); saveState(); botReply();
   toast('Poll posted 📊','ok');
+  if(typeof checkAchievement==='function')checkAchievement('poll-made');
 }
 let FWD_ID=null;
 function openForwardModal(mid){
@@ -454,6 +457,8 @@ function buyCosmetic(kind,id,price){
   prefs.orbs-=price; prefs.ownedCosmetics.push(key);
   saveCurrentAccount(); openShop();
   toast('Unlocked! Equip it in Profiles 🎉','ok');
+  if(typeof confettiBurst==='function')confettiBurst(window.innerWidth/2,window.innerHeight/3,50);
+  if(typeof checkAchievement==='function')checkAchievement('shopper');
 }
 function openQuests(){
   const prefs=YOU.prefs||defaultPrefs(); YOU.prefs=prefs;
@@ -472,6 +477,8 @@ function claimQuest(){
   prefs.questClaimed=true; prefs.orbs=(prefs.orbs||0)+500;
   saveCurrentAccount(); openQuests(); playPop();
   toast('+500 Orbs claimed 🪙','ok');
+  if(typeof confettiBurst==='function')confettiBurst(window.innerWidth/2,window.innerHeight/3,60);
+  if(typeof checkAchievement==='function')checkAchievement('quest-claimed');
 }
 function openNitroModal(){
   const isNitro=YOU.prefs&&YOU.prefs.plan==='nitro';

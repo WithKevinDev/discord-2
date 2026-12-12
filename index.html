@@ -97,12 +97,12 @@
           <div class="reply-bar hidden" id="replyBar"></div>
           <div class="emoji-pop hidden" id="emojiPop"><h5>Emoji</h5><div class="emoji-grid" id="emojiGrid"></div></div>
           <div class="input-box">
-            <button class="in-btn" title="Upload a file" onclick="attachFake()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+            <button class="in-btn" title="Upload image or GIF (or drag, drop & paste)" onclick="attachFake()" style="font-size:1.15rem">🖼️</button>
             <textarea id="msgInput" rows="1" placeholder="Message #general"></textarea>
             <button class="in-btn" title="Gift" onclick="toast('Nitro² gifting is a demo perk 🎁')">🎁</button>
             <button class="in-btn" title="Create a poll" onclick="openPollModal()">📊</button>
             <button class="in-btn" title="Send a sticker" onclick="openStickerModal()">🖼️</button>
-            <button class="in-btn" title="GIF" onclick="insertText(' 🎬 ')">GIF</button>
+            <button class="in-btn" title="Animated GIFs" onclick="openGifModal()">GIF</button>
             <button class="in-btn" title="Emoji" onclick="toggleEmoji(event)">😀</button>
             <button class="in-btn send hidden" id="sendBtn" title="Send" onclick="sendMessage()"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21 23 12 2 3v7l15 2-15 2v7Z"/></svg></button>
           </div>
@@ -115,7 +115,8 @@
   </main>
 </div>
 
-<input type="file" id="fileInput" accept="image/*" class="hidden">
+<input type="file" id="fileInput" accept="image/gif,image/png,image/jpeg,image/webp,image/svg+xml" multiple class="hidden">
+<div id="dropOverlay" class="hidden">🖼️ Drop images / GIFs to send</div>
 <div class="rail-tip" id="railTip"></div>
 <div id="profileSlot"></div>
 <div id="modalSlot"></div>
@@ -140,6 +141,7 @@
 <script src="js/channels-create.js"></script>
 <script src="js/management.js"></script>
 <script src="js/features.js"></script>
+<script src="js/search.js"></script>
 <script src="js/render.js"></script>
 </body>
 </html>

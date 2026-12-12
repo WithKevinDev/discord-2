@@ -44,6 +44,7 @@ function createServer(){
     cats:[{label:'Text Channels',items:[{id:'general',name:'general',topic:(descEl&&descEl.value.trim())||'welcome in'}]},{label:'Voice Channels',items:[{id:'lounge',name:'Lounge',voice:true,users:[]}]}]};
   MESSAGES[id+':general']=[{id:'m'+(++idSeq),user:'you',time:nowTime(),text:'🎉 Welcome to '+name+'! This server was just created by '+YOU.name+'.',reactions:[]}];
   closeModal(); selectServer(id); auditLog('created the server'); toast('Server "'+name+'" created ✓','ok');
+  if(typeof checkAchievement==='function')checkAchievement('server-made');
 }
 function openServerSettingsLegacy(){
   if(state.mode!=='server'){ toast('Open a server first.','err'); return; }

@@ -19,7 +19,7 @@ function applyAccount(username){
   const a=ACCOUNTS[username]; if(!a) return false;
   a.profile=Object.assign(defaultProfile(),a.profile||{}); a.prefs=Object.assign(defaultPrefs(),a.prefs||{});
   if(!a.token)a.token=genToken(); if(!a.idnum)a.idnum=genIdNum(); if(!Array.isArray(a.blocked))a.blocked=[]; if(a.customStatus==null)a.customStatus='';
-  if(Array.isArray(a.prefs.ownedCosmetics)){ ['deco:sparkles','deco:flames','deco:snow','deco:hearts','deco:electric','fx:hearts','fx:leaves','fx:bubbles','fx:vortex','fx:rocks','fx:mastery'].forEach(function(k){ if(a.prefs.ownedCosmetics.indexOf(k)<0)a.prefs.ownedCosmetics.push(k); }); }
+  if(Array.isArray(a.prefs.ownedCosmetics)){ ['deco:sparkles','deco:flames','deco:snow','deco:hearts','deco:electric','fx:hearts','fx:leaves','fx:bubbles','fx:vortex','fx:rocks','fx:mastery','deco:butterflies','deco:wings','deco:halo','deco:horns','deco:starorbit','deco:leavesring','deco:bubblesring','fx:butterflies','fx:petals','fx:coins','fx:lightning','fx:fireflies','fx:nebula','fx:storm'].forEach(function(k){ if(a.prefs.ownedCosmetics.indexOf(k)<0)a.prefs.ownedCosmetics.push(k); }); }
   saveAccounts();
   YOU.username=username; YOU.name=a.displayName||username; YOU.email=a.email||''; YOU.avatarImage=a.avatar||null; YOU.ini=initialsOf(YOU.name);
   YOU.profile=a.profile; YOU.prefs=a.prefs; YOU.token=a.token; YOU.idnum=a.idnum; YOU.customStatus=a.customStatus||'';

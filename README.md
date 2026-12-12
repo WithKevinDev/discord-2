@@ -64,7 +64,7 @@ Try AutoMod: open a server → Server Settings → AutoMod → block the word `b
 
 - **Create server** (`+` in the rail) — name, description, uploaded icon **image**, emoji icon, or theme color; edit/delete your servers from Server Settings
 - **Create channel** (`+` next to a category) — text or voice, name, category (existing or new)
-- **Images everywhere** — upload your avatar (Settings), server icons, and attach/drag-&-drop images into chat
+- **Images & GIFs everywhere** — upload your avatar (Settings), server icons and banners, and send images/GIFs into chat via the 🖼️ button (multi-file), drag & drop anywhere (with a drop overlay), or paste from clipboard. **GIFs stay animated** (never flattened to JPEG), PNG/WebP keep transparency when small, and only oversized photos are downscaled; click any image for a lightbox with download
 
 - **Server rail** — switch servers, unread badges clear on open, hover tooltips, add a server with `+`
 - **Friends page** — Online / All / Pending / Add Friend tabs (adding a friend works)
@@ -83,9 +83,10 @@ Try AutoMod: open a server → Server Settings → AutoMod → block the word `b
 index.html                  markup only (auth screen + app shell)
 css/                        base · auth · effects · extras · polish
 js/                         data/ (users, servers, messages) + state, rail,
-                            sidebar, chat, friends, profile, voice, settings,
-                            accounts, persistence, uploads, servers-create,
-                            channels-create, management, features, render
+                            sidebar, chat, friends, profile + profile-fx,
+                            voice, settings, accounts, persistence, uploads,
+                            servers-create, channels-create, management,
+                            features, search, render
 assets/                     favicon.svg, avatars/*.svg (bots), banners/*.svg
 manifest.webmanifest        PWA manifest
 sw.js                       service worker (offline cache)

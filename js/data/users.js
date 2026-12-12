@@ -11,13 +11,13 @@ const USERS = {
   modbot:{name:'AutoMod', color:'#b5bac1', grad:'linear-gradient(135deg,#4b5563,#374151)', ini:'🛡️', status:'online', activity:'Moderating this server'},
 };
 function defaultProfile(){ return {bio:'',pronouns:'',bannerImage:null,bannerGrad:'midnight',nameStyle:'basic',decoration:'none',effect:'none',nameplate:'none',connections:[],since:null,badges:[]}; }
-function defaultPrefs(){ return {theme:'dark',accent:'blurple',fontScale:100,compact:false,reduceMotion:false,lang:'English',dateFormat:'DD MMM YYYY',dmPerms:'everyone',friendRequests:true,mentionEveryone:true,notifDesktop:true,notifBadges:true,notifSounds:true,soundFx:false,noiseSuppression:true,echoCancellation:true,mic:'Default microphone',speaker:'Default output',twoFactor:false,plan:'free',boosts:0,gifts:[],orbs:120,questClaimed:false,hiddenFriends:[],hiddenDMs:[],ownedCosmetics:['deco:none','deco:aurora','deco:ember','deco:frost','deco:gold','deco:crown','deco:orbit','deco:rainbow','deco:pulse','fx:none','fx:glow','fx:neon','fx:ember','fx:gold','fx:aurora','fx:pride','fx:sparkles','fx:stars','fx:rain','fx:snow','fx:fire','deco:sparkles','deco:flames','deco:snow','deco:hearts','deco:electric','fx:hearts','fx:leaves','fx:bubbles','fx:vortex','fx:rocks','fx:mastery']}; }
+function defaultPrefs(){ return {theme:'dark',accent:'blurple',fontScale:100,compact:false,reduceMotion:false,lang:'English',dateFormat:'DD MMM YYYY',dmPerms:'everyone',friendRequests:true,mentionEveryone:true,notifDesktop:true,notifBadges:true,notifSounds:true,soundFx:false,noiseSuppression:true,echoCancellation:true,mic:'Default microphone',speaker:'Default output',twoFactor:false,plan:'free',boosts:0,gifts:[],achievements:[],msgCount:0,cursorTrail:false,joinedVoice:false,hideOnboarding:false,orbs:120,questClaimed:false,hiddenFriends:[],hiddenDMs:[],ownedCosmetics:['deco:none','deco:aurora','deco:ember','deco:frost','deco:gold','deco:crown','deco:orbit','deco:rainbow','deco:pulse','fx:none','fx:glow','fx:neon','fx:ember','fx:gold','fx:aurora','fx:pride','fx:sparkles','fx:stars','fx:rain','fx:snow','fx:fire','deco:sparkles','deco:flames','deco:snow','deco:hearts','deco:electric','fx:hearts','fx:leaves','fx:bubbles','fx:vortex','fx:rocks','fx:mastery','deco:butterflies','deco:wings','deco:halo','deco:horns','deco:starorbit','deco:leavesring','deco:bubblesring','fx:butterflies','fx:petals','fx:coins','fx:lightning','fx:fireflies','fx:nebula','fx:storm']}; }
 const BOT_AVATAR_FILES = {mika:'assets/avatars/mika.svg',kai:'assets/avatars/kai.svg',nova:'assets/avatars/nova.svg',rin:'assets/avatars/rin.svg',zed:'assets/avatars/zed.svg',luna:'assets/avatars/luna.svg',theo:'assets/avatars/theo.svg',ivy:'assets/avatars/ivy.svg',modbot:'assets/avatars/modbot.svg'};
 Object.keys(BOT_AVATAR_FILES).forEach(function(k){ if(USERS[k])USERS[k].avatarImage=BOT_AVATAR_FILES[k]; });
 const BOT_PROFILES = {
   mika:{bio:'Founder of Nexus Lounge 🎉\nStage host · game night enjoyer',bannerGrad:'sunset',nameStyle:'gradient',decoration:'orbit',effect:'sparkles',nameplate:'sunset',pronouns:'she/her',since:'14 Mar 2019',badges:['👑 Owner','⭐ OG','💎 Nitro'],connections:[{label:'Nexus Lounge',url:'https://discord.com'}]},
-  kai:{bio:'Clip farmer. If it moved, I clipped it.\n@kai on everything',bannerGrad:'ocean',nameStyle:'neon',decoration:'frost',effect:'bubbles',nameplate:'ocean',since:'02 Jun 2020',badges:['🎮 Apex','🔥 Clip Lord'],connections:[{label:'Twitch',url:'https://twitch.tv'}]},
-  nova:{bio:'Poll enthusiast (rigged, allegedly).\nAsk me about Friday stage.',bannerGrad:'aurora',nameStyle:'rainbow',decoration:'gold',effect:'stars',nameplate:'aurora',since:'28 Nov 2019',badges:['⭐ OG','🗳️ Poll Queen']},
+  kai:{bio:'Clip farmer. If it moved, I clipped it.\n@kai on everything',bannerGrad:'ocean',nameStyle:'neon',decoration:'bubblesring',effect:'bubbles',nameplate:'ocean',since:'02 Jun 2020',badges:['🎮 Apex','🔥 Clip Lord'],connections:[{label:'Twitch',url:'https://twitch.tv'}]},
+  nova:{bio:'Poll enthusiast (rigged, allegedly).\nAsk me about Friday stage.',bannerGrad:'auroraflow',nameStyle:'rainbow',decoration:'starorbit',effect:'nebula',nameplate:'aurora',since:'28 Nov 2019',badges:['⭐ OG','🗳️ Poll Queen']},
   rin:{bio:'Ranked grinder. Support main apology department.',bannerGrad:'ember',nameStyle:'gta',decoration:'flames',effect:'fire',nameplate:'ember',since:'09 Jan 2021',badges:['🔥 Streamer']},
   luna:{bio:'🌻 farming season is every season',bannerGrad:'forest',nameStyle:'basic',decoration:'snow',effect:'snow',nameplate:'none',since:'17 Apr 2022',badges:['🌻 Farmer']},
   zed:{bio:'do not disturb means do not disturb',bannerGrad:'mono',nameStyle:'mono',decoration:'none',effect:'leaves',nameplate:'none',since:'30 Aug 2020',badges:[]},
@@ -35,6 +35,9 @@ const PROFILE_THEMES = [
   {id:'aurora',label:'Aurora',css:'linear-gradient(135deg,#2e1065,#6d28d9,#0891b2)'},
   {id:'auroraflow',label:'Aurora Flow',css:'linear-gradient(120deg,#2e1065,#6d28d9,#0891b2,#22d3ee,#2e1065)',animated:true},
   {id:'sunsetdrift',label:'Sunset Drift',css:'linear-gradient(120deg,#500724,#be185d,#f59e0b,#fde68a,#500724)',animated:true},
+  {id:'nebula',label:'Nebula',css:'linear-gradient(120deg,#2e1065,#581c87,#be185d,#0ea5e9,#2e1065)',animated:true},
+  {id:'toxic',label:'Toxic',css:'linear-gradient(120deg,#052e16,#166534,#84cc16,#052e16)',animated:true},
+  {id:'goldrush',label:'Gold Rush',css:'linear-gradient(120deg,#713f12,#b45309,#f59e0b,#fde68a,#713f12)',animated:true},
   {id:'bubblegum',label:'Bubblegum',css:'linear-gradient(135deg,#f9a8d4,#c084fc,#93c5fd)'},
   {id:'mono',label:'Mono',css:'linear-gradient(135deg,#18181b,#3f3f46,#71717a)'},
   {id:'light',label:'Cloud',css:'linear-gradient(135deg,#dbeafe,#bfdbfe,#f5f3ff)'},
@@ -44,20 +47,24 @@ const NAME_STYLES = [
   {id:'basic',label:'Default'},{id:'gradient',label:'Gradient'},{id:'rainbow',label:'Rainbow'},
   {id:'gta',label:'GTA Bold'},{id:'neon',label:'Neon Glow'},{id:'mono',label:'Mono'},
   {id:'fire',label:'Fire'},{id:'ice',label:'Ice'},{id:'gold',label:'Gold Shine'},
+  {id:'candy',label:'Candy'},{id:'electric',label:'Electric'},{id:'void',label:'Void'},
 ];
 const DECORATIONS = [
   {id:'none',label:'None'},{id:'orbit',label:'Orbit Rings'},{id:'sparkles',label:'Sparkles'},{id:'flames',label:'Flames 🔥'},{id:'snow',label:'Snowflakes'},{id:'hearts',label:'Hearts 💗'},{id:'electric',label:'Lightning ⚡'},
   {id:'aurora',label:'Aurora Ring'},{id:'rainbow',label:'Rainbow Ring'},{id:'pulse',label:'Heartbeat'},{id:'frost',label:'Frost'},{id:'ember',label:'Ember'},{id:'gold',label:'Gold'},{id:'crown',label:'Crown 👑'},
+  {id:'butterflies',label:'Butterflies 🦋'},{id:'wings',label:'Angel Wings'},{id:'halo',label:'Halo 😇'},{id:'horns',label:'Devil Horns'},{id:'starorbit',label:'Star Orbit'},{id:'leavesring',label:'Leaf Ring'},{id:'bubblesring',label:'Bubbles'},
   {id:'galaxy',label:'Galaxy Ring 🔒'},{id:'fire',label:'Fire Ring 🔒'},
 ];
 const EFFECTS = [
   {id:'none',label:'None'},{id:'glow',label:'Blurple Glow'},{id:'neon',label:'Neon'},{id:'ember',label:'Ember'},{id:'gold',label:'Gold'},
   {id:'aurora',label:'Aurora Pulse'},{id:'pride',label:'Rainbow Frame'},{id:'sparkles',label:'Sparkles ✨'},{id:'hearts',label:'Hearts 💗'},{id:'stars',label:'Starfield'},{id:'snow',label:'Snowfall ❄️'},{id:'leaves',label:'Leaves 🍃'},{id:'bubbles',label:'Bubbles 🫧'},{id:'rain',label:'Rain'},{id:'fire',label:'Fire Banner 🔥'},
   {id:'vortex',label:'Vortex 🌀'},{id:'rocks',label:'Rock Slide 🪨'},{id:'mastery',label:'Mastery ◆'},
+  {id:'butterflies',label:'Butterflies 🦋'},{id:'petals',label:'Sakura Petals 🌸'},{id:'coins',label:'Gold Coins 🪙'},{id:'lightning',label:'Lightning ⚡'},{id:'fireflies',label:'Fireflies ✨'},{id:'nebula',label:'Nebula 🌌'},{id:'storm',label:'Storm ⛈️'},
   {id:'prism',label:'Prism 🔒'},{id:'comet',label:'Comet 🔒'},
 ];
 const NAMEPLATES = [
   {id:'none',label:'None'},{id:'ember',label:'Ember'},{id:'ocean',label:'Ocean'},{id:'sunset',label:'Sunset'},{id:'aurora',label:'Aurora'},{id:'mono',label:'Mono'},
+  {id:'galaxy',label:'Galaxy'},{id:'gold',label:'Gold'},{id:'matrix',label:'Matrix'},
 ];
 const YOU = {name:'kevin', ini:'KV', username:'', email:'', avatarImage:null, profile:defaultProfile(), prefs:defaultPrefs()};
 const SERVER_GRADS = [

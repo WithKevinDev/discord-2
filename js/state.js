@@ -11,6 +11,11 @@ function npClass(u){ const p=profileOf(u); return p.nameplate&&p.nameplate!=='no
 function decoClass(u){ const p=profileOf(u); return p.decoration&&p.decoration!=='none' ? ' deco-'+p.decoration : ''; }
 function userOf(u){
   if(u==='you') return {name:YOU.name, grad:'linear-gradient(135deg,#5865f2,#00a8fc)', ini:YOU.ini, status:state.myStatus, color:'#c9d1ff', avatarImage:YOU.avatarImage, profile:YOU.profile, activity:YOU.customStatus||'Playing Discord²', idnum:YOU.idnum};
+  if(String(u).indexOf('grp_')===0){
+    const members=String(u).slice(4).split('_').filter(function(t){return USERS[t]||ACCOUNTS[t];});
+    const names=members.map(function(id){ const x=userOf(id); return x?x.name:id; });
+    return {name:names.join(', ')||'Group DM', grad:'linear-gradient(135deg,#ec4899,#8b5cf6)', ini:'👥', status:'online', color:'#ffffff', avatarImage:null, activity:members.length+' members', members:members, profile:defaultProfile()};
+  }
   if(USERS[u]){ const b=USERS[u]; return Object.assign({},b,{profile:Object.assign(defaultProfile(),BOT_PROFILES[u]||{})}); }
   const a=ACCOUNTS[u]; if(!a) return null;
   return {name:a.displayName||u, grad:a.grad||gradForKey(u), ini:initialsOf(a.displayName||u), status:a.status||'online', color:'#dbdee1', avatarImage:a.avatar||null, activity:a.customStatus||'Discord² member', email:a.email, idnum:a.idnum, profile:Object.assign(defaultProfile(),a.profile||{})};

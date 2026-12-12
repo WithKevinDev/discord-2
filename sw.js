@@ -1,5 +1,5 @@
 /* Discord² service worker — cache-first for app shell, runtime cache for the rest */
-const CACHE = 'discord2-v2';
+const CACHE = 'discord2-v3';
 const CORE = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const CORE = [
   './js/state.js', './js/rail.js', './js/sidebar.js', './js/chat.js', './js/friends.js',
   './js/profile.js', './js/profile-fx.js', './js/voice.js', './js/settings.js', './js/accounts.js', './js/persistence.js',
   './js/uploads.js', './js/servers-create.js', './js/channels-create.js',
-  './js/management.js', './js/features.js', './js/render.js',
+  './js/management.js', './js/features.js', './js/search.js', './js/render.js',
 ];
 
 self.addEventListener('install', (event) => {
