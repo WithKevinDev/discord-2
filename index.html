@@ -255,6 +255,27 @@ svg{display:block}
 .pinned-pop h4{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem;color:var(--bright)}
 .pinned-pop .pin-item{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.86rem;color:var(--text);line-height:1.5}
 .hamb{display:none}
+.ch-gear{opacity:0;margin-left:auto;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:.72rem;color:var(--muted);flex-shrink:0}
+.ch-item:hover .ch-gear{opacity:1}
+.ch-gear:hover{background:rgba(255,255,255,.14);color:#fff}
+.nsfw-badge{background:#7c2d12;color:#ffb9a8;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:6px;flex-shrink:0}
+.srv-tabs{display:flex;gap:5px;padding:13px 20px 0;border-bottom:1px solid rgba(255,255,255,.09);overflow-x:auto;flex-shrink:0}
+.srv-tab{padding:9px 15px;border-radius:9px 9px 0 0;font-weight:700;font-size:.88rem;color:var(--muted);white-space:nowrap;transition:.15s}
+.srv-tab:hover{color:#fff;background:var(--hover)}
+.srv-tab.on{color:#fff;background:var(--active);box-shadow:inset 0 -2px 0 var(--accent)}
+.role-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 11px;font-size:.78rem;font-weight:700;color:var(--muted);transition:.15s}
+.role-chip:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.role-chip.on{color:#fff;background:rgba(88,101,242,.25);border-color:var(--accent)}
+.role-chip i{width:9px;height:9px;border-radius:50%}
+.audit-row{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.88rem}
+.audit-row time{color:var(--muted2);font-size:.76rem;white-space:nowrap;padding-top:2px}
+.audit-row b{color:var(--bright)}
+.edit-note{color:var(--muted2);font-size:.7rem;margin-left:6px}
+.set-content input[type=color]{width:52px;height:40px;padding:3px;background:var(--rail);border:1px solid rgba(255,255,255,.12);border-radius:9px;cursor:pointer}
+.mini-danger{background:rgba(242,63,67,.14);border:1px solid rgba(242,63,67,.45);color:#ff8f92;border-radius:8px;padding:8px 13px;font-weight:700;font-size:.82rem;transition:.15s}
+.mini-danger:hover{background:var(--red);color:#fff}
+.mini-warn{background:rgba(240,178,50,.13);border:1px solid rgba(240,178,50,.45);color:#ffd084;border-radius:8px;padding:8px 13px;font-weight:700;font-size:.82rem;transition:.15s}
+.mini-warn:hover{background:var(--amber);color:#201600}
 .av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .av{overflow:hidden}
 .sbtn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
@@ -526,6 +547,7 @@ const USERS = {
   luna:{name:'Luna', color:'#93c5fd', grad:'linear-gradient(135deg,#3b82f6,#06b6d4)', ini:'LU', status:'online', activity:'Playing Stardew Valley'},
   theo:{name:'Theo', color:'#fca5a5', grad:'linear-gradient(135deg,#ef4444,#f43f5e)', ini:'TH', status:'offline', activity:''},
   ivy:{name:'Ivy', color:'#a5b4fc', grad:'linear-gradient(135deg,#6366f1,#8b5cf6)', ini:'IV', status:'offline', activity:''},
+  modbot:{name:'AutoMod', color:'#b5bac1', grad:'linear-gradient(135deg,#4b5563,#374151)', ini:'🛡️', status:'online', activity:'Moderating this server'},
 };
 function defaultProfile(){ return {bio:'',pronouns:'',bannerImage:null,bannerGrad:'midnight',nameStyle:'basic',decoration:'none',effect:'none',nameplate:'none',connections:[],since:null,badges:[]}; }
 function defaultPrefs(){ return {theme:'dark',accent:'blurple',fontScale:100,compact:false,reduceMotion:false,lang:'English',dateFormat:'DD MMM YYYY',dmPerms:'everyone',friendRequests:true,mentionEveryone:true,notifDesktop:true,notifBadges:true,notifSounds:true,noiseSuppression:true,echoCancellation:true,mic:'Default microphone',speaker:'Default output',twoFactor:false,plan:'free',boosts:0,gifts:[]}; }
@@ -594,7 +616,7 @@ let SERVERS = {
           {label:'Voice Channels', items:[{id:'vc',name:'Vault',voice:true,users:['ivy']}]}]},
 };
 const MEMBERS = [
-  {cat:'Admin — 1', ids:['mika'], crown:true},
+  {cat:'Admins — 2', ids:['mika','modbot'], crown:true},
   {cat:'Online — 5', ids:['kai','nova','rin','luna','zed']},
   {cat:'Offline — 2', ids:['theo','ivy']},
 ];
@@ -748,14 +770,14 @@ function renderSidebar(){
   }
   const s=SERVERS[state.server]; let html='';
   s.cats.forEach(function(cat,ci){
-    html+='<div class="side-label" style="cursor:pointer" onclick="toggleCat('+ci+')"><span>'+cat.label+'</span><button class="plus" onclick="event.stopPropagation();openCreateChannel('+ci+')" title="Create channel">＋</button></div><div id="cat-'+ci+'">';
+    html+='<div class="side-label" style="cursor:pointer" onclick="toggleCat('+ci+')"><span>'+cat.label+'</span><span style="display:flex;gap:2px"><button class="plus" onclick="event.stopPropagation();openCategorySettings('+ci+')" title="Category settings">⚙</button><button class="plus" onclick="event.stopPropagation();openCreateChannel('+ci+')" title="Create channel">＋</button></span></div><div id="cat-'+ci+'">';
     cat.items.forEach(function(ch){
       if(ch.voice){
         const inVoice = state.voice && state.voice.channel===ch.id && state.voice.server===state.server;
-        html+='<button class="ch-item" onclick="joinVoice(\''+ch.id+'\',\''+esc(ch.name)+'\')"><span style="font-size:.85rem">🔊</span><span>'+esc(ch.name)+'</span><span class="vcount">'+ch.users.length+' in</span></button>';
+        html+='<button class="ch-item" onclick="joinVoice(\''+ch.id+'\',\''+esc(ch.name)+'\')"><span style="font-size:.85rem">🔊</span><span>'+esc(ch.name)+'</span><span class="vcount">'+ch.users.length+' in</span><span class="ch-gear" role="button" title="Channel settings" onclick="event.stopPropagation();openChannelSettings(\''+ch.id+'\')">⚙️</span></button>';
         if(inVoice){ ch.users.forEach(function(uid){ html+='<div class="ch-user speaking">'+avatarHTML(uid,24)+' '+esc(userOf(uid).name)+'</div>'; }); }
       } else {
-        html+='<button class="ch-item '+(state.channel===ch.id?'on':'')+'" onclick="selectChannel(\''+ch.id+'\')"><span class="hash">#</span>'+esc(ch.name)+(ch.name==='clips'?'<span class="badge">3</span>':'')+'</button>';
+        html+='<button class="ch-item '+(state.channel===ch.id?'on':'')+'" onclick="selectChannel(\''+ch.id+'\')"><span class="hash">#</span>'+esc(ch.name)+(ch.nsfw?'<span class="nsfw-badge">18+</span>':'')+(ch.name==='clips'?'<span class="badge">3</span>':'')+'<span class="ch-gear" role="button" title="Channel settings" onclick="event.stopPropagation();openChannelSettings(\''+ch.id+'\')">⚙️</span></button>';
       }
     });
     html+='</div>';
@@ -817,7 +839,7 @@ function renderMessages(){
 function msgHTML(m){
   const usr=userOf(m.user);
   let body='';
-  if(m.text) body+='<div class="txt">'+esc(m.text).replace(/\n/g,'<br>').replace(/@(\w+)/g,'<span class="mention">@$1</span>')+'</div>';
+  if(m.text) body+='<div class="txt">'+esc(m.text).replace(/\n/g,'<br>').replace(/@(\w+)/g,'<span class="mention">@$1</span>')+(m.edited?'<span class="edit-note">(edited)</span>':'')+'</div>';
   if(m.embed){
     body+='<div class="embed"><div class="clip"><span class="tag2">'+m.embed.tag+'</span>'
       +'<button class="play-btn" onclick="toggleClip(this,\'prog-'+m.id+'\')" aria-label="Play clip"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="#1e1f22"/></svg></button>'
@@ -839,9 +861,9 @@ function msgHTML(m){
   if(m.code) body+='<div class="code-box">'+esc(m.code)+'</div>';
   const reacts=(m.reactions||[]).map(function(r,i){ return '<button class="react '+(r.mine?'mine':'')+'" onclick="toggleReact(\''+m.id+'\','+i+')">'+r.e+' '+r.n+'</button>'; }).join('');
   return '<div class="msg"><div data-profile onclick="openProfile(\''+m.user+'\')">'+avatarHTML(m.user)+'</div>'
-    +'<div style="min-width:0"><div class="who"><b class="'+dnsClass(m.user)+'" style="color:'+usr.color+'" data-profile onclick="openProfile(\''+m.user+'\')">'+esc(usr.name)+'</b><time>'+m.time+'</time></div>'
+    +'<div style="min-width:0"><div class="who"><b class="'+dnsClass(m.user)+'" style="color:'+(roleColorFor(m.user)||usr.color)+'" data-profile onclick="openProfile(\''+m.user+'\')">'+esc(usr.name)+'</b><time>'+m.time+'</time></div>'
     + body + (reacts?'<div class="reactions">'+reacts+'</div>':'') + '</div>'
-    + '<div class="msg-tools"><button title="Add reaction" onclick="addReact(\''+m.id+'\')">😀</button><button title="Reply" onclick="replyTo(\''+esc(usr.name)+'\')">↩</button><button title="Pin" onclick="pinMsg(\''+m.id+'\')">📌</button></div></div>';
+    + '<div class="msg-tools"><button title="Add reaction" onclick="addReact(\''+m.id+'\')">😀</button><button title="Reply" onclick="replyTo(\''+esc(usr.name)+'\')">↩</button><button title="Pin" onclick="pinMsg(\''+m.id+'\')">📌</button>'+(m.user==='you'&&m.text?'<button title="Edit" onclick="editMessage(\''+m.id+'\')">✏️</button>':'')+'<button title="Delete message" onclick="deleteMessage(\''+m.id+'\')">🗑️</button></div></div>';
 }
 function toggleReact(mid,i){ const m=findMsg(mid); if(!m)return; const r=m.reactions[i]; if(r.mine){r.n--;r.mine=false;}else{r.n++;r.mine=true;} if(r.n<=0)m.reactions.splice(i,1); renderMessages(); }
 function addReact(mid){ const m=findMsg(mid); if(!m)return; let r=m.reactions.find(function(x){return x.e==='❤️';}); if(!r)m.reactions.push({e:'❤️',n:1,mine:true}); else if(!r.mine){r.n++;r.mine=true;} renderMessages(); }
@@ -853,7 +875,7 @@ function insertText(t){ const inp=$('#msgInput'); inp.value+=t; inp.focus(); inp
 function toggleEmoji(e){ e.stopPropagation(); $('#emojiPop').classList.toggle('hidden'); }
 function togglePinned(e){
   e.stopPropagation(); const p=$('#pinnedPop'); const pins=Object.values(state.pinned);
-  p.innerHTML='<h4>📌 Pinned Messages — '+pins.length+'</h4>'+(pins.length?pins.map(function(m){ const u=userOf(m.user); return '<div class="pin-item"><b style="color:'+u.color+'">'+esc(u.name)+'</b> — '+esc((m.text||(m.poll?m.poll.q:'media')).slice(0,90))+'</div>'; }).join(''):'<div class="pin-item">Nothing pinned yet. Hover a message and hit 📌.</div>');
+  p.innerHTML='<h4>📌 Pinned Messages — '+pins.length+'</h4>'+(pins.length?pins.map(function(m){ const u=userOf(m.user); return '<div class="pin-item"><b style="color:'+(roleColorFor(m.user)||u.color)+'">'+esc(u.name)+'</b> — '+esc((m.text||(m.poll?m.poll.q:'media')).slice(0,90))+'</div>'; }).join(''):'<div class="pin-item">Nothing pinned yet. Hover a message and hit 📌.</div>');
   p.classList.toggle('hidden');
 }
 const clipTimers={};
@@ -867,11 +889,26 @@ function toggleClip(btn,progId){
 }
 function sendMessage(){
   const inp=$('#msgInput'); const v=inp.value.trim(); if(!v)return;
-  currentList().push({id:'m'+(++idSeq),user:'you',time:nowTime(),text:v,reactions:[]});
-  inp.value=''; inp.style.height='auto'; $('#sendBtn').classList.add('hidden'); renderMessages(); botReply();
+  const slowLeft=slowmodeBlockLeft();
+  if(slowLeft>0){ toast('⏳ Slowmode is on — wait '+slowLeft+'s','err'); return; }
+  const check=automodCheck(v);
+  if(!check.ok&&check.mutedLeft){ toast('🛡️ You are timed out — '+check.mutedLeft+'s left','err'); return; }
+  let action='delete';
+  if(state.mode==='server'&&SERVERS[state.server]){ ensureServerMgmt(SERVERS[state.server]); action=SERVERS[state.server].automod.action||'delete'; }
+  let posted=false;
+  function pushMine(){ currentList().push({id:'m'+(++idSeq),user:'you',time:nowTime(),text:v,reactions:[]}); posted=true; }
+  if(check.ok) pushMine();
+  else if(action==='warn'){ pushMine(); handleAutomodViolation(check); }
+  else handleAutomodViolation(check);
+  if(posted)markSentNow();
+  inp.value=''; inp.style.height='auto'; $('#sendBtn').classList.add('hidden');
+  renderMessages(); saveState();
+  if(posted)botReply();
 }
 function botReply(){
-  const who=(state.mode==='home'&&state.view==='dm'&&state.dmUser)?state.dmUser:['mika','kai','nova','luna','rin'][Math.floor(Math.random()*5)];
+  let pool=['mika','kai','nova','luna','rin'];
+  if(state.mode==='server'&&SERVERS[state.server]){ const sc=ensureServerMgmt(SERVERS[state.server]); pool=pool.filter(function(uid){return sc.kicked.indexOf(uid)<0&&sc.banned.indexOf(uid)<0;}); if(!pool.length)return; }
+  const who=(state.mode==='home'&&state.view==='dm'&&state.dmUser)?state.dmUser:pool[Math.floor(Math.random()*pool.length)];
   if(state.mode==='home'&&state.view==='dm'&&!USERS[who]) return; /* real local account — no auto-reply, they reply when signed in as them */
   const bar=$('#typingBar'); $('#typingText').textContent=USERS[who].name+' is typing…'; bar.classList.remove('hidden');
   setTimeout(function(){ bar.classList.add('hidden');
@@ -918,7 +955,7 @@ function renderMembers(){
   const el=$('#memberList');
   if(state.mode==='home'){
     el.innerHTML='<div class="mem-cat">Active Now</div>'+['mika','kai','rin'].map(function(uid){ const u=USERS[uid];
-      return '<button class="mem-item" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b class="'+dnsClass(uid)+' '+npClass(uid)+'" style="color:'+u.color+'">'+esc(u.name)+'</b><span>'+esc(u.activity||'')+'</span></span></button>'; }).join('')
+      return '<button class="mem-item" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b class="'+dnsClass(uid)+' '+npClass(uid)+'" style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</b><span>'+esc(u.activity||'')+'</span></span></button>'; }).join('')
       +'<p style="color:var(--muted2);font-size:.82rem;line-height:1.55;padding:12px 8px">When a friend starts an activity — like playing a game or hanging on a stage — it shows up here.</p>';
     return;
   }
@@ -926,8 +963,8 @@ function renderMembers(){
   const accts=accountUsernames();
   if(accts.length) memberGroups.splice(1,0,{cat:'Members — '+accts.length,ids:accts});
   el.innerHTML=memberGroups.map(function(g){
-    return '<div class="mem-cat">'+g.cat+'</div>'+g.ids.map(function(uid){ const u=userOf(uid); if(!u)return ''; const off=u.status==='offline';
-      return '<button class="mem-item '+(off?'off':'')+'" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b class="'+dnsClass(uid)+' '+npClass(uid)+'" style="color:'+u.color+'">'+esc(u.name)+'</b><span>'+(off?'Offline':esc(u.activity||''))+'</span></span>'+(g.crown&&uid==='mika'?'<span class="crown">👑</span>':'')+'</button>';
+    return '<div class="mem-cat">'+g.cat+'</div>'+g.ids.map(function(uid){ const u=userOf(uid); if(!u)return ''; if(state.mode==='server'&&SERVERS[state.server]){ const sc=ensureServerMgmt(SERVERS[state.server]); if(sc.kicked.indexOf(uid)>-1||sc.banned.indexOf(uid)>-1)return ''; } const off=u.status==='offline';
+      return '<button class="mem-item '+(off?'off':'')+'" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b class="'+dnsClass(uid)+' '+npClass(uid)+'" style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</b><span>'+(off?'Offline':esc(u.activity||''))+'</span></span>'+(g.crown&&uid==='mika'?'<span class="crown">👑</span>':'')+'</button>';
     }).join('');
   }).join('');
 }
@@ -957,7 +994,7 @@ function profileCardHTML(uid){
     +'<div class="pf-banner"'+bannerStyle+'>'+banner+'</div>'
     +'<div class="pf-body">'
     +'<div class="av pf-av'+decoClass(uid)+'" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</div>'
-    +'<div class="pf-name"><span class="'+dnsClass(uid)+'" style="color:'+u.color+'">'+esc(u.name)+'</span></div>'
+    +'<div class="pf-name"><span class="'+dnsClass(uid)+'" style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</span></div>'
     +'<div class="pf-handle">@'+esc(isYou?YOU.username:uid)+(p.pronouns?' • '+esc(p.pronouns):'')+' · '+statusText+'</div>'
     +'<div class="pf-badges">'+badges.map(function(b){return '<span class="badge-chip">'+esc(b)+'</span>';}).join('')+'</div>';
   if(p.nameplate&&p.nameplate!=='none'){
@@ -970,6 +1007,9 @@ function profileCardHTML(uid){
     html+='<div class="pf-actions"><button class="msg-btn" onclick="closeProfile();openDM(\''+uid+'\')">💬 Message</button>'
       +'<button class="icon-btn" title="Start a call" onclick="closeProfile();startCall(\''+uid+'\')">📞</button>'
       +'<button class="icon-btn" title="'+(isMuted?'Unmute':'Mute')+'" onclick="toggleMemberMute(\''+uid+'\',this)">'+(isMuted?'🔔':'🔕')+'</button></div>';
+    if(state.mode==='server'&&SERVERS[state.server]){
+      html+='<div class="pf-actions"><button class="mini-warn" style="flex:1" onclick="kickMember(\''+uid+'\',this)">👢 Kick</button><button class="mini-danger" style="flex:1" onclick="banMember(\''+uid+'\',this)">🚫 Ban</button></div>';
+    }
   }
   if(p.bio) html+='<div class="pf-card2"><h5>Bio</h5><p>'+urlify(p.bio).replace(/\n/g,'<br>')+'</p></div>';
   if(u.activity&&!isYou) html+='<div class="pf-card2"><h5>Currently</h5><p>'+esc(u.activity)+'</p></div>';
@@ -1019,7 +1059,7 @@ function openStage(name){
   $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">'
     +'<div class="modal-head"><h3>🔊 '+esc(name)+' <span style="color:var(--muted2);font-size:.82rem;font-weight:500">· '+(people.length+1)+' in here</span></h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
     +'<div class="stage-grid" id="stageGrid">'
-    + people.map(function(uid){ const u=userOf(uid); return '<div class="stage-tile" data-tile="'+uid+'">'+avatarHTML(uid,56)+'<span style="color:'+u.color+'">'+esc(u.name)+'</span><span class="mic-state">'+(uid==='mika'?'🎙️':'🔇')+'</span></div>'; }).join('')
+    + people.map(function(uid){ const u=userOf(uid); return '<div class="stage-tile" data-tile="'+uid+'">'+avatarHTML(uid,56)+'<span style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</span><span class="mic-state">'+(uid==='mika'?'🎙️':'🔇')+'</span></div>'; }).join('')
     + '<div class="stage-tile" data-tile="you">'+avatarHTML('you',56)+'<span style="color:#c9d1ff">'+esc(YOU.name)+' (you)</span><span class="mic-state" id="stageMyMic">'+(state.muted?'🔇':'🎙️')+'</span></div>'
     + '</div><div class="stage-controls">'
     + '<button class="ctrl '+(state.muted?'off':'')+'" id="stageMic" title="Mute / unmute" onclick="toggleMic(this)">🎙️</button>'
@@ -1476,8 +1516,16 @@ document.getElementById('fileInput').addEventListener('change',async function(e)
   filePurpose=null;
 });
 function addImageMessage(data){
+  if(state.mode==='server'&&SERVERS[state.server]){
+    const s=ensureServerMgmt(SERVERS[state.server]);
+    const left=mutedRemainingSec(s);
+    if(left>0){ toast('🛡️ You are timed out — '+left+'s left','err'); return; }
+    const sl=slowmodeBlockLeft();
+    if(sl>0){ toast('⏳ Slowmode is on — wait '+sl+'s','err'); return; }
+  }
   currentList().push({id:'m'+(++idSeq),user:'you',time:nowTime(),text:'',img:data,reactions:[]});
-  renderMessages(); botReply();
+  markSentNow();
+  renderMessages(); saveState(); botReply();
 }
 const chatColEl=document.getElementById('chatCol');
 chatColEl.addEventListener('dragover',function(e){ e.preventDefault(); });
@@ -1532,9 +1580,9 @@ function createServer(){
   SERVERS[id]={name:name,icon:name.charAt(0).toUpperCase(),emoji:CREATE_SRVR.emoji||'',iconImage:CREATE_SRVR.image||null,grad:CREATE_SRVR.grad,description:descEl?descEl.value.trim():'',owner:YOU.username||'you',custom:true,unread:0,
     cats:[{label:'Text Channels',items:[{id:'general',name:'general',topic:(descEl&&descEl.value.trim())||'welcome in'}]},{label:'Voice Channels',items:[{id:'lounge',name:'Lounge',voice:true,users:[]}]}]};
   MESSAGES[id+':general']=[{id:'m'+(++idSeq),user:'you',time:nowTime(),text:'🎉 Welcome to '+name+'! This server was just created by '+YOU.name+'.',reactions:[]}];
-  closeModal(); selectServer(id); toast('Server "'+name+'" created ✓','ok');
+  closeModal(); selectServer(id); auditLog('created the server'); toast('Server "'+name+'" created ✓','ok');
 }
-function openServerSettings(){
+function openServerSettingsLegacy(){
   if(state.mode!=='server'){ toast('Open a server first.','err'); return; }
   const s=SERVERS[state.server];
   EDIT_SRVR={image:s.iconImage||null,emoji:s.emoji||'',grad:s.grad||SERVER_GRADS[0]};
@@ -1569,10 +1617,13 @@ function saveServerSettings(){
   const nameEl=document.getElementById('esName'), descEl=document.getElementById('esDesc');
   const name=nameEl?nameEl.value.trim():'';
   if(!name){ toast('Server name cannot be empty.','err'); return; }
+  const oldName=s.name;
   s.name=name; s.description=descEl?descEl.value.trim():''; s.iconImage=EDIT_SRVR.image; s.emoji=EDIT_SRVR.emoji; s.grad=EDIT_SRVR.grad; s.icon=name.charAt(0).toUpperCase();
+  if(oldName!==name)auditLog('renamed the server to '+name);
   closeModal(); renderAll(); toast('Server updated ✓','ok');
 }
 function deleteServer(){
+  if(Object.keys(SERVERS).length<=1){ toast('Create another server first — you cannot delete your last one.','err'); return; }
   const btn=document.getElementById('delServerBtn');
   if(btn&&btn.dataset.arm!=='1'){ btn.dataset.arm='1'; btn.textContent='Click again to confirm delete'; return; }
   const id=state.server; const name=SERVERS[id]?SERVERS[id].name:'server';
@@ -1620,13 +1671,396 @@ function createChannel(){
   else { const idx=+document.getElementById('ccCat').value; cat=s.cats[idx]; }
   const ch=isVoice?{id:id,name:nameRaw,voice:true,users:[]}:{id:id,name:slug,topic:''};
   cat.items.push(ch);
+  auditLog('created channel '+ch.name+(isVoice?' (voice)':''));
   if(!isVoice) MESSAGES[state.server+':'+id]=[{id:'m'+(++idSeq),user:'you',time:nowTime(),text:'Welcome to #'+slug+' — created by '+YOU.name+' ✨',reactions:[]}];
   closeModal(); renderAll();
   if(!isVoice) selectChannel(id); else toast('Voice channel "'+nameRaw+'" created 🔊','ok');
 }
 
+/* ================= SERVER MANAGEMENT / AUTOMOD ================= */
+function ensureServerMgmt(s){
+  if(!s)return null;
+  if(!Array.isArray(s.roles))s.roles=[];
+  if(!s.memberRoles||typeof s.memberRoles!=='object')s.memberRoles={};
+  if(!Array.isArray(s.kicked))s.kicked=[];
+  if(!Array.isArray(s.banned))s.banned=[];
+  if(!Array.isArray(s.audit))s.audit=[];
+  if(!s.strikes||typeof s.strikes!=='object')s.strikes={};
+  if(!s.mutedUntil||typeof s.mutedUntil!=='object')s.mutedUntil={};
+  if(!s.automod||typeof s.automod!=='object')s.automod={enabled:true,action:'delete',words:[],blockLinks:false,blockInvites:true,mentionLimit:5,spamLimit:5,spamWindow:5};
+  return s;
+}
+function auditLog(action){
+  if(state.mode!=='server')return;
+  const s=ensureServerMgmt(SERVERS[state.server]); if(!s)return;
+  s.audit.push({time:nowTime(),by:YOU.name,action:String(action)});
+  if(s.audit.length>120)s.audit=s.audit.slice(-120);
+}
+function allServerUsers(){
+  const ids=['you'];
+  MEMBERS.forEach(function(g){ g.ids.forEach(function(id){ if(ids.indexOf(id)<0)ids.push(id); }); });
+  accountUsernames().forEach(function(id){ if(ids.indexOf(id)<0)ids.push(id); });
+  return ids.filter(function(id){return userOf(id);});
+}
+function roleColorFor(uid){
+  if(state.mode!=='server')return null;
+  const s=SERVERS[state.server]; if(!s||!s.memberRoles)return null;
+  const rids=s.memberRoles[uid]||[]; if(!rids.length)return null;
+  const role=(s.roles||[]).find(function(r){return r.id===rids[0];});
+  return role?role.color:null;
+}
+function isBlockedMember(uid){
+  const s=SERVERS[state.server]; if(!s)return false;
+  ensureServerMgmt(s);
+  return (s.kicked||[]).indexOf(uid)>-1||(s.banned||[]).indexOf(uid)>-1;
+}
+function armButton(btn,label){
+  if(!btn||btn.dataset.arm==='1')return false;
+  btn.dataset.arm='1'; btn.dataset.orig=btn.textContent; btn.textContent=label; return true;
+}
+function kickMember(uid,btn){
+  if(uid==='you'){ toast('You cannot kick yourself.','err'); return; }
+  if(btn&&!armButton(btn,'Click again to kick'))return;
+  const s=ensureServerMgmt(SERVERS[state.server]); const u=userOf(uid);
+  if(s.kicked.indexOf(uid)<0)s.kicked.push(uid);
+  s.banned=s.banned.filter(function(x){return x!==uid;});
+  auditLog('kicked '+(u?u.name:uid));
+  closeProfile(); renderAll(); toast((u?u.name:uid)+' kicked from the server','err');
+}
+function banMember(uid,btn){
+  if(uid==='you'){ toast('You cannot ban yourself.','err'); return; }
+  if(btn&&!armButton(btn,'Click again to BAN'))return;
+  const s=ensureServerMgmt(SERVERS[state.server]); const u=userOf(uid);
+  if(s.banned.indexOf(uid)<0)s.banned.push(uid);
+  s.kicked=s.kicked.filter(function(x){return x!==uid;});
+  auditLog('banned '+(u?u.name:uid));
+  closeProfile(); renderAll(); toast((u?u.name:uid)+' banned 🚫','err');
+}
+function readdMember(uid,kind){
+  const s=ensureServerMgmt(SERVERS[state.server]); const u=userOf(uid);
+  if(kind==='ban') s.banned=s.banned.filter(function(x){return x!==uid;});
+  else s.kicked=s.kicked.filter(function(x){return x!==uid;});
+  auditLog((kind==='ban'?'unbanned ':'re-added ')+(u?u.name:uid));
+  renderAll(); if(document.getElementById('srvSetContent'))renderServerSettings();
+  toast((u?u.name:uid)+' is back ✓','ok');
+}
+function createRoleFromSettings(){
+  const s=ensureServerMgmt(SERVERS[state.server]);
+  const nameEl=document.getElementById('rName'), colorEl=document.getElementById('rColor');
+  const name=nameEl?nameEl.value.trim():'';
+  if(!name){ toast('Name the role first.','err'); return; }
+  const role={id:'r'+Date.now().toString(36),name:name,color:colorEl?colorEl.value:'#5865f2'};
+  s.roles.push(role); auditLog('created role '+name);
+  renderServerSettings(); toast('Role "'+name+'" created 🎨','ok');
+}
+function deleteRole(roleId,btn){
+  if(btn&&!armButton(btn,'Confirm delete'))return;
+  const s=ensureServerMgmt(SERVERS[state.server]);
+  const role=s.roles.find(function(r){return r.id===roleId;});
+  s.roles=s.roles.filter(function(r){return r.id!==roleId;});
+  Object.keys(s.memberRoles).forEach(function(uid){ s.memberRoles[uid]=s.memberRoles[uid].filter(function(id){return id!==roleId;}); });
+  auditLog('deleted role '+(role?role.name:roleId));
+  renderServerSettings(); renderAll();
+}
+function toggleRoleAssign(uid,roleId){
+  const s=ensureServerMgmt(SERVERS[state.server]);
+  if(!Array.isArray(s.memberRoles[uid]))s.memberRoles[uid]=[];
+  const i=s.memberRoles[uid].indexOf(roleId);
+  const role=s.roles.find(function(r){return r.id===roleId;});
+  const u=userOf(uid);
+  if(i>-1){ s.memberRoles[uid].splice(i,1); }
+  else { s.memberRoles[uid].push(roleId); auditLog('gave '+(role?role.name:'role')+' to '+(u?u.name:uid)); }
+  saveState(); renderServerSettings(); renderAll();
+}
+/* ---- channel settings ---- */
+let CHS=null;
+function findChannel(chId){
+  const s=SERVERS[state.server]; if(!s)return null;
+  for(const c of s.cats){ const ch=c.items.find(function(x){return x.id===chId;}); if(ch)return {ch:ch,cat:c}; }
+  return null;
+}
+function openChannelSettings(chId){
+  if(state.mode!=='server'){ toast('Open a server first.','err'); return; }
+  const found=findChannel(chId); if(!found)return;
+  const ch=found.ch; CHS={id:chId,nsfw:!!ch.nsfw};
+  const slowOpts=[[0,'Off'],[5,'5 seconds'],[10,'10 seconds'],[30,'30 seconds'],[60,'1 minute']];
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+    +'<div class="modal-head"><h3>'+(ch.voice?'🔊':'#')+' Channel Settings</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="set-body">'
+    +'<div><label>Channel name</label><input type="text" id="chsName" value="'+esc(ch.name)+'" maxlength="60"></div>'
+    +(ch.voice?'':'<div><label>Channel topic</label><input type="text" id="chsTopic" value="'+esc(ch.topic||'')+'" maxlength="120" placeholder="What is this channel about?"></div>')
+    +(ch.voice?'':'<div><label>Slowmode</label><select id="chsSlow">'+slowOpts.map(function(o){return '<option value="'+o[0]+'" '+((ch.slowmode||0)===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>')
+    +(ch.voice?'':'<div class="set-row" style="border:none;padding:4px 0"><div><h4 style="color:var(--bright);font-size:.95rem">NSFW channel</h4><p style="color:var(--muted);font-size:.85rem">Age-restricted channel (demo flag)</p></div><button class="tgl '+(ch.nsfw?'on':'')+'" id="chsNsfw" onclick="CHS.nsfw=!CHS.nsfw;this.classList.toggle(\'on\',CHS.nsfw)"></button></div>')
+    +'<button class="btn btn-primary" style="justify-content:center" onclick="saveChannelSettings()">Save Changes</button>'
+    +'<button class="danger-btn" id="delChanBtn" onclick="deleteChannelFromSettings(this)">Delete Channel</button>'
+    +'</div></div></div>';
+}
+function saveChannelSettings(){
+  const found=findChannel(CHS.id); if(!found){ closeModal(); return; }
+  const ch=found.ch;
+  const nameEl=document.getElementById('chsName'); const name=nameEl?nameEl.value.trim():'';
+  if(!name){ toast('Channel name cannot be empty.','err'); return; }
+  const renamed=ch.name!==name;
+  ch.name=ch.voice?name:name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||name;
+  if(!ch.voice){
+    const t=document.getElementById('chsTopic'); if(t)ch.topic=t.value.trim();
+    const sl=document.getElementById('chsSlow'); if(sl)ch.slowmode=+sl.value;
+    ch.nsfw=!!CHS.nsfw;
+  }
+  if(renamed)auditLog('renamed a channel to '+ch.name);
+  closeModal(); renderAll(); toast('Channel updated ✓','ok');
+}
+function deleteChannelFromSettings(btn){
+  if(btn&&!armButton(btn,'Click again to DELETE channel'))return;
+  const found=findChannel(CHS.id); if(!found){ closeModal(); return; }
+  const ch=found.ch;
+  found.cat.items=found.cat.items.filter(function(x){return x.id!==ch.id;});
+  const key=state.server+':'+ch.id; delete MESSAGES[key];
+  auditLog('deleted channel '+ch.name);
+  if(state.channel===ch.id){
+    const s=SERVERS[state.server];
+    const firstText=s.cats.flatMap(function(c){return c.items;}).find(function(x){return !x.voice;});
+    state.channel=firstText?firstText.id:'general';
+    if(firstText&&!MESSAGES[state.server+':'+firstText.id])MESSAGES[state.server+':'+firstText.id]=[];
+  }
+  closeModal(); renderAll(); toast('Channel deleted 🗑️','err');
+}
+/* ---- category settings ---- */
+let CATSET_IDX=0;
+function openCategorySettings(ci){
+  const s=SERVERS[state.server]; if(!s)return;
+  CATSET_IDX=ci; const cat=s.cats[ci];
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+    +'<div class="modal-head"><h3>Category Settings</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="set-body">'
+    +'<div><label>Category name</label><input type="text" id="catName" value="'+esc(cat.label)+'" maxlength="40"></div>'
+    +'<button class="btn btn-primary" style="justify-content:center" onclick="saveCategorySettings()">Save Changes</button>'
+    +'<button class="danger-btn" id="delCatBtn" onclick="deleteCategory(this)">Delete Category (channels move up)</button>'
+    +'</div></div></div>';
+}
+function saveCategorySettings(){
+  const s=SERVERS[state.server]; const el=document.getElementById('catName');
+  const name=el?el.value.trim():'';
+  if(!name){ toast('Category name cannot be empty.','err'); return; }
+  const old=s.cats[CATSET_IDX].label; s.cats[CATSET_IDX].label=name;
+  auditLog('renamed category '+old+' → '+name);
+  closeModal(); renderAll(); toast('Category updated ✓','ok');
+}
+function deleteCategory(btn){
+  if(btn&&!armButton(btn,'Click again to DELETE category'))return;
+  const s=SERVERS[state.server];
+  if(s.cats.length<=1){ toast('A server needs at least one category.','err'); return; }
+  const cat=s.cats[CATSET_IDX];
+  const target=s.cats.find(function(c,i){return i!==CATSET_IDX;});
+  cat.items.forEach(function(ch){ target.items.push(ch); });
+  const old=cat.label; s.cats.splice(CATSET_IDX,1);
+  auditLog('deleted category '+old+' (channels moved)');
+  closeModal(); renderAll(); toast('Category deleted','err');
+}
+/* ---- message edit/delete ---- */
+let EDITMSG_ID=null;
+function editMessage(mid){
+  const m=findMsg(mid); if(!m)return;
+  EDITMSG_ID=mid;
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+    +'<div class="modal-head"><h3>✏️ Edit Message</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="set-body"><label>Message</label><textarea id="editMsgText" maxlength="2000">'+esc(m.text||'')+'</textarea>'
+    +'<button class="btn btn-primary" style="justify-content:center" onclick="saveEditMessage()">Save</button></div></div></div>';
+  setTimeout(function(){const t=document.getElementById('editMsgText'); if(t){t.focus(); t.setSelectionRange(t.value.length,t.value.length);}},50);
+}
+function saveEditMessage(){
+  const m=findMsg(EDITMSG_ID); const t=document.getElementById('editMsgText');
+  if(m&&t&&t.value.trim()){ m.text=t.value.trim(); m.edited=true; }
+  closeModal(); renderMessages(); saveState(); toast('Message edited ✓','ok');
+}
+function deleteMessage(mid){
+  const list=currentList(); const idx=list.findIndex(function(x){return x.id===mid;});
+  if(idx<0)return;
+  const m=list[idx]; list.splice(idx,1);
+  if(state.mode==='server')auditLog('deleted a message by '+(userOf(m.user)?userOf(m.user).name:m.user));
+  renderMessages(); saveState(); toast('Message deleted 🗑️');
+}
+/* ---- AutoMod engine ---- */
+function automodNotice(text){
+  currentList().push({id:'m'+(++idSeq),user:'modbot',time:nowTime(),text:text,reactions:[]});
+}
+function mutedRemainingSec(s){
+  if(!s||!s.mutedUntil)return 0;
+  const until=s.mutedUntil[YOU.username]||0;
+  return Math.max(0,Math.ceil((until-Date.now())/1000));
+}
+function automodCheck(text){
+  const result={ok:true,reasons:[],mutedLeft:0};
+  if(state.mode!=='server'||!SERVERS[state.server])return result;
+  const s=ensureServerMgmt(SERVERS[state.server]); const am=s.automod;
+  const left=mutedRemainingSec(s);
+  if(left>0){ result.ok=false; result.mutedLeft=left; result.reasons=['You are timed out for '+left+'s']; return result; }
+  if(!am.enabled)return result;
+  const t=String(text||''); const low=t.toLowerCase();
+  (am.words||[]).forEach(function(w){ const word=String(w).trim().toLowerCase(); if(word&&low.indexOf(word)>-1)result.reasons.push('blocked word "'+word+'"'); });
+  if(am.blockLinks&&/(https?:\/\/|www\.)/i.test(t))result.reasons.push('links are not allowed here');
+  if(am.blockInvites&&/(discord\.gg\/|discord\.com\/invite|discordapp\.com\/invite|discord\.com\/channels\/)/i.test(t))result.reasons.push('server invites are not allowed');
+  const mentions=(t.match(/@/g)||[]).length;
+  if(am.mentionLimit&&mentions>am.mentionLimit)result.reasons.push('too many mentions ('+mentions+'/'+am.mentionLimit+')');
+  const key=state.server+':'+state.channel+':'+YOU.username;
+  if(!state._spamTimes)state._spamTimes={};
+  const now=Date.now(); const win=(am.spamWindow||5)*1000;
+  state._spamTimes[key]=(state._spamTimes[key]||[]).filter(function(x){return now-x<win;});
+  state._spamTimes[key].push(now);
+  if(am.spamLimit&&state._spamTimes[key].length>am.spamLimit)result.reasons.push('spam ('+state._spamTimes[key].length+' messages in '+am.spamWindow+'s)');
+  if(result.reasons.length)result.ok=false;
+  return result;
+}
+function handleAutomodViolation(check){
+  const s=ensureServerMgmt(SERVERS[state.server]); const am=s.automod;
+  const reason=check.reasons.join(', ');
+  auditLog('AutoMod ['+am.action+'] '+YOU.name+': '+reason);
+  if(am.action==='warn'){
+    s.strikes[YOU.username]=(s.strikes[YOU.username]||0)+1;
+    const strikes=s.strikes[YOU.username];
+    if(strikes>=3){
+      s.mutedUntil[YOU.username]=Date.now()+60000;
+      automodNotice('🛡️ '+YOU.name+' hit 3 strikes — timed out for 60s ('+reason+').');
+      s.strikes[YOU.username]=0;
+      toast('AutoMod: 3 strikes — timed out 60s 🚫','err');
+    } else {
+      automodNotice('🛡️ '+YOU.name+', warning '+strikes+'/3: '+reason+'. Please keep it clean.');
+      toast('AutoMod warning '+strikes+'/3 — '+reason,'err');
+    }
+    return 'warn';
+  }
+  if(am.action==='timeout'){
+    s.mutedUntil[YOU.username]=Date.now()+60000;
+    automodNotice('🛡️ '+YOU.name+' was timed out for 60s ('+reason+').');
+    toast('AutoMod: timed out 60s — '+reason,'err');
+    return 'block';
+  }
+  automodNotice('🛡️ Deleted a message from '+YOU.name+' ('+reason+').');
+  toast('AutoMod deleted your message: '+reason,'err');
+  return 'block';
+}
+function slowmodeBlockLeft(){
+  if(state.mode!=='server')return 0;
+  const found=findChannel(state.channel); if(!found||found.ch.voice||!found.ch.slowmode)return 0;
+  if(!state._lastSent)state._lastSent={};
+  const key=state.server+':'+state.channel+':'+YOU.username;
+  const last=state._lastSent[key]||0;
+  const left=Math.ceil((last+found.ch.slowmode*1000-Date.now())/1000);
+  return left>0?left:0;
+}
+function markSentNow(){
+  if(!state._lastSent)state._lastSent={};
+  state._lastSent[state.server+':'+state.channel+':'+YOU.username]=Date.now();
+}
+/* ---- tabbed server settings ---- */
+let SRVSET_TAB='overview', SRV_AM=null;
+function openServerSettings(){
+  if(state.mode!=='server'){ toast('Open a server first.','err'); return; }
+  ensureServerMgmt(SERVERS[state.server]);
+  SRVSET_TAB='overview'; renderServerSettings();
+}
+function setServerTab(t){ SRVSET_TAB=t; renderServerSettings(); }
+function renderServerSettings(){
+  const s=ensureServerMgmt(SERVERS[state.server]); if(!s)return;
+  const tabs=[['overview','Overview'],['roles','Roles'],['members','Members'],['automod','🛡️ AutoMod'],['audit','Audit Log']];
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal settings-modal">'
+    +'<div class="modal-head"><h3>⚙️ Server Settings — '+esc(s.name)+'</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="srv-tabs">'+tabs.map(function(t){return '<button class="srv-tab '+(SRVSET_TAB===t[0]?'on':'')+'" onclick="setServerTab(\''+t[0]+'\')">'+t[1]+'</button>';}).join('')+'</div>'
+    +'<div class="set-content" id="srvSetContent">'+serverSettingsSectionHTML(SRVSET_TAB,s)+'</div>'
+    +'</div></div>';
+}
+function serverSettingsSectionHTML(tab,s){
+  if(tab==='overview'){
+    EDIT_SRVR=EDIT_SRVR||{image:s.iconImage||null,emoji:s.emoji||'',grad:s.grad||SERVER_GRADS[0]};
+    if(!EDIT_SRVR||EDIT_SRVR._for!==state.server){ EDIT_SRVR={image:s.iconImage||null,emoji:s.emoji||'',grad:s.grad||SERVER_GRADS[0],_for:state.server}; }
+    const multi=Object.keys(SERVERS).length>1;
+    return '<h2>Overview</h2><p class="set-sub">Server identity, icon and danger actions. You are the owner in this demo.</p>'
+      +'<label class="f-label">Server Icon</label>'
+      +'<div style="display:flex;gap:16px;align-items:center"><div class="icon-prev" id="esPrev"></div><div><button class="up-btn" onclick="pickFile(\'editServer\')">⬆ Upload icon image</button><p style="color:var(--muted2);font-size:.76rem;margin-top:7px">PNG/JPG shown as a circle</p></div></div>'
+      +'<label class="f-label">Server name</label><input type="text" id="esName" value="'+esc(s.name)+'" maxlength="60" oninput="syncEditServerState()">'
+      +'<label class="f-label">Emoji icon (optional)</label><input type="text" id="esEmoji" value="'+esc(s.emoji||'')+'" maxlength="4" oninput="syncEditServerState()">'
+      +'<label class="f-label">Theme color</label>'+swatchesHTML(EDIT_SRVR.grad,'setEditGrad')
+      +'<label class="f-label">Description</label><textarea id="esDesc" maxlength="280">'+esc(s.description||'')+'</textarea>'
+      +'<div style="margin-top:18px"><button class="btn btn-primary" onclick="saveServerSettings()">Save Changes</button></div>'
+      +'<label class="f-label" style="color:#f38688">Danger Zone</label>'
+      +'<div class="set-row" style="border:none"><div><h4>Delete server</h4><p>Permanently deletes this server and all its channels/messages in this demo. Use “Reset demo data” in User Settings to restore the defaults.</p></div><button class="danger-btn" id="delServerBtn" onclick="deleteServer()" '+(multi?'':'disabled style="opacity:.5"')+'>Delete Server</button></div>'
+      +(multi?'':'<p style="color:var(--muted2);font-size:.85rem">Create another server first — you cannot delete your last one.</p>');
+  }
+  if(tab==='roles'){
+    const roleRows=s.roles.map(function(r){
+      const members=Object.keys(s.memberRoles).filter(function(uid){return (s.memberRoles[uid]||[]).indexOf(r.id)>-1;});
+      return '<div class="set-row"><div><h4><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:'+esc(r.color)+';margin-right:8px"></span>'+esc(r.name)+'</h4><p>'+members.length+' member(s)</p></div><button class="mini-danger" onclick="deleteRole(\''+r.id+'\',this)">Delete</button></div>';
+    }).join('');
+    const assignRows=allServerUsers().filter(function(uid){return s.kicked.indexOf(uid)<0&&s.banned.indexOf(uid)<0;}).map(function(uid){
+      const u=userOf(uid);
+      const chips=s.roles.map(function(r){
+        const on=(s.memberRoles[uid]||[]).indexOf(r.id)>-1;
+        return '<button class="role-chip '+(on?'on':'')+'" onclick="toggleRoleAssign(\''+uid+'\',\''+r.id+'\')"><i style="background:'+esc(r.color)+'"></i>'+esc(r.name)+'</button>';
+      }).join(' ')||'<span style="color:var(--muted2);font-size:.85rem">Create a role first</span>';
+      return '<div class="set-row"><div style="display:flex;gap:11px;align-items:center">'+avatarHTML(uid)+'<b style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</b></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+chips+'</div></div>';
+    }).join('');
+    return '<h2>Roles</h2><p class="set-sub">Create roles, recolor member names, and assign with one click. The first role a member has colors their name.</p>'
+      +'<div style="display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:end"><div><label class="f-label" style="margin-top:0">Role name</label><input type="text" id="rName" maxlength="32" placeholder="VIP"></div><div><label class="f-label" style="margin-top:0">Color</label><input type="color" id="rColor" value="#5865f2"></div><button class="btn btn-primary" onclick="createRoleFromSettings()">＋ Create Role</button></div>'
+      +(roleRows||'<p style="color:var(--muted);padding:14px 0">No roles yet.</p>')
+      +'<label class="f-label">Assign roles</label>'+assignRows;
+  }
+  if(tab==='members'){
+    const rows=allServerUsers().map(function(uid){
+      const u=userOf(uid);
+      const kicked=s.kicked.indexOf(uid)>-1, banned=s.banned.indexOf(uid)>-1;
+      let acts='';
+      if(uid==='you') acts='<span style="color:var(--muted2);font-size:.85rem">You (owner)</span>';
+      else if(banned) acts='<button class="mini-warn" onclick="readdMember(\''+uid+'\',\'ban\')">Unban</button>';
+      else if(kicked) acts='<button class="mini-warn" onclick="readdMember(\''+uid+'\',\'kick\')">Re-add</button>';
+      else acts='<button class="mini-warn" onclick="kickMember(\''+uid+'\',this)">Kick</button> <button class="mini-danger" onclick="banMember(\''+uid+'\',this)">Ban</button>';
+      const strikes=s.strikes[uid]||0;
+      return '<div class="set-row"><div style="display:flex;gap:11px;align-items:center">'+avatarHTML(uid)+'<div><b style="color:'+(roleColorFor(uid)||u.color)+'">'+esc(u.name)+'</b><p style="color:var(--muted2);font-size:.8rem">@'+esc(uid==='you'?YOU.username:uid)+(strikes?' · ⚠️ '+strikes+'/3 strikes':'')+(banned?' · 🚫 banned':kicked?' · kicked':'')+'</p></div></div><div>'+acts+'</div></div>';
+    }).join('');
+    return '<h2>Members</h2><p class="set-sub">Kick or ban members. Kicked/banned bots stop replying and disappear from the member list until re-added.</p>'+rows;
+  }
+  if(tab==='automod'){
+    const am=s.automod;
+    SRV_AM=Object.assign({},am);
+    function tgl(key,label,desc){
+      return '<div class="set-row"><div><h4>'+label+'</h4><p>'+desc+'</p></div><button class="tgl '+(SRV_AM[key]?'on':'')+'" onclick="SRV_AM.'+key+'=!SRV_AM.'+key+';this.classList.toggle(\'on\',SRV_AM.'+key+');saveAutomod(true)"></button></div>';
+    }
+    return '<h2>🛡️ AutoMod</h2><p class="set-sub">Automatic moderation for this server. Blocked messages are handled instantly and written to the audit log.</p>'
+      +tgl('enabled','Enable AutoMod','Turn server moderation on or off')
+      +'<label class="f-label">Action when a rule is broken</label><select id="amAction">'
+      +[['delete','Delete message + notice'],['warn','Warn (3 strikes = 60s timeout)'],['timeout','Timeout member for 60s']].map(function(o){return '<option value="'+o[0]+'" '+(am.action===o[0]?'selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'
+      +'<label class="f-label">Blocked words (one per line, or comma separated)</label><textarea id="amWords" placeholder="badword1&#10;spamword">'+esc((am.words||[]).join('\n'))+'</textarea>'
+      +tgl('blockLinks','Block links','Delete messages containing URLs')
+      +tgl('blockInvites','Block server invites','Delete discord.gg / invite links')
+      +'<label class="f-label">Max @mentions per message</label><input type="number" id="amMentions" min="0" max="50" value="'+(am.mentionLimit!=null?am.mentionLimit:5)+'">'
+      +'<label class="f-label">Spam limit — max messages per '+(am.spamWindow||5)+'s window</label><input type="number" id="amSpam" min="2" max="30" value="'+(am.spamLimit!=null?am.spamLimit:5)+'">'
+      +'<div style="margin-top:18px"><button class="btn btn-primary" onclick="saveAutomod()">Save AutoMod Settings</button></div>'
+      +'<div class="set-info" style="margin-top:18px"><span>🧪</span><span>Try it: block the word <b>badword</b>, save, then send “this badword here” in any channel.</span></div>';
+  }
+  if(tab==='audit'){
+    const rows=s.audit.slice().reverse().map(function(a){
+      return '<div class="audit-row"><time>'+esc(a.time)+'</time><span><b>'+esc(a.by)+'</b> — '+esc(a.action)+'</span></div>';
+    }).join('');
+    return '<h2>Audit Log</h2><p class="set-sub">Everything moderation and management did in this server (latest first).</p>'
+      +(rows||'<p style="color:var(--muted)">No activity logged yet. Rename a channel, kick someone, or let AutoMod catch a message.</p>');
+  }
+  return '';
+}
+function saveAutomod(silent){
+  const s=ensureServerMgmt(SERVERS[state.server]); if(!s||!SRV_AM)return;
+  const actionEl=document.getElementById('amAction'), wordsEl=document.getElementById('amWords');
+  const menEl=document.getElementById('amMentions'), spamEl=document.getElementById('amSpam');
+  if(actionEl)SRV_AM.action=actionEl.value;
+  if(wordsEl)SRV_AM.words=wordsEl.value.split(/[\n,]+/).map(function(w){return w.trim().toLowerCase();}).filter(Boolean);
+  if(menEl)SRV_AM.mentionLimit=Math.max(0,parseInt(menEl.value,10)||0);
+  if(spamEl)SRV_AM.spamLimit=Math.max(2,parseInt(spamEl.value,10)||5);
+  s.automod=Object.assign({},SRV_AM);
+  if(!silent){ auditLog('updated AutoMod settings'); toast('AutoMod settings saved 🛡️','ok'); }
+  saveState();
+}
+
 /* ================= RENDER ALL ================= */
 function renderAll(){
+  if(state.mode==='server'&&SERVERS[state.server])ensureServerMgmt(SERVERS[state.server]);
   ensureIds();
   renderRail(); renderSideHead(); renderSidebar(); renderVoiceBox(); renderMembers();
   const isFriends=state.mode==='home'&&state.view==='friends';

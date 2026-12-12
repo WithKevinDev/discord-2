@@ -36,6 +36,20 @@ The gear icon now opens a full Discord-style settings page (left nav + content s
 
 Profile styles (name style, decoration, banner, bio, connections) apply everywhere: messages, member list, friends, and profile popovers.
 
+## Server management & AutoMod
+
+Server Settings (server name dropdown → Server Settings) is now tabbed:
+
+- **Overview** — rename, icon image/emoji/color, description, delete server (any server; can't delete your last one)
+- **Channels** — hover a channel → ⚙️ to rename, set topic, **slowmode** (enforced), NSFW flag, or delete it; ⚙️ on a category renames/deletes it (channels move up)
+- **Messages** — hover any message to edit (yours, marked *(edited)*), delete any message, pin, reply, react
+- **Roles** — create roles with a color picker, assign/unassign per member; the first role colors their name everywhere
+- **Members** — kick / ban / re-add / unban anyone (also Kick/Ban buttons on their profile in-server). Kicked or banned bots stop replying and vanish from the member list
+- **🛡️ AutoMod** — per-server rules: blocked words, block links, block invites, max @mentions, spam limit (messages per window). Actions: **Delete** message + notice, **Warn** (3 strikes = 60s timeout), or immediate **60s timeout**. Notices post as the AutoMod bot and everyone gets the reason
+- **Audit Log** — timestamped record of renames, deletions, kicks/bans, role changes, AutoMod triggers
+
+Try AutoMod: open a server → Server Settings → AutoMod → block the word `badword`, save, then send a message containing it.
+
 ## What's interactive
 
 - **Create server** (`+` in the rail) — name, description, uploaded icon **image**, emoji icon, or theme color; edit/delete your servers from Server Settings
