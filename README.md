@@ -13,7 +13,21 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+## Accounts
+
+- **Register / Log in** with display name, username, email + password (validated, unique usernames)
+- **Continue with Google** — simulated Google sign-in flow (name + Gmail)
+- **Demo user** — one click, instant account
+- Accounts persist in `localStorage`; sessions survive refresh. Log out from Settings (gear icon).
+- Created accounts appear as real members: they show in Friends, the member list, and DMs. Sign in as different accounts in the same browser to talk between them.
+
+> ⚠️ **Backend limit:** GitHub Pages is static hosting — there is no server, so accounts/messages live in each browser's local storage and can't sync between devices/people yet. For real cross-device accounts (including true Google OAuth), plug in a free backend like [Supabase](https://supabase.com) (Postgres + Auth + Storage): replace the `ACCOUNTS`/storage layer with Supabase calls and the UI stays the same.
+
 ## What's interactive
+
+- **Create server** (`+` in the rail) — name, description, uploaded icon **image**, emoji icon, or theme color; edit/delete your servers from Server Settings
+- **Create channel** (`+` next to a category) — text or voice, name, category (existing or new)
+- **Images everywhere** — upload your avatar (Settings), server icons, and attach/drag-&-drop images into chat
 
 - **Server rail** — switch servers, unread badges clear on open, hover tooltips, add a server with `+`
 - **Friends page** — Online / All / Pending / Add Friend tabs (adding a friend works)

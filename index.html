@@ -255,6 +255,54 @@ svg{display:block}
 .pinned-pop h4{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem;color:var(--bright)}
 .pinned-pop .pin-item{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.86rem;color:var(--text);line-height:1.5}
 .hamb{display:none}
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av{overflow:hidden}
+.sbtn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none}
+.set-body select{width:100%;background:#1e1f22;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:11px 13px;outline:none;font-size:.95rem;color:var(--bright)}
+.set-body textarea{width:100%;background:#1e1f22;border:1px solid rgba(255,255,255,.08);border-radius:9px;padding:11px 13px;outline:none;font-size:.92rem;color:var(--bright);resize:vertical;min-height:64px}
+.icon-prev{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:#fff;overflow:hidden;flex-shrink:0;border:2px dashed rgba(255,255,255,.25)}
+.icon-prev img{width:100%;height:100%;object-fit:cover}
+.up-btn{background:#2b2d31;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:9px 15px;font-weight:700;font-size:.86rem;transition:.15s}
+.up-btn:hover{background:var(--accent);color:#fff}
+.swatch-row{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;transition:.15s}
+.swatch:hover{transform:scale(1.12)}.swatch.on{border-color:#fff}
+.type-row{display:flex;gap:9px}
+.type-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#1e1f22;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px;font-weight:700;font-size:.9rem;transition:.15s}
+.type-opt.on{border-color:var(--accent);background:rgba(88,101,242,.18);color:#fff}
+.danger-btn{background:rgba(242,63,67,.14);border:1px solid rgba(242,63,67,.45);color:#ff8f92;border-radius:9px;padding:11px 16px;font-weight:700;font-size:.88rem;transition:.15s}
+.danger-btn:hover{background:var(--red);color:#fff}
+
+/* ---------- auth ---------- */
+#authView{position:fixed;inset:0;z-index:600;display:grid;place-items:center;padding:20px;overflow-y:auto;background:
+  radial-gradient(700px 420px at 15% 10%,rgba(88,101,242,.5),transparent 60%),
+  radial-gradient(700px 500px at 85% 90%,rgba(0,168,252,.35),transparent 60%),
+  radial-gradient(500px 380px at 80% 15%,rgba(235,69,158,.28),transparent 60%),
+  #1e1f22}
+#authView.hidden{display:none!important}
+.auth-card{width:min(484px,100%);background:#313338;border-radius:10px;padding:32px 34px 26px;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.07)}
+.auth-logo{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:900;font-size:1.3rem;color:#fff;margin-bottom:20px}
+.auth-logo .lg{width:40px;height:40px;border-radius:12px;background:var(--accent);display:grid;place-items:center}
+.auth-card h1{font-size:1.5rem;color:var(--bright);text-align:center}
+.auth-card .sub{color:var(--muted);text-align:center;font-size:.92rem;margin:7px 0 22px}
+.auth-label{display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b5bac1;margin:14px 0 7px}
+.auth-input{width:100%;background:#1e1f22;border:1px solid #1e1f22;border-radius:5px;padding:11px 12px;outline:none;font-size:.96rem;color:var(--bright)}
+.auth-input:focus{border-color:var(--accent)}
+.auth-submit{width:100%;background:var(--accent);color:#fff;font-weight:700;font-size:.96rem;padding:12px;border-radius:5px;margin-top:20px;transition:.15s}
+.auth-submit:hover{background:var(--accent2)}
+.auth-err{background:rgba(242,63,67,.14);border:1px solid rgba(242,63,67,.4);color:#ffb6b8;padding:10px 13px;border-radius:8px;font-size:.86rem;font-weight:600;margin-bottom:14px;line-height:1.45}
+.auth-or{display:flex;align-items:center;gap:12px;color:var(--muted2);font-size:.72rem;font-weight:800;letter-spacing:.1em;margin:20px 0 13px}
+.auth-or::before,.auth-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
+.google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:#1f2328;font-weight:700;font-size:.94rem;padding:12px;border-radius:6px;transition:.15s}
+.google-btn:hover{background:#e8eaed;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.demo-btn{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);color:var(--bright);font-weight:700;font-size:.9rem;padding:11px;border-radius:6px;margin-top:10px;transition:.15s}
+.demo-btn:hover{background:rgba(255,255,255,.12)}
+.auth-switch{color:var(--muted);font-size:.88rem;margin-top:18px}
+.auth-switch a{color:#00a8fc;cursor:pointer;font-weight:600;text-decoration:none}
+.auth-switch a:hover{text-decoration:underline}
+.auth-note{color:var(--muted2);font-size:.74rem;line-height:1.55;margin-top:16px;text-align:center}
+.auth-back{color:#00a8fc;font-size:.86rem;font-weight:600;cursor:pointer}
+.auth-back:hover{text-decoration:underline}
 @media(max-width:1180px){.members{display:none}.profile-pop{right:16px}}
 @media(max-width:860px){
   .side{position:absolute;left:72px;top:0;bottom:0;z-index:150;transform:translateX(-118%);transition:.28s;box-shadow:18px 0 44px rgba(0,0,0,.5)}
@@ -268,6 +316,50 @@ svg{display:block}
 </style>
 </head>
 <body>
+
+<!-- ================= AUTH ================= -->
+<div id="authView">
+  <div class="auth-card">
+    <div class="auth-logo"><span class="lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 4h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="#fff"/><circle cx="8.5" cy="11" r="1.6" fill="#5865f2"/><circle cx="15.5" cy="11" r="1.6" fill="#5865f2"/></svg></span>Discord²</div>
+
+    <div id="authMain">
+      <h1 id="authTitle">Welcome back!</h1>
+      <p class="sub" id="authSub">We're so excited to see you again!</p>
+      <div class="auth-err hidden" id="authError"></div>
+      <div id="regFields" class="hidden">
+        <label class="auth-label" for="authName">Display name</label>
+        <input class="auth-input" id="authName" type="text" placeholder="Kevin" autocomplete="name">
+        <label class="auth-label" for="authUsername">Username</label>
+        <input class="auth-input" id="authUsername" type="text" placeholder="kevin_dev" autocomplete="username">
+      </div>
+      <label class="auth-label" for="authEmail" id="authIdLabel">Email or username</label>
+      <input class="auth-input" id="authEmail" type="text" placeholder="you@gmail.com" autocomplete="email">
+      <label class="auth-label" for="authPass">Password</label>
+      <input class="auth-input" id="authPass" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')authSubmit()">
+      <button class="auth-submit" id="authSubmitBtn" onclick="authSubmit()">Log In</button>
+      <div class="auth-or">OR CONTINUE WITH</div>
+      <button class="google-btn" onclick="showGoogleStep()"><span style="font-weight:900;font-size:1.15rem;background:linear-gradient(135deg,#4285F4,#EA4335 45%,#FBBC05 70%,#34A853);-webkit-background-clip:text;background-clip:text;color:transparent">G</span> Continue with Google</button>
+      <button class="demo-btn" onclick="demoLogin()">⚡ Continue as demo user</button>
+      <p class="auth-switch" id="authSwitchText">New here? <a onclick="toggleAuthMode()">Create an account</a></p>
+    </div>
+
+    <div id="googleStep" class="hidden">
+      <span class="auth-back" onclick="hideGoogleStep()">← Back to login</span>
+      <h1 style="margin-top:16px">Choose an account</h1>
+      <p class="sub">Demo Google sign-in — pick a name &amp; Gmail to create your account instantly.</p>
+      <div class="auth-err hidden" id="googleError"></div>
+      <label class="auth-label" for="gName">Name</label>
+      <input class="auth-input" id="gName" type="text" placeholder="Kevin">
+      <label class="auth-label" for="gEmail">Gmail address</label>
+      <input class="auth-input" id="gEmail" type="email" placeholder="kevin@gmail.com">
+      <button class="auth-submit" onclick="googleCreate()">Continue with Google</button>
+      <p class="auth-note">Real Google OAuth needs a backend server — this demo simulates the flow locally in your browser.</p>
+    </div>
+
+    <p class="auth-note">Accounts are stored locally in this browser (demo). Real cross-device accounts need a backend database — see README.</p>
+  </div>
+</div>
+
 <div id="app">
   <nav class="rail" id="serverRail"></nav>
 
@@ -310,6 +402,7 @@ svg{display:block}
   </main>
 </div>
 
+<input type="file" id="fileInput" accept="image/*" class="hidden">
 <div class="rail-tip" id="railTip"></div>
 <div id="profileSlot"></div>
 <div id="modalSlot"></div>
@@ -327,10 +420,16 @@ const USERS = {
   theo:{name:'Theo', color:'#fca5a5', grad:'linear-gradient(135deg,#ef4444,#f43f5e)', ini:'TH', status:'offline', activity:''},
   ivy:{name:'Ivy', color:'#a5b4fc', grad:'linear-gradient(135deg,#6366f1,#8b5cf6)', ini:'IV', status:'offline', activity:''},
 };
-const YOU = {name:'kevin', ini:'KV'};
+const YOU = {name:'kevin', ini:'KV', username:'', email:'', avatarImage:null};
+const SERVER_GRADS = [
+  'linear-gradient(135deg,#5865f2,#9b5cff)','linear-gradient(135deg,#ef4444,#7f1d1d)',
+  'linear-gradient(135deg,#f59e0b,#dc2626)','linear-gradient(135deg,#06b6d4,#3b82f6)',
+  'linear-gradient(135deg,#00c48c,#0ea5e9)','linear-gradient(135deg,#ec4899,#8b5cf6)',
+  'linear-gradient(135deg,#f472b6,#fb923c)','linear-gradient(135deg,#27272a,#52525b)'
+];
 const STATUS_COLOR = {online:'#23a55a', idle:'#f0b232', dnd:'#f23f43', offline:'#80848e'};
 
-const SERVERS = {
+let SERVERS = {
   luavify:{name:'Luavify Protector', icon:'L', grad:'linear-gradient(135deg,#ef4444,#7f1d1d)', unread:3,
     cats:[{label:'Text Channels', items:[{id:'announcements',name:'announcements',topic:'official Luavify updates'},{id:'general',name:'general',topic:'talk about anything'},{id:'scripts',name:'scripts',topic:'show your work'},{id:'support',name:'support',topic:'stuck? ask here'}]},
           {label:'Voice Channels', items:[{id:'lounge',name:'Lounge',voice:true,users:['mika','kai']},{id:'stage',name:'Update Stage',voice:true,users:['nova']}]}]},
@@ -356,7 +455,7 @@ const MEMBERS = [
   {cat:'Offline — 2', ids:['theo','ivy']},
 ];
 function M(user,text,time,extra){ return Object.assign({user:user,text:text,time:time||'Today at 4:2'+Math.floor(Math.random()*9)+' PM',reactions:[]},extra||{}); }
-const MESSAGES = {
+let MESSAGES = {
   'luavify:announcements':[
     M('mika','📢 Luavify v3 is live — faster loader, cleaner keys, zero drama. full changelog pinned.','Today at 9:00 AM',{reactions:[{e:'🚀',n:42},{e:'🔥',n:18}]}),
     M('kai','also: the new docs page is actually readable now. miraculous','Today at 9:02 AM'),
@@ -393,7 +492,7 @@ const MESSAGES = {
   'syncrypt:general':[ M('kai','encrypted vibes, decrypted friendships','Today at 6:02 PM',{reactions:[{e:'🔐',n:7}]}) ],
   'syncrypt:releases':[ M('nova','build 12.4 is out. notes pinned 📌','Today at 6:05 PM') ],
 };
-const DMS = {
+let DMS = {
   mika:[M('mika','yooo did you see the new stage audio?? it sounds like we are in the same room','Today at 3:12 PM'),M('you','RIGHT? the spatial thing is actually crazy'),M('mika','we are SO back. friday horror night, no backing out 😈')],
   kai:[M('kai','sent u the clip. WATCH THE LAST FRAME','Today at 4:00 PM'),M('you','i watched it 11 times kai')],
   nova:[M('nova','poll results are in and democracy is rigged (it is not)','Today at 9:20 AM')],
@@ -412,9 +511,25 @@ let state = { server:'luavify', channel:'general', mode:'home', view:'friends', 
 let idSeq = 100;
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function userOf(u){ return u==='you' ? {name:YOU.name, grad:'linear-gradient(135deg,#5865f2,#00a8fc)', ini:YOU.ini, status:state.myStatus, color:'#c9d1ff'} : USERS[u]; }
+function initialsOf(name){ const parts=String(name||'?').trim().split(/\s+/); return ((parts[0]&&parts[0][0]||'')+(parts[1]?parts[1][0]:'')).toUpperCase()||'?'; }
+function gradForKey(key){ let h=0; const s=String(key||'?'); for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0; return SERVER_GRADS[h%SERVER_GRADS.length]; }
+function userOf(u){
+  if(u==='you') return {name:YOU.name, grad:'linear-gradient(135deg,#5865f2,#00a8fc)', ini:YOU.ini, status:state.myStatus, color:'#c9d1ff', avatarImage:YOU.avatarImage};
+  if(USERS[u]) return USERS[u];
+  const a=ACCOUNTS[u]; if(!a) return null;
+  return {name:a.displayName||u, grad:a.grad||gradForKey(u), ini:initialsOf(a.displayName||u), status:a.status||'online', color:'#dbdee1', avatarImage:a.avatar||null, activity:'Discord² member', email:a.email};
+}
+function avatarInner(u){ const usr=userOf(u); if(!usr) return '';
+  return (usr.avatarImage?'<img src="'+usr.avatarImage+'" alt="">':esc(usr.ini))+'<span class="dot" style="background:'+(STATUS_COLOR[usr.status]||STATUS_COLOR.online)+'"></span>'; }
 function avatarHTML(u,size){ const usr=userOf(u); if(!usr) return '';
-  return '<div class="av" style="background:'+usr.grad+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+usr.ini+'<span class="dot" style="background:'+(STATUS_COLOR[usr.status]||STATUS_COLOR.online)+'"></span></div>'; }
+  return '<div class="av" style="background:'+(usr.avatarImage?'transparent':usr.grad)+(size?';width:'+size+'px;height:'+size+'px':'')+'">'+avatarInner(u)+'</div>'; }
+function accountUsernames(){ return Object.keys(ACCOUNTS).filter(function(u){return u!==YOU.username;}); }
+function updateMyAvatarUI(){
+  const el=document.getElementById('myAvatar'); if(!el) return;
+  el.style.background=YOU.avatarImage?'transparent':'linear-gradient(135deg,#5865f2,#00a8fc)';
+  el.innerHTML=avatarInner('you');
+  const nm=document.getElementById('myName'); if(nm)nm.textContent=YOU.name;
+}
 function toast(msg,type){ const t=document.createElement('div'); t.className='toast'+(type?' '+type:''); t.textContent=msg; $('#toasts').appendChild(t);
   setTimeout(()=>{ t.style.transition='.3s'; t.style.opacity='0'; setTimeout(()=>t.remove(),320); },3200); }
 function nowTime(){ const d=new Date(); let h=d.getHours(); const ap=h>=12?'PM':'AM'; h=h%12||12; return 'Today at '+h+':'+String(d.getMinutes()).padStart(2,'0')+' '+ap; }
@@ -426,9 +541,9 @@ function renderRail(){
   html+='<div class="rail-sep"></div>';
   Object.entries(SERVERS).forEach(function(pair){ const id=pair[0], s=pair[1];
     const on = state.mode==='server'&&state.server===id;
-    html+='<button class="sbtn '+(on?'on':'')+(s.unread?' has-unread':'')+'" data-tip="'+esc(s.name)+'" onclick="selectServer(\''+id+'\')" style="background:'+(on?'':s.grad)+'"><span class="pill"></span><span>'+s.icon+'</span>'+(s.unread?'<span class="badge">'+s.unread+'</span>':'')+'</button>';
+    html+='<button class="sbtn '+(on?'on':'')+(s.unread?' has-unread':'')+'" data-tip="'+esc(s.name)+'" onclick="selectServer(\''+id+'\')" style="background:'+((on&&!s.iconImage)?'':(s.iconImage?'#313338':s.grad))+'"><span class="pill"></span>'+serverIconHTML(s)+(s.unread?'<span class="badge">'+s.unread+'</span>':'')+'</button>';
   });
-  html+='<button class="sbtn add" data-tip="Add a Server" onclick="addServer()">+</button>';
+  html+='<button class="sbtn add" data-tip="Add a Server" onclick="openCreateServer()">+</button>';
   html+='<button class="sbtn add" data-tip="Explore Discoverable Servers" onclick="toast(\'Explore is not part of the demo — but thanks for looking 👀\')">🧭</button>';
   html+='<div class="spacer"></div>';
   html+='<button class="sbtn add" data-tip="Download Apps" onclick="toast(\'You are already in the app. Meta.\')">⬇</button>';
@@ -442,13 +557,7 @@ function bindRailTips(){
     b.addEventListener('mouseleave',function(){ tip.classList.remove('show'); });
   });
 }
-function addServer(){
-  const names=['Cosmic Crew','Pixel Tavern','Moonbase','Turbo Lounge']; const n=names[Math.floor(Math.random()*names.length)];
-  const id='s'+(++idSeq); SERVERS[id]={name:n,icon:n[0],grad:'linear-gradient(135deg,#f59e0b,#ec4899)',unread:0,
-    cats:[{label:'Text Channels',items:[{id:'general',name:'general',topic:'welcome in'}]},{label:'Voice Channels',items:[{id:'vc',name:'Lounge',voice:true,users:[]}]}]};
-  MESSAGES[id+':general']=[M('mika','welcome to the brand new server 🎉 make yourselves at home')];
-  selectServer(id); toast('Server "'+n+'" created','ok');
-}
+function addServer(){ openCreateServer(); }
 function openHome(){ state.mode='home'; closeSideMenu(); renderAll(); if(innerWidth<=860)$('#sideCol').classList.remove('open'); }
 function selectServer(id){ state.server=id; state.mode='server'; state.view='chat'; state.channel='general'; SERVERS[id].unread=0; state.search=''; closeSideMenu(); renderAll(); if(innerWidth<=860)$('#sideCol').classList.remove('open'); }
 
@@ -463,7 +572,7 @@ function toggleServerMenu(e){ if(state.mode==='home')return; if(e)e.stopPropagat
   if(m.classList.contains('hidden')){ const s=SERVERS[state.server];
     m.innerHTML='<button onclick="toast(\'Server boost is a demo perk — looking great tho ✨\')">🚀 Boost Server</button>'
       +'<button onclick="toast(\'Invite link copied: discord.gg/demo2\',\'ok\')">🔗 Copy Invite Link</button>'
-      +'<button onclick="openSettings()">⚙️ Server Settings</button>'
+      +'<button onclick="openServerSettings()">⚙️ Server Settings</button>'
       +'<button class="danger" onclick="toast(\'You stayed. The demo needs you here 🫶\',\'err\');closeSideMenu()">🚪 Leave Server</button>';
     m.classList.remove('hidden'); h.classList.add('open');
   } else closeSideMenu(); }
@@ -483,13 +592,14 @@ function renderSidebar(){
     html+='<button class="side-item" onclick="toast(\'Nitro² shop is a demo — your wallet says thanks 💸\')"><span style="font-size:1.1rem">💎</span>Nitro<span style="margin-left:auto;background:#eb459e;color:#fff;font-size:.62rem;font-weight:800;padding:3px 7px;border-radius:99px">DEAL</span></button>';
     html+='<button class="side-item" onclick="toast(\'Quests are a demo perk — 700 Orbs, trust 📦\')"><span style="font-size:1.1rem">🎯</span>Quests</button>';
     html+='<div class="side-label"><span>Direct Messages</span><button class="plus" onclick="openFriends()">＋</button></div>';
-    html+=Object.keys(DMS).map(function(uid){ const u=USERS[uid];
+    const dmIds=Array.from(new Set(Object.keys(DMS).concat(accountUsernames())));
+    html+=dmIds.map(function(uid){ const u=userOf(uid); if(!u)return '';
       return '<button class="side-item '+(state.view==='dm'&&state.dmUser===uid?'on':'')+'" onclick="openDM(\''+uid+'\')">'+avatarHTML(uid)+'<span><b style="color:'+u.color+';font-size:.92rem">'+u.name+'</b><small>'+esc(u.activity||'Offline')+'</small></span></button>'; }).join('');
     el.innerHTML=html; return;
   }
   const s=SERVERS[state.server]; let html='';
   s.cats.forEach(function(cat,ci){
-    html+='<div class="side-label" style="cursor:pointer" onclick="toggleCat('+ci+')"><span>'+cat.label+'</span><button class="plus" onclick="event.stopPropagation();addChannel('+ci+')" title="Create channel">＋</button></div><div id="cat-'+ci+'">';
+    html+='<div class="side-label" style="cursor:pointer" onclick="toggleCat('+ci+')"><span>'+cat.label+'</span><button class="plus" onclick="event.stopPropagation();openCreateChannel('+ci+')" title="Create channel">＋</button></div><div id="cat-'+ci+'">';
     cat.items.forEach(function(ch){
       if(ch.voice){
         const inVoice = state.voice && state.voice.channel===ch.id && state.voice.server===state.server;
@@ -504,13 +614,7 @@ function renderSidebar(){
   el.innerHTML=html;
 }
 function toggleCat(i){ const c=$('#cat-'+i); if(c)c.classList.toggle('hidden'); }
-function addChannel(ci){
-  const s=SERVERS[state.server]; const names=['chaos','highlights','off-topic','vibes']; let name='', tries=0;
-  do{ name=names[Math.floor(Math.random()*names.length)]+(tries?'-'+(++idSeq%97):''); tries++; }while(s.cats[ci].items.some(function(c){return c.name===name;})&&tries<8);
-  s.cats[ci].items.splice(s.cats[ci].items.findIndex(function(c){return !c.voice;})+1,0,{id:name,name:name,topic:'fresh channel energy'});
-  MESSAGES[state.server+':'+name]=[M('mika','this channel was just conjured into existence ✨')];
-  toast('#'+name+' created','ok'); selectChannel(name);
-}
+function addChannel(ci){ openCreateChannel(ci); }
 function selectChannel(id){ state.mode='server'; state.view='chat'; state.channel=id; renderAll(); if(innerWidth<=860)$('#sideCol').classList.remove('open'); }
 
 /* ================= MAIN HEAD / CHAT ================= */
@@ -531,7 +635,7 @@ function renderMainHead(){
     return;
   }
   if(state.mode==='home' && state.view==='dm'){
-    const u=USERS[state.dmUser];
+    const u=userOf(state.dmUser)||{name:state.dmUser,activity:''};
     h.innerHTML=hamburger()+'<span style="color:var(--muted2);font-size:1.15rem">@</span><b>'+esc(u.name)+'</b><span class="topic">'+esc(u.activity||'')+'</span><div class="head-right">'+headExtras()+'</div>';
     return;
   }
@@ -554,11 +658,12 @@ function renderMessages(){
   const q=state.search.trim().toLowerCase();
   const shown=q?list.filter(function(m){ return ((m.text||'')+' '+(userOf(m.user)?userOf(m.user).name:'')).toLowerCase().indexOf(q)>-1; }):list;
   const isDM = state.mode==='home';
-  let html='<div class="welcome"><div class="big">'+(isDM?'@':'#')+'</div><h2>'+(isDM?'This is the beginning of your legendary conversation with '+esc(USERS[state.dmUser].name):'Welcome to #'+esc(state.channel)+'!')+'</h2><p>'+(isDM?'Say hi. The typing indicator is already warming up.':'This is the very beginning of the legendary #'+esc(state.channel)+' channel.')+'</p></div><div class="day-sep">Today</div>';
+  const dmName=isDM?((userOf(state.dmUser)||{}).name||state.dmUser):'';
+  let html='<div class="welcome"><div class="big">'+(isDM?'@':'#')+'</div><h2>'+(isDM?'This is the beginning of your legendary conversation with '+esc(dmName):'Welcome to #'+esc(state.channel)+'!')+'</h2><p>'+(isDM?'Say hi. The typing indicator is already warming up.':'This is the very beginning of the legendary #'+esc(state.channel)+' channel.')+'</p></div><div class="day-sep">Today</div>';
   if(q&&!shown.length) html+='<p style="color:var(--muted);padding:18px 8px">No messages match “'+esc(state.search)+'”. The void says hi.</p>';
   html+=shown.map(msgHTML).join('');
   scroll.innerHTML=html; scroll.scrollTop=scroll.scrollHeight;
-  $('#msgInput').placeholder=isDM?'Message @'+USERS[state.dmUser].name:'Message #'+state.channel;
+  $('#msgInput').placeholder=isDM?'Message @'+dmName:'Message #'+state.channel;
 }
 function msgHTML(m){
   const usr=userOf(m.user);
@@ -569,6 +674,9 @@ function msgHTML(m){
       +'<button class="play-btn" onclick="toggleClip(this,\'prog-'+m.id+'\')" aria-label="Play clip"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z" fill="#1e1f22"/></svg></button>'
       +'<span class="dur">'+m.embed.dur+'</span><div class="prog"><i id="prog-'+m.id+'"></i></div></div>'
       +'<div class="meta"><b>'+esc(m.embed.title)+'</b><p>'+esc(m.embed.desc)+'</p></div></div>';
+  }
+  if(m.img){
+    body+='<div class="embed"><img src="'+m.img+'" alt="attachment" style="width:100%;max-height:340px;object-fit:cover;display:block"></div>';
   }
   if(m.image){
     body+='<div class="embed"><div class="clip" style="height:170px"><span class="tag2">📎 ATTACHMENT</span></div><div class="meta"><b>clip.png</b><p>Sent from Discord² demo — looking sharp.</p></div></div>';
@@ -591,7 +699,7 @@ function addReact(mid){ const m=findMsg(mid); if(!m)return; let r=m.reactions.fi
 function votePoll(mid,i){ const m=findMsg(mid); if(!m||!m.poll)return; if(m.poll.voted!=null)m.poll.opts[m.poll.voted].v--; m.poll.opts[i].v++; m.poll.voted=i; renderMessages(); toast('Vote counted ✓','ok'); }
 function pinMsg(mid){ const m=findMsg(mid); if(!m)return; state.pinned[mid]=m; toast('Message pinned 📌','ok'); }
 function replyTo(name){ const inp=$('#msgInput'); inp.value='@'+name+' '+inp.value; inp.focus(); }
-function attachFake(){ currentList().push({id:'m'+(++idSeq),user:'you',time:nowTime(),text:'',image:true,reactions:[]}); renderMessages(); botReply(); }
+function attachFake(){ pickFile('attach'); }
 function insertText(t){ const inp=$('#msgInput'); inp.value+=t; inp.focus(); inp.dispatchEvent(new Event('input')); }
 function toggleEmoji(e){ e.stopPropagation(); $('#emojiPop').classList.toggle('hidden'); }
 function togglePinned(e){
@@ -615,6 +723,7 @@ function sendMessage(){
 }
 function botReply(){
   const who=(state.mode==='home'&&state.view==='dm'&&state.dmUser)?state.dmUser:['mika','kai','nova','luna','rin'][Math.floor(Math.random()*5)];
+  if(state.mode==='home'&&state.view==='dm'&&!USERS[who]) return; /* real local account — no auto-reply, they reply when signed in as them */
   const bar=$('#typingBar'); $('#typingText').textContent=USERS[who].name+' is typing…'; bar.classList.remove('hidden');
   setTimeout(function(){ bar.classList.add('hidden');
     const reply=BOT_REPLIES[Math.floor(Math.random()*BOT_REPLIES.length)];
@@ -630,8 +739,8 @@ function openFriends(){ state.mode='home'; state.view='friends'; renderAll(); if
 function openDM(uid){ state.mode='home'; state.view='dm'; state.dmUser=uid; if(!DMS[uid])DMS[uid]=[]; renderAll(); if(innerWidth<=860)$('#sideCol').classList.remove('open'); }
 function setFriendTab(v){ state.viewTab=v; state.view='friends'; renderAll(); }
 function renderFriends(){
-  const wrap=$('#friendsView'); let list=FRIEND_EXTRA.slice();
-  if(state.viewTab==='online') list=list.filter(function(id){return USERS[id].status!=='offline';});
+  const wrap=$('#friendsView'); let list=FRIEND_EXTRA.concat(accountUsernames());
+  if(state.viewTab==='online') list=list.filter(function(id){const usr=userOf(id);return usr&&usr.status!=='offline';});
   if(state.viewTab==='pending') list=[];
   let html='<h2>Friends</h2><p class="sub">Looking for accounts you’ve blocked or ignored? Go to settings.</p>';
   if(state.viewTab==='add'){
@@ -639,7 +748,7 @@ function renderFriends(){
       +'<p style="color:var(--muted);font-size:.9rem">Tip: type any name and hit send — this is a demo, everyone is friendly here.</p><div id="pendingList" style="margin-top:14px"></div>';
   } else {
     html+='<div class="f-row" style="border-top:none;padding:2px 10px 12px"><b style="text-transform:uppercase;font-size:.74rem;letter-spacing:.07em;color:var(--muted2)">'+(state.viewTab==='all'?'All Friends':'Online')+' — '+list.length+'</b></div>';
-    html+=list.length?list.map(function(uid){ const u=USERS[uid];
+    html+=list.length?list.map(function(uid){ const u=userOf(uid); if(!u)return '';
       return '<div class="f-row"><div data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'</div><div><b style="color:'+u.color+';cursor:pointer" data-profile onclick="openProfile(\''+uid+'\')">'+u.name+'</b><span class="role">'+esc(u.activity||(u.status==='offline'?'Offline':u.status))+' · @'+uid+'</span></div>'
       +'<div class="acts"><button class="act-btn" title="Message" onclick="openDM(\''+uid+'\')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg></button>'
       +'<button class="act-btn" title="Start voice call" onclick="startCall(\''+uid+'\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button></div></div>';
@@ -664,29 +773,32 @@ function renderMembers(){
       +'<p style="color:var(--muted2);font-size:.82rem;line-height:1.55;padding:12px 8px">When a friend starts an activity — like playing a game or hanging on a stage — it shows up here.</p>';
     return;
   }
-  el.innerHTML=MEMBERS.map(function(g){
-    return '<div class="mem-cat">'+g.cat+'</div>'+g.ids.map(function(uid){ const u=USERS[uid]; const off=u.status==='offline';
+  const memberGroups=MEMBERS.map(function(g){return {cat:g.cat,ids:g.ids.slice(),crown:g.crown};});
+  const accts=accountUsernames();
+  if(accts.length) memberGroups.splice(1,0,{cat:'Members — '+accts.length,ids:accts});
+  el.innerHTML=memberGroups.map(function(g){
+    return '<div class="mem-cat">'+g.cat+'</div>'+g.ids.map(function(uid){ const u=userOf(uid); if(!u)return ''; const off=u.status==='offline';
       return '<button class="mem-item '+(off?'off':'')+'" data-profile onclick="openProfile(\''+uid+'\')">'+avatarHTML(uid)+'<span><b style="color:'+u.color+'">'+u.name+'</b><span>'+(off?'Offline':esc(u.activity))+'</span></span>'+(g.crown&&uid==='mika'?'<span class="crown">👑</span>':'')+'</button>';
     }).join('');
   }).join('');
 }
 function openProfile(uid){
   if(uid==='you'){ openSettings(); return; }
-  const u=USERS[uid]; const slot=$('#profileSlot');
+  const u=userOf(uid); if(!u)return; const slot=$('#profileSlot');
   if(slot.dataset.open===uid){ closeProfile(); return; }
   const isMuted=slot.dataset['m_'+uid]==='1';
   slot.innerHTML='<div class="profile-pop"><div class="banner" style="background:'+u.grad+'"></div><div class="body">'
-    +'<div class="pav av" style="background:'+u.grad+'">'+u.ini+'<span class="dot" style="background:'+STATUS_COLOR[u.status]+';border-color:var(--side)"></span></div>'
+    +'<div class="pav av" style="background:'+(u.avatarImage?'transparent':u.grad)+'">'+avatarInner(uid)+'</div>'
     +'<h3>'+u.name+'</h3><div class="handle">@'+uid+' · '+(u.status==='online'?'Online':u.status==='idle'?'Idle':u.status==='dnd'?'Do Not Disturb':'Offline')+'</div>'
     +'<div class="badges"><span class="badge-chip">⭐ OG Member</span><span class="badge-chip">🎮 Apex Predator</span>'+(uid==='mika'?'<span class="badge-chip">👑 Server Owner</span>':'')+'</div>'
-    +'<div class="card2"><h5>About</h5><p>'+(uid==='mika'?'Professional chaos coordinator. Runs game nights and the Friday stage.':uid==='kai'?'Clip farmer. If it moved, Kai clipped it.':uid==='nova'?'Poll enthusiast (rigged, allegedly). Stage host.':'Resident of this dimension since forever.')+'</p></div>'
+    +'<div class="card2"><h5>About</h5><p>'+(uid==='mika'?'Professional chaos coordinator. Runs game nights and the Friday stage.':uid==='kai'?'Clip farmer. If it moved, Kai clipped it.':uid==='nova'?'Poll enthusiast (rigged, allegedly). Stage host.':(u.email?'Discord² member · signed up with '+esc(u.email):'Resident of this dimension since forever.'))+'</p></div>'
     +'<div class="card2"><h5>'+(u.activity?'Currently':'Member since')+'</h5><p>'+(u.activity?esc(u.activity):'Jan 2021')+'</p></div>'
     +'<button class="msg-btn" onclick="closeProfile();openDM(\''+uid+'\')">Message @'+uid+'</button>'
     +'<button class="msg-btn ghost" onclick="toggleMemberMute(\''+uid+'\',this)">'+(isMuted?'Unmute':'Mute')+' @'+uid+'</button>'
     +'</div></div>';
   slot.dataset.open=uid;
 }
-function toggleMemberMute(uid,btn){ const slot=$('#profileSlot'); const now=slot.dataset['m_'+uid]!=='1'; slot.dataset['m_'+uid]=now?'1':'0'; btn.textContent=(now?'Unmute':'Mute')+' @'+uid; toast((now?'Muted ':'Unmuted ')+USERS[uid].name, now?'err':'ok'); }
+function toggleMemberMute(uid,btn){ const slot=$('#profileSlot'); const now=slot.dataset['m_'+uid]!=='1'; slot.dataset['m_'+uid]=now?'1':'0'; btn.textContent=(now?'Unmute':'Mute')+' @'+uid; const u=userOf(uid); toast((now?'Muted ':'Unmuted ')+(u?u.name:uid), now?'err':'ok'); }
 function closeProfile(){ const s=$('#profileSlot'); s.innerHTML=''; delete s.dataset.open; }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeProfile(); closeModal(); const p=$('#pinnedPop'); if(p)p.classList.add('hidden'); }});
 
@@ -710,12 +822,12 @@ function renderVoiceBox(){
 }
 function openStage(name){
   let people=[];
-  if(state.voice&&state.voice.channel==='call'){ people=[state.dmUser||'mika'].filter(function(u){return USERS[u];}); }
-  else if(state.voice){ const ch=SERVERS[state.voice.server].cats.flatMap(function(c){return c.items;}).find(function(c){return c.id===state.voice.channel;}); people=ch?ch.users.filter(function(u){return u!=='you'&&USERS[u];}):[]; }
+  if(state.voice&&state.voice.channel==='call'){ people=[state.dmUser||'mika'].filter(function(u){return userOf(u);}); }
+  else if(state.voice){ const ch=SERVERS[state.voice.server].cats.flatMap(function(c){return c.items;}).find(function(c){return c.id===state.voice.channel;}); people=ch?ch.users.filter(function(u){return u!=='you'&&userOf(u);}):[]; }
   $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">'
     +'<div class="modal-head"><h3>🔊 '+esc(name)+' <span style="color:var(--muted2);font-size:.82rem;font-weight:500">· '+(people.length+1)+' in here</span></h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
     +'<div class="stage-grid" id="stageGrid">'
-    + people.map(function(uid){ return '<div class="stage-tile" data-tile="'+uid+'">'+avatarHTML(uid,56)+'<span style="color:'+USERS[uid].color+'">'+USERS[uid].name+'</span><span class="mic-state">'+(uid==='mika'?'🎙️':'🔇')+'</span></div>'; }).join('')
+    + people.map(function(uid){ const u=userOf(uid); return '<div class="stage-tile" data-tile="'+uid+'">'+avatarHTML(uid,56)+'<span style="color:'+u.color+'">'+esc(u.name)+'</span><span class="mic-state">'+(uid==='mika'?'🎙️':'🔇')+'</span></div>'; }).join('')
     + '<div class="stage-tile" data-tile="you">'+avatarHTML('you',56)+'<span style="color:#c9d1ff">'+esc(YOU.name)+' (you)</span><span class="mic-state" id="stageMyMic">'+(state.muted?'🔇':'🎙️')+'</span></div>'
     + '</div><div class="stage-controls">'
     + '<button class="ctrl '+(state.muted?'off':'')+'" id="stageMic" title="Mute / unmute" onclick="toggleMic(this)">🎙️</button>'
@@ -736,8 +848,9 @@ function stopSpeaking(){ if(window._spkT)clearInterval(window._spkT); }
 function closeModal(){ $('#modalSlot').innerHTML=''; stopSpeaking(); }
 function startCall(uid){
   const who=uid||state.dmUser||'mika';
-  state.voice={server:state.server,channel:'call',name:'Call with '+USERS[who].name};
-  openStage(state.voice.name); toast('Calling '+USERS[who].name+'… (demo)');
+  const w=userOf(who); if(!w)return;
+  state.voice={server:state.server,channel:'call',name:'Call with '+w.name};
+  openStage(state.voice.name); toast('Calling '+w.name+'… (demo)');
 }
 function toggleMic(btn){
   state.muted=!state.muted;
@@ -762,10 +875,13 @@ function openSettings(){
   $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
     +'<div class="modal-head"><h3>⚙️ User Settings</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
     +'<div class="set-body">'
+    +'<div><label>Avatar</label><div style="display:flex;gap:14px;align-items:center"><div class="av" id="setAvatarPrev" style="width:64px;height:64px;font-size:1.1rem;background:'+(YOU.avatarImage?'transparent':'linear-gradient(135deg,#5865f2,#00a8fc)')+'">'+avatarInner('you')+'</div><div style="display:flex;flex-direction:column;gap:8px"><button class="up-btn" onclick="pickFile(\'avatar\')">⬆ Upload image</button><button class="up-btn" onclick="removeAvatar()">Remove</button></div></div></div>'
+    +'<div><label>Account</label><p style="color:var(--muted);font-size:.9rem;line-height:1.6">@'+esc(YOU.username||'—')+(YOU.email?' · '+esc(YOU.email):'')+'</p></div>'
     +'<div><label>Display name</label><input type="text" id="setName" value="'+esc(YOU.name)+'" maxlength="24"></div>'
     +'<div><label>Status</label><div class="status-row">'+sts.map(function(s){ return '<button class="st-opt '+(state.myStatus===s[0]?'on':'')+'" data-st="'+s[0]+'" onclick="setMyStatus(\''+s[0]+'\')"><i style="background:'+s[2]+'"></i>'+s[1]+'</button>'; }).join('')+'</div></div>'
     +'<div><label>Accent theme</label><div class="theme-row">'+themes.map(function(t){ return '<button class="theme-sw '+(cur===t[0]?'on':'')+'" data-th="'+t[0]+'" title="'+t[2]+'" style="background:'+t[1]+'" onclick="setTheme(\''+t[0]+'\')"><small>'+t[2]+'</small></button>'; }).join('')+'</div></div>'
     +'<button class="btn btn-primary" style="justify-content:center" onclick="saveSettings()">Save changes</button>'
+    +'<div style="display:flex;gap:10px"><button class="danger-btn" style="flex:1" onclick="logout()">Log Out</button><button class="up-btn" style="flex:1" onclick="resetDemoData()">Reset demo data</button></div>'
     +'</div></div></div>';
 }
 function setTheme(k){
@@ -779,12 +895,322 @@ function setMyStatus(k){
   const labels={online:'Online',idle:'Idle',dnd:'Do Not Disturb',offline:'Invisible'};
   const dot=document.getElementById('myDot'); if(dot)dot.style.background=STATUS_COLOR[k];
   const lab=document.getElementById('myStatusLabel'); if(lab)lab.textContent=labels[k];
+  saveCurrentAccount();
 }
 function saveSettings(){
   const inp=document.getElementById('setName'); const v=inp?inp.value.trim():'';
-  if(v)YOU.name=v;
-  const nm=document.getElementById('myName'); if(nm)nm.textContent=YOU.name;
-  closeModal(); renderMessages(); toast('Settings saved 💾','ok');
+  if(v){ YOU.name=v; YOU.ini=initialsOf(v); }
+  saveCurrentAccount(); updateMyAvatarUI();
+  closeModal(); renderAll(); toast('Settings saved 💾','ok');
+}
+function removeAvatar(){
+  YOU.avatarImage=null; saveCurrentAccount(); updateMyAvatarUI();
+  const p=document.getElementById('setAvatarPrev');
+  if(p){ p.style.background='linear-gradient(135deg,#5865f2,#00a8fc)'; p.innerHTML=avatarInner('you'); }
+  toast('Avatar removed');
+}
+
+/* ================= ACCOUNTS (local demo auth) ================= */
+let ACCOUNTS = {};
+const LS_ACC='d2v2_accounts', LS_SES='d2v2_session', LS_SRVR='d2v2_servers', LS_MSG='d2v2_messages', LS_DMS='d2v2_dms';
+function loadJSON(key,fallback){ try{ const v=localStorage.getItem(key); return v?JSON.parse(v):fallback; }catch(e){ return fallback; } }
+function hashPw(pw,salt){ let h=5381; const s=String(pw)+':'+salt; for(let i=0;i<s.length;i++){ h=((h<<5)+h+s.charCodeAt(i))>>>0; } return 'h'+h.toString(36); }
+function saveAccounts(){ try{ localStorage.setItem(LS_ACC,JSON.stringify(ACCOUNTS)); }catch(e){} }
+function createAccount(username,displayName,email,password,provider){
+  const uname=String(username).trim().toLowerCase();
+  ACCOUNTS[uname]={username:uname,displayName:String(displayName||username).trim(),email:String(email||'').trim().toLowerCase(),passHash:hashPw(password,uname),provider:provider||'local',avatar:null,grad:gradForKey(uname),status:'online',created:Date.now()};
+  saveAccounts(); return uname;
+}
+function findAccount(id){
+  const key=String(id||'').trim().toLowerCase();
+  if(ACCOUNTS[key]) return ACCOUNTS[key];
+  const byEmail=Object.values(ACCOUNTS).find(function(a){return a.email===key;});
+  return byEmail||null;
+}
+function applyAccount(username){
+  const a=ACCOUNTS[username]; if(!a) return false;
+  YOU.username=username; YOU.name=a.displayName||username; YOU.email=a.email||''; YOU.avatarImage=a.avatar||null; YOU.ini=initialsOf(YOU.name);
+  state.myStatus=a.status||'online';
+  localStorage.setItem(LS_SES,username);
+  const dot=document.getElementById('myDot'); if(dot)dot.style.background=STATUS_COLOR[state.myStatus]||STATUS_COLOR.online;
+  const lab=document.getElementById('myStatusLabel'); if(lab)lab.textContent={online:'Online',idle:'Idle',dnd:'Do Not Disturb',offline:'Invisible'}[state.myStatus];
+  updateMyAvatarUI(); return true;
+}
+function saveCurrentAccount(){
+  if(!YOU.username||!ACCOUNTS[YOU.username])return;
+  const a=ACCOUNTS[YOU.username]; a.displayName=YOU.name; a.avatar=YOU.avatarImage; a.status=state.myStatus; saveAccounts();
+}
+function loginSuccess(username){
+  if(!applyAccount(username)){ showAuthError('Could not start session. Try again.'); return; }
+  document.getElementById('authView').classList.add('hidden');
+  renderAll(); toast('Welcome, '+YOU.name+' 🎉','ok');
+}
+let authMode='login';
+function toggleAuthMode(){
+  authMode=authMode==='login'?'register':'login';
+  document.getElementById('regFields').classList.toggle('hidden',authMode==='login');
+  document.getElementById('authTitle').textContent=authMode==='login'?'Welcome back!':'Create an account';
+  document.getElementById('authSub').textContent=authMode==='login'?"We're so excited to see you again!":'Join Discord² — it takes 10 seconds.';
+  document.getElementById('authIdLabel').textContent=authMode==='login'?'Email or username':'Email';
+  document.getElementById('authSubmitBtn').textContent=authMode==='login'?'Log In':'Register';
+  document.getElementById('authSwitchText').innerHTML=authMode==='login'?'New here? <a onclick="toggleAuthMode()">Create an account</a>':'Already have an account? <a onclick="toggleAuthMode()">Log in</a>';
+  hideAuthError();
+}
+function showAuthError(msg){ const e=document.getElementById('authError'); e.textContent=msg; e.classList.remove('hidden'); }
+function hideAuthError(){ document.getElementById('authError').classList.add('hidden'); }
+function authSubmit(){
+  const email=document.getElementById('authEmail').value.trim();
+  const pass=document.getElementById('authPass').value;
+  if(authMode==='register'){
+    const name=document.getElementById('authName').value.trim();
+    const username=document.getElementById('authUsername').value.trim().toLowerCase();
+    if(!name) return showAuthError('Please enter a display name.');
+    if(!/^[a-z0-9_.]{3,24}$/.test(username)) return showAuthError('Username must be 3–24 characters: letters, numbers, _ or .');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAuthError('Please enter a valid email address.');
+    if(pass.length<6) return showAuthError('Password must be at least 6 characters.');
+    if(ACCOUNTS[username]) return showAuthError('That username is taken. Try another.');
+    if(findAccount(email)) return showAuthError('An account with that email already exists. Log in instead.');
+    const uname=createAccount(username,name,email,pass,'local');
+    loginSuccess(uname); toast('Account created for '+name+' ✓','ok');
+  } else {
+    if(!email||!pass) return showAuthError('Enter your email/username and password.');
+    const a=findAccount(email);
+    if(!a) return showAuthError('No account found for that email/username. Create one first.');
+    if(a.passHash!==hashPw(pass,a.username)) return showAuthError('Password is incorrect. Try again.');
+    loginSuccess(a.username);
+  }
+}
+function demoLogin(){
+  if(!ACCOUNTS['demo']) createAccount('demo','Demo User','demo@discord2.app','demo1234','demo');
+  loginSuccess('demo');
+}
+function showGoogleStep(){ document.getElementById('authMain').classList.add('hidden'); document.getElementById('googleStep').classList.remove('hidden'); }
+function hideGoogleStep(){ document.getElementById('googleStep').classList.add('hidden'); document.getElementById('authMain').classList.remove('hidden'); }
+function googleCreate(){
+  const name=document.getElementById('gName').value.trim();
+  const email=document.getElementById('gEmail').value.trim().toLowerCase();
+  const err=document.getElementById('googleError');
+  function fail(m){ err.textContent=m; err.classList.remove('hidden'); }
+  if(!name) return fail('Please enter your name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid Gmail address.');
+  const existing=findAccount(email);
+  if(existing){ hideGoogleStep(); return loginSuccess(existing.username); }
+  let base=email.split('@')[0].replace(/[^a-z0-9_.]/g,'').slice(0,20)||'user';
+  let uname=base, n=1;
+  while(ACCOUNTS[uname]){ uname=base+(++n); }
+  createAccount(uname,name,email,'google-'+Date.now(),'google');
+  hideGoogleStep(); loginSuccess(uname); toast('Signed in with Google (demo) ✓','ok');
+}
+function logout(){
+  try{ localStorage.removeItem(LS_SES); }catch(e){}
+  location.reload();
+}
+function resetDemoData(){
+  [LS_SRVR,LS_MSG,LS_DMS].forEach(function(k){ try{localStorage.removeItem(k);}catch(e){} });
+  location.reload();
+}
+function initAuth(){
+  ACCOUNTS=loadJSON(LS_ACC,{});
+  const ses=localStorage.getItem(LS_SES);
+  if(ses&&ACCOUNTS[ses]){ applyAccount(ses); document.getElementById('authView').classList.add('hidden'); }
+  else document.getElementById('authView').classList.remove('hidden');
+}
+
+/* ================= PERSISTENCE ================= */
+function loadPersisted(){
+  const s=loadJSON(LS_SRVR,null); if(s&&typeof s==='object') SERVERS=s;
+  const m=loadJSON(LS_MSG,null); if(m&&typeof m==='object') MESSAGES=m;
+  const d=loadJSON(LS_DMS,null); if(d&&typeof d==='object') DMS=d;
+}
+let _saveTimer=null;
+function saveState(){
+  clearTimeout(_saveTimer);
+  _saveTimer=setTimeout(function(){
+    try{
+      localStorage.setItem(LS_SRVR,JSON.stringify(SERVERS));
+      localStorage.setItem(LS_MSG,JSON.stringify(MESSAGES));
+      localStorage.setItem(LS_DMS,JSON.stringify(DMS));
+    }catch(e){ toast('Browser storage is full — image uploads may not persist.','err'); }
+  },250);
+}
+
+/* ================= FILE / IMAGE UPLOADS ================= */
+let filePurpose=null;
+function pickFile(purpose){ filePurpose=purpose; const inp=document.getElementById('fileInput'); inp.value=''; inp.click(); }
+function fileToResizedDataURL(file,maxW){
+  maxW=maxW||900;
+  return new Promise(function(resolve,reject){
+    const img=new Image(); const url=URL.createObjectURL(file);
+    img.onload=function(){
+      const scale=Math.min(1,maxW/img.width);
+      const c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*scale)); c.height=Math.max(1,Math.round(img.height*scale));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg',0.82));
+    };
+    img.onerror=function(e){ URL.revokeObjectURL(url); reject(e); };
+    img.src=url;
+  });
+}
+document.getElementById('fileInput').addEventListener('change',async function(e){
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  try{
+    const data=await fileToResizedDataURL(file, filePurpose==='attach'?1000:600);
+    if(filePurpose==='avatar'){ YOU.avatarImage=data; saveCurrentAccount(); updateMyAvatarUI(); const p=document.getElementById('setAvatarPrev'); if(p){p.style.background='transparent'; p.innerHTML=avatarInner('you');} toast('Avatar updated ✓','ok'); }
+    else if(filePurpose==='createServer'){ CREATE_SRVR.image=data; syncCreateServerState(); }
+    else if(filePurpose==='editServer'){ EDIT_SRVR.image=data; syncEditServerState(); updateEditPreview(); }
+    else if(filePurpose==='attach'){ addImageMessage(data); }
+  }catch(err){ toast('Could not read that image.','err'); }
+  filePurpose=null;
+});
+function addImageMessage(data){
+  currentList().push({id:'m'+(++idSeq),user:'you',time:nowTime(),text:'',img:data,reactions:[]});
+  renderMessages(); botReply();
+}
+const chatColEl=document.getElementById('chatCol');
+chatColEl.addEventListener('dragover',function(e){ e.preventDefault(); });
+chatColEl.addEventListener('drop',async function(e){
+  e.preventDefault();
+  const file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(file&&file.type.indexOf('image/')===0){ try{ addImageMessage(await fileToResizedDataURL(file,1000)); }catch(err){ toast('Could not read that image.','err'); } }
+});
+
+/* ================= CREATE / EDIT SERVER ================= */
+let CREATE_SRVR=null, EDIT_SRVR=null;
+function serverIconHTML(s){
+  if(s.iconImage) return '<img src="'+s.iconImage+'" alt="">';
+  if(s.emoji) return '<span style="font-size:1.35rem">'+esc(s.emoji)+'</span>';
+  return '<span>'+esc(s.icon||s.name.charAt(0))+'</span>';
+}
+function swatchesHTML(current,onClick){
+  return '<div class="swatch-row">'+SERVER_GRADS.map(function(g,i){ return '<button class="swatch '+(g===current?'on':'')+'" data-grad="'+i+'" title="Theme color" style="background:'+g+'" onclick="'+onClick+'('+i+')"></button>'; }).join('')+'</div>';
+}
+function openCreateServer(){
+  CREATE_SRVR={image:null,emoji:'',grad:SERVER_GRADS[0]};
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+    +'<div class="modal-head"><h3>Create Your Server</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="set-body">'
+    +'<p style="color:var(--muted);font-size:.9rem;line-height:1.55">Give your new server a name, an icon (upload any image!), and a vibe. You can change everything later.</p>'
+    +'<div style="display:flex;gap:16px;align-items:center"><div class="icon-prev" id="csPrev" style="background:'+CREATE_SRVR.grad+'">?</div>'
+    +'<div><button class="up-btn" onclick="pickFile(\'createServer\')">⬆ Upload icon image</button><p style="color:var(--muted2);font-size:.76rem;margin-top:7px">PNG/JPG — shown as a circle</p></div></div>'
+    +'<div><label>Server name</label><input type="text" id="csName" placeholder="My Awesome Server" maxlength="60" oninput="syncCreateServerState()"></div>'
+    +'<div><label>Emoji icon (optional)</label><input type="text" id="csEmoji" placeholder="🚀" maxlength="4" oninput="syncCreateServerState()"></div>'
+    +'<div><label>Theme color</label>'+swatchesHTML(CREATE_SRVR.grad,'setCreateGrad')+'</div>'
+    +'<div><label>Description (optional)</label><textarea id="csDesc" placeholder="What happens in this server?" maxlength="280"></textarea></div>'
+    +'<button class="btn btn-primary" style="justify-content:center" onclick="createServer()">Create Server</button>'
+    +'</div></div></div>';
+  setTimeout(function(){const i=document.getElementById('csName'); if(i)i.focus();},50);
+}
+function setCreateGrad(i){ CREATE_SRVR.grad=SERVER_GRADS[i]; syncCreateServerState(); }
+function syncCreateServerState(){
+  const nameEl=document.getElementById('csName'), emojiEl=document.getElementById('csEmoji'), prev=document.getElementById('csPrev');
+  if(emojiEl)CREATE_SRVR.emoji=emojiEl.value.trim();
+  document.querySelectorAll('.swatch[data-grad]').forEach(function(el){ el.classList.toggle('on',SERVER_GRADS[+el.dataset.grad]===CREATE_SRVR.grad); });
+  if(prev){
+    if(CREATE_SRVR.image){ prev.style.background='#2b2d31'; prev.innerHTML='<img src="'+CREATE_SRVR.image+'" alt="">'; }
+    else if(CREATE_SRVR.emoji){ prev.style.background=CREATE_SRVR.grad; prev.textContent=CREATE_SRVR.emoji; }
+    else { prev.style.background=CREATE_SRVR.grad; prev.textContent=nameEl&&nameEl.value.trim()?nameEl.value.trim().charAt(0).toUpperCase():'?'; }
+  }
+}
+function createServer(){
+  const nameEl=document.getElementById('csName'); const name=nameEl?nameEl.value.trim():'';
+  if(!name){ toast('Give your server a name first.','err'); nameEl&&nameEl.focus(); return; }
+  const descEl=document.getElementById('csDesc');
+  const id='s'+Date.now().toString(36);
+  SERVERS[id]={name:name,icon:name.charAt(0).toUpperCase(),emoji:CREATE_SRVR.emoji||'',iconImage:CREATE_SRVR.image||null,grad:CREATE_SRVR.grad,description:descEl?descEl.value.trim():'',owner:YOU.username||'you',custom:true,unread:0,
+    cats:[{label:'Text Channels',items:[{id:'general',name:'general',topic:(descEl&&descEl.value.trim())||'welcome in'}]},{label:'Voice Channels',items:[{id:'lounge',name:'Lounge',voice:true,users:[]}]}]};
+  MESSAGES[id+':general']=[{id:'m'+(++idSeq),user:'you',time:nowTime(),text:'🎉 Welcome to '+name+'! This server was just created by '+YOU.name+'.',reactions:[]}];
+  closeModal(); selectServer(id); toast('Server "'+name+'" created ✓','ok');
+}
+function openServerSettings(){
+  if(state.mode!=='server'){ toast('Open a server first.','err'); return; }
+  const s=SERVERS[state.server];
+  EDIT_SRVR={image:s.iconImage||null,emoji:s.emoji||'',grad:s.grad||SERVER_GRADS[0]};
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+    +'<div class="modal-head"><h3>Server Settings</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="set-body">'
+    +'<div style="display:flex;gap:16px;align-items:center"><div class="icon-prev" id="esPrev"></div><div><button class="up-btn" onclick="pickFile(\'editServer\')">⬆ Upload icon image</button><p style="color:var(--muted2);font-size:.76rem;margin-top:7px">Replaces emoji / letter icon</p></div></div>'
+    +'<div><label>Server name</label><input type="text" id="esName" value="'+esc(s.name)+'" maxlength="60"></div>'
+    +'<div><label>Emoji icon (optional)</label><input type="text" id="esEmoji" value="'+esc(s.emoji||'')+'" maxlength="4" oninput="syncEditServerState()"></div>'
+    +'<div><label>Theme color</label>'+swatchesHTML(EDIT_SRVR.grad,'setEditGrad')+'</div>'
+    +'<div><label>Description</label><textarea id="esDesc" maxlength="280">'+esc(s.description||'')+'</textarea></div>'
+    +'<button class="btn btn-primary" style="justify-content:center" onclick="saveServerSettings()">Save changes</button>'
+    +(s.custom?'<button class="danger-btn" id="delServerBtn" onclick="deleteServer()">Delete server</button>':'')
+    +'<p style="color:var(--muted2);font-size:.78rem">Seeded community servers can be renamed/re-skinned here, but only servers you create can be deleted in this demo.</p>'
+    +'</div></div></div>';
+  updateEditPreview();
+}
+function setEditGrad(i){ EDIT_SRVR.grad=SERVER_GRADS[i]; syncEditServerState(); }
+function syncEditServerState(){
+  const emojiEl=document.getElementById('esEmoji'), nameEl=document.getElementById('esName'), prev=document.getElementById('esPrev');
+  if(emojiEl)EDIT_SRVR.emoji=emojiEl.value.trim();
+  document.querySelectorAll('.swatch[data-grad]').forEach(function(el){ el.classList.toggle('on',SERVER_GRADS[+el.dataset.grad]===EDIT_SRVR.grad); });
+  if(prev){
+    if(EDIT_SRVR.image){ prev.style.background='#2b2d31'; prev.innerHTML='<img src="'+EDIT_SRVR.image+'" alt="">'; }
+    else if(EDIT_SRVR.emoji){ prev.style.background=EDIT_SRVR.grad; prev.textContent=EDIT_SRVR.emoji; }
+    else { prev.style.background=EDIT_SRVR.grad; prev.textContent=nameEl&&nameEl.value.trim()?nameEl.value.trim().charAt(0).toUpperCase():'?'; }
+  }
+}
+function updateEditPreview(){ syncEditServerState(); }
+function saveServerSettings(){
+  const s=SERVERS[state.server]; if(!s)return;
+  const nameEl=document.getElementById('esName'), descEl=document.getElementById('esDesc');
+  const name=nameEl?nameEl.value.trim():'';
+  if(!name){ toast('Server name cannot be empty.','err'); return; }
+  s.name=name; s.description=descEl?descEl.value.trim():''; s.iconImage=EDIT_SRVR.image; s.emoji=EDIT_SRVR.emoji; s.grad=EDIT_SRVR.grad; s.icon=name.charAt(0).toUpperCase();
+  closeModal(); renderAll(); toast('Server updated ✓','ok');
+}
+function deleteServer(){
+  const btn=document.getElementById('delServerBtn');
+  if(btn&&btn.dataset.arm!=='1'){ btn.dataset.arm='1'; btn.textContent='Click again to confirm delete'; return; }
+  const id=state.server; const name=SERVERS[id]?SERVERS[id].name:'server';
+  delete SERVERS[id];
+  Object.keys(MESSAGES).forEach(function(k){ if(k.indexOf(id+':')===0)delete MESSAGES[k]; });
+  closeModal(); selectServer('luavify'); toast('Server "'+name+'" deleted','err');
+}
+
+/* ================= CREATE CHANNEL ================= */
+function openCreateChannel(catIdx){
+  if(state.mode!=='server'){ toast('Open a server first.','err'); return; }
+  const s=SERVERS[state.server];
+  const opts=s.cats.map(function(c,i){ return '<option value="'+i+'" '+(i===catIdx?'selected':'')+'>'+esc(c.label)+'</option>'; }).join('');
+  $('#modalSlot').innerHTML='<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal small">'
+    +'<div class="modal-head"><h3>Create Channel</h3><button class="icon-btn" onclick="closeModal()">✕</button></div>'
+    +'<div class="set-body">'
+    +'<div><label>Channel type</label><div class="type-row" id="ccTypes">'
+    +'<button class="type-opt on" data-type="text" onclick="setChannelType(\'text\')"># Text</button>'
+    +'<button class="type-opt" data-type="voice" onclick="setChannelType(\'voice\')">🔊 Voice</button></div></div>'
+    +'<div><label>Channel name</label><input type="text" id="ccName" placeholder="new-channel" maxlength="40"></div>'
+    +'<div><label>Category</label><select id="ccCat">'+opts+'</select></div>'
+    +'<div><label>New category (optional, overrides above)</label><input type="text" id="ccNewCat" placeholder="e.g. Announcements" maxlength="40"></div>'
+    +'<button class="btn btn-primary" style="justify-content:center" onclick="createChannel()">Create Channel</button>'
+    +'</div></div></div>';
+  window._ccType='text';
+  setChannelType(s.cats[catIdx]&&s.cats[catIdx].items[0]&&s.cats[catIdx].items[0].voice?'voice':'text');
+  setTimeout(function(){const i=document.getElementById('ccName'); if(i)i.focus();},50);
+}
+function setChannelType(t){
+  window._ccType=t;
+  document.querySelectorAll('#ccTypes .type-opt').forEach(function(el){ el.classList.toggle('on',el.dataset.type===t); });
+}
+function createChannel(){
+  const s=SERVERS[state.server];
+  const nameRaw=document.getElementById('ccName').value.trim();
+  if(!nameRaw){ toast('Give the channel a name.','err'); return; }
+  const isVoice=window._ccType==='voice';
+  const slug=nameRaw.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'channel';
+  let id=slug, n=1;
+  const allIds=s.cats.flatMap(function(c){return c.items;}).map(function(c){return c.id;});
+  while(allIds.indexOf(id)>-1){ id=slug+'-'+(++n); }
+  const newCatName=document.getElementById('ccNewCat').value.trim();
+  let cat;
+  if(newCatName){ cat={label:newCatName,items:[]}; s.cats.push(cat); }
+  else { const idx=+document.getElementById('ccCat').value; cat=s.cats[idx]; }
+  const ch=isVoice?{id:id,name:nameRaw,voice:true,users:[]}:{id:id,name:slug,topic:''};
+  cat.items.push(ch);
+  if(!isVoice) MESSAGES[state.server+':'+id]=[{id:'m'+(++idSeq),user:'you',time:nowTime(),text:'Welcome to #'+slug+' — created by '+YOU.name+' ✨',reactions:[]}];
+  closeModal(); renderAll();
+  if(!isVoice) selectChannel(id); else toast('Voice channel "'+nameRaw+'" created 🔊','ok');
 }
 
 /* ================= RENDER ALL ================= */
@@ -796,10 +1222,14 @@ function renderAll(){
   $('#friendsView').classList.toggle('hidden',!isFriends);
   renderMainHead();
   if(isFriends) renderFriends(); else { ensureIds(); renderMessages(); }
+  updateMyAvatarUI();
+  saveState();
 }
 document.getElementById('emojiGrid').innerHTML=EMOJIS.map(function(e){ return '<button onclick="insertText(\''+e+'\')">'+e+'</button>'; }).join('');
+loadPersisted();
+initAuth();
 renderAll();
-setTimeout(function(){ toast('Welcome to Discord² — click a server or DM to explore 🎉','ok'); },600);
+if(localStorage.getItem(LS_SES)) setTimeout(function(){ toast('Welcome back, '+YOU.name+' — click a server or DM to explore 🎉','ok'); },600);
 </script>
 </body>
 </html>
