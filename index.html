@@ -440,6 +440,69 @@ body[data-theme="midnight"]{--rail:#000000;--side:#0d0d0f;--main:#111113;--input
 body.compact .msg{padding-top:1px;padding-bottom:1px}
 body.compact .side-item,body.compact .ch-item{padding-top:4px;padding-bottom:4px}
 body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important}
+/* ---------- login makeover ---------- */
+#authView{position:fixed}
+#authView::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 45%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 75% 65% at 50% 45%,#000 15%,transparent 75%);pointer-events:none}
+#authView::after{content:'';position:absolute;width:620px;height:620px;border-radius:50%;background:rgba(88,101,242,.32);filter:blur(110px);top:-180px;left:-120px;animation:orbDrift 13s ease-in-out infinite alternate;pointer-events:none}
+@keyframes orbDrift{to{transform:translate(120px,70px) scale(1.12)}}
+.bubble{position:absolute;width:66px;height:66px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.55rem;backdrop-filter:blur(5px);animation:floaty 6s ease-in-out infinite;z-index:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+.b1{top:12%;left:9%}.b2{top:20%;right:11%;animation-delay:-1.4s;width:54px;height:54px;font-size:1.3rem;border-radius:18px}
+.b3{bottom:16%;left:13%;animation-delay:-2.6s;width:58px;height:58px}.b4{bottom:11%;right:9%;animation-delay:-.7s}
+.b5{top:9%;left:44%;animation-delay:-3.4s;width:48px;height:48px;font-size:1.2rem;border-radius:16px}
+.b6{bottom:26%;right:20%;animation-delay:-2s;width:50px;height:50px;font-size:1.25rem;border-radius:17px}
+@media(max-width:760px){.bubble{display:none}}
+.auth-card{position:relative;z-index:1;background:rgba(47,49,56,.88);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.13);box-shadow:0 34px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.09);animation:authIn .55s cubic-bezier(.22,1,.36,1) both}
+.auth-card::before{content:'';position:absolute;top:0;left:10%;right:10%;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2,#9b5cff),#00d4ff);opacity:.9}
+@keyframes authIn{from{opacity:0;transform:translateY(20px) scale(.975)}to{opacity:1;transform:none}}
+.auth-card>*{animation:fadeUp .5s ease both}
+.auth-card>*:nth-child(2){animation-delay:.06s}.auth-card>*:nth-child(3){animation-delay:.12s}.auth-card>*:nth-child(4){animation-delay:.18s}.auth-card>*:nth-child(5){animation-delay:.24s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.auth-logo .lg{animation:floaty 3.2s ease-in-out infinite;box-shadow:0 10px 26px rgba(88,101,242,.55)}
+.auth-input{transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(88,101,242,.35)}
+.auth-submit{position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s,background .15s}
+.auth-submit:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(88,101,242,.45)}
+.auth-submit::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);animation:npShine 3.4s ease-in-out infinite}
+.google-btn{transition:transform .15s,box-shadow .15s,background .15s}
+.google-btn:hover{transform:translateY(-1px)}
+/* ---------- profile effects & animations ---------- */
+.pf-card{position:relative}
+.pf-banner{overflow:hidden}
+.pf-banner img{animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.5%,1.5%)}}
+.pf-banner::after{content:'';position:absolute;inset:0;pointer-events:none}
+.pfx-stars .pf-banner::after{background-image:radial-gradient(2px 2px at 12% 30%,#fff,transparent),radial-gradient(1.6px 1.6px at 34% 62%,#fff,transparent),radial-gradient(2.4px 2.4px at 56% 24%,#fff,transparent),radial-gradient(1.6px 1.6px at 72% 70%,#fff,transparent),radial-gradient(2px 2px at 88% 38%,#fff,transparent),radial-gradient(1.4px 1.4px at 45% 82%,#fff,transparent);animation:twinkle 2.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.pfx-rain .pf-banner::after{background-image:repeating-linear-gradient(105deg,transparent 0 14px,rgba(255,255,255,.17) 14px 15px,transparent 15px 30px);animation:rainMove .45s linear infinite}
+@keyframes rainMove{to{background-position:34px 68px}}
+.pfx-snow .pf-banner::after{background-image:radial-gradient(3px 3px at 22% 18%,#fff,transparent),radial-gradient(2px 2px at 68% 40%,#fff,transparent),radial-gradient(2.5px 2.5px at 42% 70%,#fff,transparent);background-size:170px 170px,230px 230px,260px 260px;animation:snowFall 6.5s linear infinite}
+@keyframes snowFall{to{background-position:24px 170px,-30px 230px,14px 260px}}
+.pfx-fire{box-shadow:0 0 0 1px rgba(255,106,61,.55),0 0 36px rgba(255,106,61,.5)}
+.pfx-fire .pf-banner::after{background:linear-gradient(to top,rgba(255,90,0,.6),rgba(255,140,0,.28) 45%,transparent 78%);mix-blend-mode:screen;animation:flicker 1.5s ease-in-out infinite alternate}
+@keyframes flicker{from{opacity:.6;transform:scaleY(.9)}to{opacity:1;transform:scaleY(1.06)}}
+.pf-card.pfx-sparkles::after{content:'✦';position:absolute;top:122px;right:20px;color:#ffe29a;font-size:15px;text-shadow:-34px 16px 0 #fff,24px 34px 0 #c4b5fd,-58px 44px 0 #fff,10px 64px 0 #ffe29a,-16px 88px 0 #fff;animation:twinkle 1.8s ease-in-out infinite alternate;pointer-events:none;z-index:3}
+.pfx-aurora{animation:auroraGlow 5s ease-in-out infinite}
+@keyframes auroraGlow{0%,100%{box-shadow:0 0 0 1px rgba(155,92,255,.65),0 0 32px rgba(155,92,255,.45)}50%{box-shadow:0 0 0 1px rgba(0,212,255,.65),0 0 42px rgba(0,212,255,.5)}}
+.pfx-pride{animation:prideGlow 4s linear infinite}
+@keyframes prideGlow{0%{box-shadow:0 0 0 2px #ff5b5b,0 0 30px rgba(255,91,91,.55)}25%{box-shadow:0 0 0 2px #ffb03a,0 0 30px rgba(255,176,58,.55)}50%{box-shadow:0 0 0 2px #4ade80,0 0 30px rgba(74,222,128,.55)}75%{box-shadow:0 0 0 2px #38bdf8,0 0 30px rgba(56,189,248,.55)}100%{box-shadow:0 0 0 2px #ff5b5b,0 0 30px rgba(255,91,91,.55)}}
+.deco-orbit::before{content:'';position:absolute;inset:-8px;border-radius:50%;border:2px dashed #c4b5fd;animation:spinSlow 9s linear infinite;pointer-events:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.deco-rainbow{animation:rainbowRing 3s linear infinite}
+@keyframes rainbowRing{0%{box-shadow:0 0 0 3px #ff5b5b,0 0 18px rgba(255,91,91,.8)}25%{box-shadow:0 0 0 3px #ffb03a,0 0 18px rgba(255,176,58,.8)}50%{box-shadow:0 0 0 3px #4ade80,0 0 18px rgba(74,222,128,.8)}75%{box-shadow:0 0 0 3px #38bdf8,0 0 18px rgba(56,189,248,.8)}100%{box-shadow:0 0 0 3px #ff5b5b,0 0 18px rgba(255,91,91,.8)}}
+.deco-pulse{animation:decoPulse2 1.8s ease-in-out infinite}
+@keyframes decoPulse2{0%,100%{box-shadow:0 0 0 3px #f472b6,0 0 12px rgba(244,114,182,.6)}50%{box-shadow:0 0 0 5px #f472b6,0 0 28px rgba(244,114,182,.95)}}
+.dns-fire{background:linear-gradient(90deg,#ff3d00,#ff9100,#ffc400,#ff3d00)!important;background-size:220% auto!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:dnsShift 2.2s linear infinite}
+.dns-ice{background:linear-gradient(90deg,#38bdf8,#e0f2fe,#7dd3fc,#38bdf8)!important;background-size:220% auto!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:dnsShift 3.5s ease infinite}
+.dns-gold{background:linear-gradient(90deg,#b8860b,#f6d365,#fff3b0,#b8860b)!important;background-size:220% auto!important;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:dnsShift 3s ease infinite}
+.np-bar{position:relative}
+.np-bar::after{content:'';position:absolute;top:0;bottom:0;width:42%;left:-55%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);animation:npShine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes npShine{0%,55%{left:-55%}85%,100%{left:115%}}
+.pf-av{transition:transform .25s}
+.pf-av:hover{transform:scale(1.05)}
+.sbtn:hover{transform:scale(1.07)}
+.sbtn{transition:border-radius .18s,background .18s,transform .18s}
+.ch-item:hover{transform:translateX(2px)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -447,6 +510,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 
 <!-- ================= AUTH ================= -->
 <div id="authView">
+  <span class="bubble b1">🎮</span><span class="bubble b2">🎬</span><span class="bubble b3">🎧</span><span class="bubble b4">🚀</span><span class="bubble b5">👑</span><span class="bubble b6">⚡</span>
   <div class="auth-card">
     <div class="auth-logo"><span class="lg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 4h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="#fff"/><circle cx="8.5" cy="11" r="1.6" fill="#5865f2"/><circle cx="15.5" cy="11" r="1.6" fill="#5865f2"/></svg></span>Discord²</div>
 
@@ -552,10 +616,10 @@ const USERS = {
 function defaultProfile(){ return {bio:'',pronouns:'',bannerImage:null,bannerGrad:'midnight',nameStyle:'basic',decoration:'none',effect:'none',nameplate:'none',connections:[],since:null,badges:[]}; }
 function defaultPrefs(){ return {theme:'dark',accent:'blurple',fontScale:100,compact:false,reduceMotion:false,lang:'English',dateFormat:'DD MMM YYYY',dmPerms:'everyone',friendRequests:true,mentionEveryone:true,notifDesktop:true,notifBadges:true,notifSounds:true,noiseSuppression:true,echoCancellation:true,mic:'Default microphone',speaker:'Default output',twoFactor:false,plan:'free',boosts:0,gifts:[]}; }
 const BOT_PROFILES = {
-  mika:{bio:'Founder of Nexus Lounge 🎉\nStage host · game night enjoyer',bannerGrad:'sunset',nameStyle:'gradient',decoration:'aurora',effect:'glow',nameplate:'sunset',pronouns:'she/her',since:'14 Mar 2019',badges:['👑 Owner','⭐ OG','💎 Nitro'],connections:[{label:'Nexus Lounge',url:'https://discord.com'}]},
-  kai:{bio:'Clip farmer. If it moved, I clipped it.\n@kai on everything',bannerGrad:'ocean',nameStyle:'neon',decoration:'frost',effect:'neon',nameplate:'ocean',since:'02 Jun 2020',badges:['🎮 Apex','🔥 Clip Lord'],connections:[{label:'Twitch',url:'https://twitch.tv'}]},
-  nova:{bio:'Poll enthusiast (rigged, allegedly).\nAsk me about Friday stage.',bannerGrad:'aurora',nameStyle:'rainbow',decoration:'gold',effect:'gold',nameplate:'aurora',since:'28 Nov 2019',badges:['⭐ OG','🗳️ Poll Queen']},
-  rin:{bio:'Ranked grinder. Support main apology department.',bannerGrad:'ember',nameStyle:'gta',decoration:'ember',effect:'ember',nameplate:'ember',since:'09 Jan 2021',badges:['🔥 Streamer']},
+  mika:{bio:'Founder of Nexus Lounge 🎉\nStage host · game night enjoyer',bannerGrad:'sunset',nameStyle:'gradient',decoration:'orbit',effect:'sparkles',nameplate:'sunset',pronouns:'she/her',since:'14 Mar 2019',badges:['👑 Owner','⭐ OG','💎 Nitro'],connections:[{label:'Nexus Lounge',url:'https://discord.com'}]},
+  kai:{bio:'Clip farmer. If it moved, I clipped it.\n@kai on everything',bannerGrad:'ocean',nameStyle:'neon',decoration:'frost',effect:'rain',nameplate:'ocean',since:'02 Jun 2020',badges:['🎮 Apex','🔥 Clip Lord'],connections:[{label:'Twitch',url:'https://twitch.tv'}]},
+  nova:{bio:'Poll enthusiast (rigged, allegedly).\nAsk me about Friday stage.',bannerGrad:'aurora',nameStyle:'rainbow',decoration:'gold',effect:'stars',nameplate:'aurora',since:'28 Nov 2019',badges:['⭐ OG','🗳️ Poll Queen']},
+  rin:{bio:'Ranked grinder. Support main apology department.',bannerGrad:'ember',nameStyle:'gta',decoration:'ember',effect:'fire',nameplate:'ember',since:'09 Jan 2021',badges:['🔥 Streamer']},
   luna:{bio:'🌻 farming season is every season',bannerGrad:'forest',nameStyle:'basic',decoration:'none',effect:'none',nameplate:'none',since:'17 Apr 2022',badges:['🌻 Farmer']},
   zed:{bio:'do not disturb means do not disturb',bannerGrad:'mono',nameStyle:'mono',decoration:'none',effect:'none',nameplate:'none',since:'30 Aug 2020',badges:[]},
   theo:{bio:'',since:'11 Feb 2021',badges:[]},
@@ -576,12 +640,15 @@ function themeCss(id){ const t=PROFILE_THEMES.find(function(x){return x.id===id;
 const NAME_STYLES = [
   {id:'basic',label:'Default'},{id:'gradient',label:'Gradient'},{id:'rainbow',label:'Rainbow'},
   {id:'gta',label:'GTA Bold'},{id:'neon',label:'Neon Glow'},{id:'mono',label:'Mono'},
+  {id:'fire',label:'Fire'},{id:'ice',label:'Ice'},{id:'gold',label:'Gold Shine'},
 ];
 const DECORATIONS = [
   {id:'none',label:'None'},{id:'aurora',label:'Aurora Ring'},{id:'ember',label:'Ember'},{id:'frost',label:'Frost'},{id:'gold',label:'Gold'},{id:'crown',label:'Crown'},
+  {id:'orbit',label:'Orbit Ring'},{id:'rainbow',label:'Rainbow Ring'},{id:'pulse',label:'Heartbeat'},
 ];
 const EFFECTS = [
   {id:'none',label:'None'},{id:'glow',label:'Blurple Glow'},{id:'neon',label:'Neon'},{id:'ember',label:'Ember'},{id:'gold',label:'Gold'},
+  {id:'aurora',label:'Aurora Pulse'},{id:'pride',label:'Rainbow Frame'},{id:'sparkles',label:'Sparkles ✨'},{id:'stars',label:'Starfield'},{id:'rain',label:'Rain'},{id:'snow',label:'Snowfall'},{id:'fire',label:'Fire Banner 🔥'},
 ];
 const NAMEPLATES = [
   {id:'none',label:'None'},{id:'ember',label:'Ember'},{id:'ocean',label:'Ocean'},{id:'sunset',label:'Sunset'},{id:'aurora',label:'Aurora'},{id:'mono',label:'Mono'},
@@ -1171,7 +1238,6 @@ function settingsSectionHTML(section){
       +'<label class="f-label">Status</label><div class="status-row">'+sts.map(function(s){ return '<button class="st-opt '+(state.myStatus===s[0]?'on':'')+'" data-st="'+s[0]+'" onclick="setMyStatus(\''+s[0]+'\');rerenderSettings()"><i style="background:'+s[2]+'"></i>'+s[1]+'</button>'; }).join('')+'</div>'
       +'<div class="set-row"><div><h4>Age Group</h4><p>Demo accounts are treated as 18+ for full feature access.</p></div><b style="color:var(--bright)">Adult</b></div>'
       +'<div class="set-row"><div><h4>Account Standing</h4><p>Your account is in good standing.</p></div><b style="color:#3dd27f">Good ✓</b></div>'
-      +'<div class="set-row"><div><h4>Disable your account</h4><p>Temporarily disable this demo account (you will be logged out).</p></div><button class="danger-btn" id="disableBtn" onclick="disableAccount(this)">Disable Account</button></div>'
       +'<div class="set-row" style="border-bottom:none"><div><h4>Close your account</h4><p>Permanently delete this demo account, profile and avatar.</p></div><button class="danger-btn" id="deleteAccBtn" style="background:var(--red);border-color:var(--red);color:#fff" onclick="deleteAccount(this)">Delete Account</button></div>';
   }
   if(section==='profiles'){
@@ -1310,11 +1376,6 @@ function testMic(btn){
   },160);
   setTimeout(function(){ if(_micTimer){ clearInterval(_micTimer); _micTimer=null; const b2=btn; if(b2)b2.textContent='Test'; } },4000);
 }
-function disableAccount(btn){
-  if(btn.dataset.arm!=='1'){ btn.dataset.arm='1'; btn.textContent='Click again to confirm'; return; }
-  const a=ACCOUNTS[YOU.username]; if(a){ a.disabled=true; saveAccounts(); }
-  toast('Account disabled (demo)','err'); setTimeout(logout,500);
-}
 function deleteAccount(btn){
   if(btn.dataset.arm!=='1'){ btn.dataset.arm='1'; btn.textContent='Click again to permanently delete'; return; }
   delete ACCOUNTS[YOU.username]; saveAccounts();
@@ -1391,7 +1452,6 @@ function applyPrefs(){
   document.body.classList.toggle('reduce-motion',!!p.reduceMotion);
 }
 function loginSuccess(username){
-  if(ACCOUNTS[username]&&ACCOUNTS[username].disabled){ showAuthError('This account has been disabled (demo). Use "Reset demo data" in Settings on another account, or clear site data.'); return; }
   if(!applyAccount(username)){ showAuthError('Could not start session. Try again.'); return; }
   document.getElementById('authView').classList.add('hidden');
   renderAll(); toast('Welcome, '+YOU.name+' 🎉','ok');

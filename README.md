@@ -27,8 +27,8 @@ python3 -m http.server 8000
 
 The gear icon now opens a full Discord-style settings page (left nav + content sections, searchable):
 
-- **Profiles** — the profile editor from Discord: nameplate picker, avatar upload + decorations (Aurora/Ember/Frost/Gold/Crown), display name styles (Default, Gradient, Rainbow, GTA Bold, Neon Glow, Mono), profile effect/frame glow, theme & banner (9 gradient themes or upload your own banner image), bio with auto-links, pronouns, and connections (GitHub/Roblox/etc.) — with a **live preview** that updates as you click. Clicking your own name/avatar in the bottom panel opens your profile card.
-- **Account** — display name, status picker, account standing, disable/delete account (both really work locally)
+- **Profiles** — the profile editor from Discord: nameplate picker (with shine sweep), avatar upload + animated decorations (Aurora/Ember/Frost/Gold/Crown, spinning Orbit ring, Rainbow Ring, Heartbeat pulse), display name styles (Default, Gradient, Rainbow, GTA Bold, Neon Glow, Mono, Fire, Ice, Gold Shine), animated profile effects (Blurple/Neon/Ember/Gold glows, Aurora Pulse, Rainbow Frame, Sparkles, Starfield, Rain, Snowfall, Fire Banner), theme & banner (9 gradient themes or upload your own banner image, with a slow Ken Burns zoom), bio with auto-links, pronouns, and connections (GitHub/Roblox/etc.) — with a **live preview** that updates as you click. Clicking your own name/avatar in the bottom panel opens your profile card. The login screen got an animated makeover too: drifting glow orbs, grid backdrop, floating emoji bubbles, glass card with entrance animations and a shine-sweep submit button.
+- **Account** — display name, status picker, account standing, delete account (really works locally)
 - **Appearance** — Dark / Light / Midnight app themes, accent colors, message text size, compact mode, reduce motion
 - **Password & Security** — change password, 2FA demo toggle, sessions
 - **Privacy & Safety / Notifications / Voice & Video / Language** — working preference toggles & selects (including a mic-test meter animation)
